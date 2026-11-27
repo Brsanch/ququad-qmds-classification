@@ -1,0 +1,2105 @@
+{
+  "n_lines": 10372,
+  "n_f16_subalgebras": 6,
+  "n_l5_orbits": 18,
+  "total_canonical_l6": 7781,
+  "total_elapsed_s": 2.701,
+  "control_n8": {
+    "label": "CONTROL_n8",
+    "n": 8,
+    "elapsed_s": 0.793,
+    "total_arcs": 4138827,
+    "f16_arcs": 177818,
+    "non_f16_arcs": 3961009,
+    "f16_symp": 2657,
+    "non_f16_symp": 1213,
+    "arcs_plus1_total": 0,
+    "arcs_plus1_non_f16": 0,
+    "arcs_plus1_non_f16_symp": 0,
+    "per_orbit": [
+      {
+        "orbit_idx": 0,
+        "gidx5": 0,
+        "n_nbrs": 2020,
+        "n_l6": 1034,
+        "total_arcs": 553938,
+        "f16_arcs": 0,
+        "non_f16_arcs": 553938,
+        "f16_symp": 0,
+        "non_f16_symp": 198,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.476
+      },
+      {
+        "orbit_idx": 1,
+        "gidx5": 2,
+        "n_nbrs": 2020,
+        "n_l6": 1017,
+        "total_arcs": 542048,
+        "f16_arcs": 0,
+        "non_f16_arcs": 542048,
+        "f16_symp": 0,
+        "non_f16_symp": 187,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.426
+      },
+      {
+        "orbit_idx": 2,
+        "gidx5": 3,
+        "n_nbrs": 2092,
+        "n_l6": 98,
+        "total_arcs": 61761,
+        "f16_arcs": 0,
+        "non_f16_arcs": 61761,
+        "f16_symp": 0,
+        "non_f16_symp": 6,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.025
+      },
+      {
+        "orbit_idx": 3,
+        "gidx5": 4,
+        "n_nbrs": 2011,
+        "n_l6": 536,
+        "total_arcs": 273240,
+        "f16_arcs": 0,
+        "non_f16_arcs": 273240,
+        "f16_symp": 0,
+        "non_f16_symp": 82,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.058
+      },
+      {
+        "orbit_idx": 4,
+        "gidx5": 12,
+        "n_nbrs": 2221,
+        "n_l6": 29,
+        "total_arcs": 18820,
+        "f16_arcs": 0,
+        "non_f16_arcs": 18820,
+        "f16_symp": 0,
+        "non_f16_symp": 33,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.02
+      },
+      {
+        "orbit_idx": 5,
+        "gidx5": 13,
+        "n_nbrs": 2027,
+        "n_l6": 1037,
+        "total_arcs": 506735,
+        "f16_arcs": 0,
+        "non_f16_arcs": 506735,
+        "f16_symp": 0,
+        "non_f16_symp": 128,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.486
+      },
+      {
+        "orbit_idx": 6,
+        "gidx5": 21,
+        "n_nbrs": 2011,
+        "n_l6": 359,
+        "total_arcs": 187848,
+        "f16_arcs": 0,
+        "non_f16_arcs": 187848,
+        "f16_symp": 0,
+        "non_f16_symp": 64,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.044
+      },
+      {
+        "orbit_idx": 7,
+        "gidx5": 86,
+        "n_nbrs": 2012,
+        "n_l6": 676,
+        "total_arcs": 336843,
+        "f16_arcs": 0,
+        "non_f16_arcs": 336843,
+        "f16_symp": 0,
+        "non_f16_symp": 89,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.068
+      },
+      {
+        "orbit_idx": 8,
+        "gidx5": 87,
+        "n_nbrs": 2013,
+        "n_l6": 509,
+        "total_arcs": 332730,
+        "f16_arcs": 89941,
+        "non_f16_arcs": 242789,
+        "f16_symp": 1351,
+        "non_f16_symp": 37,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.066
+      },
+      {
+        "orbit_idx": 9,
+        "gidx5": 94,
+        "n_nbrs": 2020,
+        "n_l6": 527,
+        "total_arcs": 279270,
+        "f16_arcs": 0,
+        "non_f16_arcs": 279270,
+        "f16_symp": 0,
+        "non_f16_symp": 99,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.059
+      },
+      {
+        "orbit_idx": 10,
+        "gidx5": 96,
+        "n_nbrs": 2012,
+        "n_l6": 1024,
+        "total_arcs": 513325,
+        "f16_arcs": 0,
+        "non_f16_arcs": 513325,
+        "f16_symp": 0,
+        "non_f16_symp": 138,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.45
+      },
+      {
+        "orbit_idx": 11,
+        "gidx5": 98,
+        "n_nbrs": 2023,
+        "n_l6": 88,
+        "total_arcs": 48462,
+        "f16_arcs": 14624,
+        "non_f16_arcs": 33838,
+        "f16_symp": 223,
+        "non_f16_symp": 23,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.022
+      },
+      {
+        "orbit_idx": 12,
+        "gidx5": 108,
+        "n_nbrs": 2023,
+        "n_l6": 279,
+        "total_arcs": 168079,
+        "f16_arcs": 46005,
+        "non_f16_arcs": 122074,
+        "f16_symp": 657,
+        "non_f16_symp": 56,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.04
+      },
+      {
+        "orbit_idx": 13,
+        "gidx5": 110,
+        "n_nbrs": 2027,
+        "n_l6": 280,
+        "total_arcs": 137415,
+        "f16_arcs": 0,
+        "non_f16_arcs": 137415,
+        "f16_symp": 0,
+        "non_f16_symp": 37,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.037
+      },
+      {
+        "orbit_idx": 14,
+        "gidx5": 115,
+        "n_nbrs": 2013,
+        "n_l6": 144,
+        "total_arcs": 88856,
+        "f16_arcs": 23870,
+        "non_f16_arcs": 64986,
+        "f16_symp": 367,
+        "non_f16_symp": 10,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.029
+      },
+      {
+        "orbit_idx": 15,
+        "gidx5": 257,
+        "n_nbrs": 2104,
+        "n_l6": 97,
+        "total_arcs": 57991,
+        "f16_arcs": 0,
+        "non_f16_arcs": 57991,
+        "f16_symp": 0,
+        "non_f16_symp": 18,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.025
+      },
+      {
+        "orbit_idx": 16,
+        "gidx5": 265,
+        "n_nbrs": 2104,
+        "n_l6": 36,
+        "total_arcs": 19787,
+        "f16_arcs": 0,
+        "non_f16_arcs": 19787,
+        "f16_symp": 0,
+        "non_f16_symp": 8,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.019
+      },
+      {
+        "orbit_idx": 17,
+        "gidx5": 4569,
+        "n_nbrs": 2428,
+        "n_l6": 11,
+        "total_arcs": 11679,
+        "f16_arcs": 3378,
+        "non_f16_arcs": 8301,
+        "f16_symp": 59,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.022
+      }
+    ],
+    "saved_non_f16_symp_samples": [
+      [
+        0,
+        1001,
+        2108,
+        3440
+      ],
+      [
+        0,
+        1001,
+        2124,
+        5553
+      ],
+      [
+        0,
+        1001,
+        2722,
+        6796
+      ],
+      [
+        0,
+        1001,
+        2825,
+        8980
+      ],
+      [
+        0,
+        1001,
+        3630,
+        5119
+      ],
+      [
+        0,
+        1001,
+        3791,
+        4882
+      ],
+      [
+        0,
+        1040,
+        2289,
+        7511
+      ],
+      [
+        0,
+        1040,
+        5050,
+        8928
+      ],
+      [
+        0,
+        1040,
+        6713,
+        7843
+      ],
+      [
+        0,
+        1042,
+        3814,
+        4730
+      ],
+      [
+        0,
+        1043,
+        3791,
+        8658
+      ],
+      [
+        0,
+        1047,
+        3810,
+        4711
+      ],
+      [
+        0,
+        1050,
+        3783,
+        8625
+      ],
+      [
+        0,
+        1051,
+        3185,
+        5160
+      ],
+      [
+        0,
+        1054,
+        3760,
+        8676
+      ],
+      [
+        0,
+        1056,
+        3757,
+        8673
+      ],
+      [
+        0,
+        1058,
+        2253,
+        4504
+      ],
+      [
+        0,
+        1058,
+        3660,
+        5136
+      ],
+      [
+        0,
+        1058,
+        4158,
+        6798
+      ],
+      [
+        0,
+        1059,
+        3768,
+        4760
+      ],
+      [
+        0,
+        1060,
+        2151,
+        5522
+      ],
+      [
+        0,
+        1060,
+        2776,
+        4251
+      ],
+      [
+        0,
+        1060,
+        2993,
+        8945
+      ],
+      [
+        0,
+        1060,
+        3769,
+        4854
+      ],
+      [
+        0,
+        1060,
+        4642,
+        5591
+      ],
+      [
+        0,
+        1060,
+        6718,
+        7800
+      ],
+      [
+        0,
+        1063,
+        3769,
+        4761
+      ],
+      [
+        0,
+        1064,
+        3958,
+        7844
+      ],
+      [
+        0,
+        1073,
+        3824,
+        4718
+      ],
+      [
+        0,
+        1076,
+        3809,
+        8700
+      ],
+      [
+        0,
+        1085,
+        5665,
+        8673
+      ],
+      [
+        0,
+        1119,
+        3697,
+        7631
+      ],
+      [
+        0,
+        1119,
+        3757,
+        4900
+      ],
+      [
+        0,
+        1119,
+        3824,
+        8928
+      ],
+      [
+        0,
+        1119,
+        6189,
+        8701
+      ],
+      [
+        0,
+        1121,
+        2525,
+        5126
+      ],
+      [
+        0,
+        1122,
+        5136,
+        9152
+      ],
+      [
+        0,
+        1132,
+        3484,
+        4423
+      ],
+      [
+        0,
+        1133,
+        3480,
+        4425
+      ],
+      [
+        0,
+        1133,
+        5552,
+        6356
+      ],
+      [
+        0,
+        1155,
+        3299,
+        4374
+      ],
+      [
+        0,
+        1155,
+        5645,
+        8625
+      ],
+      [
+        0,
+        1155,
+        6106,
+        9164
+      ],
+      [
+        0,
+        1163,
+        4209,
+        8156
+      ],
+      [
+        0,
+        1163,
+        5688,
+        9164
+      ],
+      [
+        0,
+        1163,
+        6138,
+        7069
+      ],
+      [
+        0,
+        1168,
+        2076,
+        3484
+      ],
+      [
+        0,
+        1169,
+        8673,
+        9394
+      ],
+      [
+        0,
+        1180,
+        4170,
+        6556
+      ],
+      [
+        0,
+        1198,
+        2275,
+        3440
+      ],
+      [
+        0,
+        1198,
+        8527,
+        9224
+      ],
+      [
+        0,
+        1205,
+        6521,
+        8198
+      ],
+      [
+        0,
+        1244,
+        6981,
+        9974
+      ],
+      [
+        0,
+        1244,
+        9504,
+        9757
+      ],
+      [
+        0,
+        1264,
+        4500,
+        9857
+      ],
+      [
+        0,
+        1264,
+        6398,
+        8626
+      ],
+      [
+        0,
+        1271,
+        5096,
+        6003
+      ],
+      [
+        0,
+        1292,
+        5383,
+        9443
+      ],
+      [
+        0,
+        1299,
+        7317,
+        9769
+      ],
+      [
+        0,
+        1312,
+        3053,
+        7497
+      ],
+      [
+        0,
+        1312,
+        4699,
+        9376
+      ],
+      [
+        0,
+        1319,
+        2560,
+        7299
+      ],
+      [
+        0,
+        1323,
+        1781,
+        5651
+      ],
+      [
+        0,
+        1327,
+        4204,
+        9988
+      ]
+    ],
+    "saved_f16_symp_samples": [
+      [
+        87,
+        1169,
+        2108,
+        3440
+      ],
+      [
+        87,
+        1169,
+        2108,
+        3481
+      ],
+      [
+        87,
+        1169,
+        2117,
+        3462
+      ],
+      [
+        87,
+        1169,
+        2119,
+        4525
+      ],
+      [
+        87,
+        1169,
+        2119,
+        7373
+      ],
+      [
+        87,
+        1169,
+        2126,
+        7373
+      ],
+      [
+        87,
+        1169,
+        2133,
+        6290
+      ],
+      [
+        87,
+        1169,
+        2143,
+        4525
+      ],
+      [
+        87,
+        1169,
+        2143,
+        5373
+      ],
+      [
+        87,
+        1169,
+        2151,
+        4583
+      ],
+      [
+        87,
+        1169,
+        2151,
+        8388
+      ],
+      [
+        87,
+        1169,
+        2169,
+        2495
+      ],
+      [
+        87,
+        1169,
+        2453,
+        4528
+      ],
+      [
+        87,
+        1169,
+        2477,
+        4546
+      ],
+      [
+        87,
+        1169,
+        2486,
+        4593
+      ],
+      [
+        87,
+        1169,
+        2495,
+        9227
+      ]
+    ]
+  },
+  "control_n9": {
+    "label": "CONTROL_n9",
+    "n": 9,
+    "elapsed_s": 0.379,
+    "total_arcs": 1708692,
+    "f16_arcs": 955012,
+    "non_f16_arcs": 753680,
+    "f16_symp": 12414,
+    "non_f16_symp": 0,
+    "arcs_plus1_total": 0,
+    "arcs_plus1_non_f16": 0,
+    "arcs_plus1_non_f16_symp": 0,
+    "per_orbit": [
+      {
+        "orbit_idx": 0,
+        "gidx5": 0,
+        "n_nbrs": 2020,
+        "n_l6": 1034,
+        "total_arcs": 109183,
+        "f16_arcs": 0,
+        "non_f16_arcs": 109183,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.057
+      },
+      {
+        "orbit_idx": 1,
+        "gidx5": 2,
+        "n_nbrs": 2020,
+        "n_l6": 1017,
+        "total_arcs": 106716,
+        "f16_arcs": 0,
+        "non_f16_arcs": 106716,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.056
+      },
+      {
+        "orbit_idx": 2,
+        "gidx5": 3,
+        "n_nbrs": 2092,
+        "n_l6": 98,
+        "total_arcs": 11968,
+        "f16_arcs": 0,
+        "non_f16_arcs": 11968,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.02
+      },
+      {
+        "orbit_idx": 3,
+        "gidx5": 4,
+        "n_nbrs": 2011,
+        "n_l6": 536,
+        "total_arcs": 49704,
+        "f16_arcs": 0,
+        "non_f16_arcs": 49704,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.035
+      },
+      {
+        "orbit_idx": 4,
+        "gidx5": 12,
+        "n_nbrs": 2221,
+        "n_l6": 29,
+        "total_arcs": 11617,
+        "f16_arcs": 0,
+        "non_f16_arcs": 11617,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.021
+      },
+      {
+        "orbit_idx": 5,
+        "gidx5": 13,
+        "n_nbrs": 2027,
+        "n_l6": 1037,
+        "total_arcs": 80872,
+        "f16_arcs": 0,
+        "non_f16_arcs": 80872,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.05
+      },
+      {
+        "orbit_idx": 6,
+        "gidx5": 21,
+        "n_nbrs": 2011,
+        "n_l6": 359,
+        "total_arcs": 34878,
+        "f16_arcs": 0,
+        "non_f16_arcs": 34878,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.029
+      },
+      {
+        "orbit_idx": 7,
+        "gidx5": 86,
+        "n_nbrs": 2012,
+        "n_l6": 676,
+        "total_arcs": 59979,
+        "f16_arcs": 0,
+        "non_f16_arcs": 59979,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.039
+      },
+      {
+        "orbit_idx": 8,
+        "gidx5": 87,
+        "n_nbrs": 2013,
+        "n_l6": 509,
+        "total_arcs": 525817,
+        "f16_arcs": 482636,
+        "non_f16_arcs": 43181,
+        "f16_symp": 6532,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.113
+      },
+      {
+        "orbit_idx": 9,
+        "gidx5": 94,
+        "n_nbrs": 2020,
+        "n_l6": 527,
+        "total_arcs": 55367,
+        "f16_arcs": 0,
+        "non_f16_arcs": 55367,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.035
+      },
+      {
+        "orbit_idx": 10,
+        "gidx5": 96,
+        "n_nbrs": 2012,
+        "n_l6": 1024,
+        "total_arcs": 92908,
+        "f16_arcs": 0,
+        "non_f16_arcs": 92908,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.052
+      },
+      {
+        "orbit_idx": 11,
+        "gidx5": 98,
+        "n_nbrs": 2023,
+        "n_l6": 88,
+        "total_arcs": 89624,
+        "f16_arcs": 79759,
+        "non_f16_arcs": 9865,
+        "f16_symp": 998,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.032
+      },
+      {
+        "orbit_idx": 12,
+        "gidx5": 108,
+        "n_nbrs": 2023,
+        "n_l6": 279,
+        "total_arcs": 274472,
+        "f16_arcs": 245353,
+        "non_f16_arcs": 29119,
+        "f16_symp": 3046,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.067
+      },
+      {
+        "orbit_idx": 13,
+        "gidx5": 110,
+        "n_nbrs": 2027,
+        "n_l6": 280,
+        "total_arcs": 23165,
+        "f16_arcs": 0,
+        "non_f16_arcs": 23165,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.024
+      },
+      {
+        "orbit_idx": 14,
+        "gidx5": 115,
+        "n_nbrs": 2013,
+        "n_l6": 144,
+        "total_arcs": 139917,
+        "f16_arcs": 128298,
+        "non_f16_arcs": 11619,
+        "f16_symp": 1726,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.043
+      },
+      {
+        "orbit_idx": 15,
+        "gidx5": 257,
+        "n_nbrs": 2104,
+        "n_l6": 97,
+        "total_arcs": 14202,
+        "f16_arcs": 0,
+        "non_f16_arcs": 14202,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.021
+      },
+      {
+        "orbit_idx": 16,
+        "gidx5": 265,
+        "n_nbrs": 2104,
+        "n_l6": 36,
+        "total_arcs": 6171,
+        "f16_arcs": 0,
+        "non_f16_arcs": 6171,
+        "f16_symp": 0,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.017
+      },
+      {
+        "orbit_idx": 17,
+        "gidx5": 4569,
+        "n_nbrs": 2428,
+        "n_l6": 11,
+        "total_arcs": 22132,
+        "f16_arcs": 18966,
+        "non_f16_arcs": 3166,
+        "f16_symp": 112,
+        "non_f16_symp": 0,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.025
+      }
+    ],
+    "saved_non_f16_symp_samples": [],
+    "saved_f16_symp_samples": [
+      [
+        87,
+        1169,
+        2108,
+        4548,
+        9268
+      ],
+      [
+        87,
+        1169,
+        2119,
+        3470,
+        9270
+      ],
+      [
+        87,
+        1169,
+        2119,
+        7415,
+        8453
+      ],
+      [
+        87,
+        1169,
+        2126,
+        2450,
+        6330
+      ],
+      [
+        87,
+        1169,
+        2126,
+        5421,
+        6345
+      ],
+      [
+        87,
+        1169,
+        2126,
+        6330,
+        10362
+      ],
+      [
+        87,
+        1169,
+        2126,
+        9235,
+        10362
+      ],
+      [
+        87,
+        1169,
+        2133,
+        4315,
+        7376
+      ],
+      [
+        87,
+        1169,
+        2133,
+        4546,
+        5393
+      ],
+      [
+        87,
+        1169,
+        2133,
+        4548,
+        6309
+      ],
+      [
+        87,
+        1169,
+        2133,
+        6309,
+        7376
+      ],
+      [
+        87,
+        1169,
+        2143,
+        2486,
+        4546
+      ],
+      [
+        87,
+        1169,
+        2143,
+        3470,
+        5421
+      ],
+      [
+        87,
+        1169,
+        2143,
+        4287,
+        4546
+      ],
+      [
+        87,
+        1169,
+        2143,
+        5421,
+        7415
+      ],
+      [
+        87,
+        1169,
+        2143,
+        6330,
+        7600
+      ]
+    ]
+  },
+  "target_n10_and_n11": {
+    "label": "TARGET_n10_and_n11",
+    "n": 10,
+    "elapsed_s": 0.373,
+    "total_arcs": 1558084,
+    "f16_arcs": 1469557,
+    "non_f16_arcs": 88527,
+    "f16_symp": 174549,
+    "non_f16_symp": 4253,
+    "arcs_plus1_total": 658837,
+    "arcs_plus1_non_f16": 32,
+    "arcs_plus1_non_f16_symp": 0,
+    "per_orbit": [
+      {
+        "orbit_idx": 0,
+        "gidx5": 0,
+        "n_nbrs": 2020,
+        "n_l6": 1034,
+        "total_arcs": 13154,
+        "f16_arcs": 0,
+        "non_f16_arcs": 13154,
+        "f16_symp": 0,
+        "non_f16_symp": 633,
+        "arcs_plus1_total": 4,
+        "arcs_plus1_non_f16": 4,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.041
+      },
+      {
+        "orbit_idx": 1,
+        "gidx5": 2,
+        "n_nbrs": 2020,
+        "n_l6": 1017,
+        "total_arcs": 12859,
+        "f16_arcs": 0,
+        "non_f16_arcs": 12859,
+        "f16_symp": 0,
+        "non_f16_symp": 610,
+        "arcs_plus1_total": 4,
+        "arcs_plus1_non_f16": 4,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.04
+      },
+      {
+        "orbit_idx": 2,
+        "gidx5": 3,
+        "n_nbrs": 2092,
+        "n_l6": 98,
+        "total_arcs": 1168,
+        "f16_arcs": 0,
+        "non_f16_arcs": 1168,
+        "f16_symp": 0,
+        "non_f16_symp": 61,
+        "arcs_plus1_total": 1,
+        "arcs_plus1_non_f16": 1,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.018
+      },
+      {
+        "orbit_idx": 3,
+        "gidx5": 4,
+        "n_nbrs": 2011,
+        "n_l6": 536,
+        "total_arcs": 5484,
+        "f16_arcs": 0,
+        "non_f16_arcs": 5484,
+        "f16_symp": 0,
+        "non_f16_symp": 297,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.027
+      },
+      {
+        "orbit_idx": 4,
+        "gidx5": 12,
+        "n_nbrs": 2221,
+        "n_l6": 29,
+        "total_arcs": 3342,
+        "f16_arcs": 0,
+        "non_f16_arcs": 3342,
+        "f16_symp": 0,
+        "non_f16_symp": 215,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.021
+      },
+      {
+        "orbit_idx": 5,
+        "gidx5": 13,
+        "n_nbrs": 2027,
+        "n_l6": 1037,
+        "total_arcs": 7307,
+        "f16_arcs": 0,
+        "non_f16_arcs": 7307,
+        "f16_symp": 0,
+        "non_f16_symp": 311,
+        "arcs_plus1_total": 3,
+        "arcs_plus1_non_f16": 3,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.037
+      },
+      {
+        "orbit_idx": 6,
+        "gidx5": 21,
+        "n_nbrs": 2011,
+        "n_l6": 359,
+        "total_arcs": 4064,
+        "f16_arcs": 0,
+        "non_f16_arcs": 4064,
+        "f16_symp": 0,
+        "non_f16_symp": 211,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.023
+      },
+      {
+        "orbit_idx": 7,
+        "gidx5": 86,
+        "n_nbrs": 2012,
+        "n_l6": 676,
+        "total_arcs": 6580,
+        "f16_arcs": 0,
+        "non_f16_arcs": 6580,
+        "f16_symp": 0,
+        "non_f16_symp": 295,
+        "arcs_plus1_total": 3,
+        "arcs_plus1_non_f16": 3,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.03
+      },
+      {
+        "orbit_idx": 8,
+        "gidx5": 87,
+        "n_nbrs": 2013,
+        "n_l6": 509,
+        "total_arcs": 745065,
+        "f16_arcs": 741667,
+        "non_f16_arcs": 3398,
+        "f16_symp": 87688,
+        "non_f16_symp": 102,
+        "arcs_plus1_total": 333846,
+        "arcs_plus1_non_f16": 1,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.2
+      },
+      {
+        "orbit_idx": 9,
+        "gidx5": 94,
+        "n_nbrs": 2020,
+        "n_l6": 527,
+        "total_arcs": 6786,
+        "f16_arcs": 0,
+        "non_f16_arcs": 6786,
+        "f16_symp": 0,
+        "non_f16_symp": 327,
+        "arcs_plus1_total": 3,
+        "arcs_plus1_non_f16": 3,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.028
+      },
+      {
+        "orbit_idx": 10,
+        "gidx5": 96,
+        "n_nbrs": 2012,
+        "n_l6": 1024,
+        "total_arcs": 10502,
+        "f16_arcs": 0,
+        "non_f16_arcs": 10502,
+        "f16_symp": 0,
+        "non_f16_symp": 472,
+        "arcs_plus1_total": 5,
+        "arcs_plus1_non_f16": 5,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.039
+      },
+      {
+        "orbit_idx": 11,
+        "gidx5": 98,
+        "n_nbrs": 2023,
+        "n_l6": 88,
+        "total_arcs": 126573,
+        "f16_arcs": 124489,
+        "non_f16_arcs": 2084,
+        "f16_symp": 14990,
+        "non_f16_symp": 111,
+        "arcs_plus1_total": 55538,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.047
+      },
+      {
+        "orbit_idx": 12,
+        "gidx5": 108,
+        "n_nbrs": 2023,
+        "n_l6": 279,
+        "total_arcs": 378065,
+        "f16_arcs": 373688,
+        "non_f16_arcs": 4377,
+        "f16_symp": 44404,
+        "non_f16_symp": 240,
+        "arcs_plus1_total": 163976,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.11
+      },
+      {
+        "orbit_idx": 13,
+        "gidx5": 110,
+        "n_nbrs": 2027,
+        "n_l6": 280,
+        "total_arcs": 2318,
+        "f16_arcs": 0,
+        "non_f16_arcs": 2318,
+        "f16_symp": 0,
+        "non_f16_symp": 102,
+        "arcs_plus1_total": 2,
+        "arcs_plus1_non_f16": 2,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.021
+      },
+      {
+        "orbit_idx": 14,
+        "gidx5": 115,
+        "n_nbrs": 2013,
+        "n_l6": 144,
+        "total_arcs": 199495,
+        "f16_arcs": 198606,
+        "non_f16_arcs": 889,
+        "f16_symp": 23458,
+        "non_f16_symp": 28,
+        "arcs_plus1_total": 91281,
+        "arcs_plus1_non_f16": 1,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.066
+      },
+      {
+        "orbit_idx": 15,
+        "gidx5": 257,
+        "n_nbrs": 2104,
+        "n_l6": 97,
+        "total_arcs": 2374,
+        "f16_arcs": 0,
+        "non_f16_arcs": 2374,
+        "f16_symp": 0,
+        "non_f16_symp": 136,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.019
+      },
+      {
+        "orbit_idx": 16,
+        "gidx5": 265,
+        "n_nbrs": 2104,
+        "n_l6": 36,
+        "total_arcs": 1442,
+        "f16_arcs": 0,
+        "non_f16_arcs": 1442,
+        "f16_symp": 0,
+        "non_f16_symp": 96,
+        "arcs_plus1_total": 0,
+        "arcs_plus1_non_f16": 0,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.017
+      },
+      {
+        "orbit_idx": 17,
+        "gidx5": 4569,
+        "n_nbrs": 2428,
+        "n_l6": 11,
+        "total_arcs": 31506,
+        "f16_arcs": 31107,
+        "non_f16_arcs": 399,
+        "f16_symp": 4009,
+        "non_f16_symp": 6,
+        "arcs_plus1_total": 14171,
+        "arcs_plus1_non_f16": 5,
+        "arcs_plus1_non_f16_symp": 0,
+        "elapsed_s": 0.028
+      }
+    ],
+    "saved_non_f16_symp_samples": [
+      [
+        0,
+        1001,
+        2032,
+        2961,
+        5184,
+        5381
+      ],
+      [
+        0,
+        1001,
+        2050,
+        4477,
+        8243,
+        9482
+      ],
+      [
+        0,
+        1001,
+        2067,
+        5417,
+        6734,
+        9203
+      ],
+      [
+        0,
+        1001,
+        2122,
+        4310,
+        4866,
+        6977
+      ],
+      [
+        0,
+        1001,
+        2147,
+        6852,
+        7885,
+        9930
+      ],
+      [
+        0,
+        1001,
+        2166,
+        3381,
+        4886,
+        5967
+      ],
+      [
+        0,
+        1001,
+        2324,
+        3408,
+        7333,
+        10246
+      ],
+      [
+        0,
+        1001,
+        2482,
+        5253,
+        6431,
+        9902
+      ],
+      [
+        0,
+        1001,
+        3211,
+        4190,
+        5379,
+        10250
+      ],
+      [
+        0,
+        1001,
+        3382,
+        4290,
+        5884,
+        9891
+      ],
+      [
+        0,
+        1001,
+        3496,
+        4487,
+        6206,
+        7143
+      ],
+      [
+        0,
+        1001,
+        3499,
+        7888,
+        8332,
+        9508
+      ],
+      [
+        0,
+        1001,
+        4761,
+        7759,
+        8806,
+        8985
+      ],
+      [
+        0,
+        1001,
+        5406,
+        7827,
+        8222,
+        10286
+      ],
+      [
+        0,
+        1001,
+        6241,
+        6826,
+        8783,
+        9947
+      ],
+      [
+        0,
+        1014,
+        2031,
+        2677,
+        7813,
+        8368
+      ],
+      [
+        0,
+        1014,
+        2031,
+        6302,
+        8328,
+        10278
+      ],
+      [
+        0,
+        1014,
+        3664,
+        6302,
+        7862,
+        8301
+      ],
+      [
+        0,
+        1014,
+        4003,
+        8352,
+        9001,
+        10278
+      ],
+      [
+        0,
+        1014,
+        4492,
+        5398,
+        6770,
+        7839
+      ],
+      [
+        0,
+        1017,
+        3342,
+        3815,
+        6404,
+        7814
+      ],
+      [
+        0,
+        1019,
+        2055,
+        2334,
+        8674,
+        9454
+      ],
+      [
+        0,
+        1019,
+        2245,
+        7309,
+        7763,
+        10052
+      ],
+      [
+        0,
+        1019,
+        2334,
+        3484,
+        8204,
+        9947
+      ],
+      [
+        0,
+        1019,
+        4608,
+        6239,
+        7157,
+        7444
+      ],
+      [
+        0,
+        1019,
+        5913,
+        7132,
+        8672,
+        9931
+      ],
+      [
+        0,
+        1026,
+        2215,
+        3808,
+        5173,
+        6379
+      ],
+      [
+        0,
+        1028,
+        2072,
+        2289,
+        5899,
+        7187
+      ],
+      [
+        0,
+        1028,
+        2072,
+        6989,
+        7510,
+        8852
+      ],
+      [
+        0,
+        1028,
+        2216,
+        7739,
+        8893,
+        10043
+      ],
+      [
+        0,
+        1028,
+        3760,
+        6845,
+        8785,
+        10069
+      ],
+      [
+        0,
+        1028,
+        4748,
+        7725,
+        8811,
+        9032
+      ],
+      [
+        0,
+        1040,
+        2067,
+        5417,
+        6716,
+        9166
+      ],
+      [
+        0,
+        1040,
+        4190,
+        5184,
+        5401,
+        6272
+      ],
+      [
+        0,
+        1040,
+        5406,
+        7807,
+        8241,
+        10286
+      ],
+      [
+        0,
+        1043,
+        2057,
+        2289,
+        5919,
+        7124
+      ],
+      [
+        0,
+        1043,
+        3777,
+        6785,
+        8785,
+        10069
+      ],
+      [
+        0,
+        1043,
+        4628,
+        5758,
+        6526,
+        7520
+      ],
+      [
+        0,
+        1048,
+        2067,
+        2961,
+        5184,
+        5398
+      ],
+      [
+        0,
+        1048,
+        2067,
+        5355,
+        6319,
+        10286
+      ],
+      [
+        0,
+        1048,
+        3211,
+        4190,
+        5390,
+        10286
+      ],
+      [
+        0,
+        1048,
+        3619,
+        5130,
+        7490,
+        8368
+      ],
+      [
+        0,
+        1048,
+        5101,
+        5379,
+        6319,
+        6762
+      ],
+      [
+        0,
+        1049,
+        3668,
+        4924,
+        5225,
+        6245
+      ],
+      [
+        0,
+        1054,
+        2216,
+        4874,
+        5534,
+        5997
+      ],
+      [
+        0,
+        1054,
+        4617,
+        7444,
+        8701,
+        9902
+      ],
+      [
+        0,
+        1054,
+        5880,
+        7132,
+        8672,
+        9938
+      ],
+      [
+        0,
+        1058,
+        2031,
+        3648,
+        5207,
+        8293
+      ],
+      [
+        0,
+        1058,
+        5106,
+        7015,
+        8341,
+        10278
+      ],
+      [
+        0,
+        1058,
+        6348,
+        7813,
+        8322,
+        9001
+      ],
+      [
+        0,
+        1059,
+        2154,
+        5075,
+        7891,
+        9842
+      ],
+      [
+        0,
+        1059,
+        2489,
+        5547,
+        6851,
+        9826
+      ],
+      [
+        0,
+        1059,
+        3739,
+        7913,
+        8748,
+        9809
+      ],
+      [
+        0,
+        1059,
+        4117,
+        7891,
+        8946,
+        9869
+      ],
+      [
+        0,
+        1060,
+        2031,
+        3611,
+        5244,
+        8293
+      ],
+      [
+        0,
+        1060,
+        2037,
+        2677,
+        7813,
+        8363
+      ],
+      [
+        0,
+        1060,
+        2072,
+        6974,
+        7510,
+        8837
+      ],
+      [
+        0,
+        1060,
+        2216,
+        4904,
+        5534,
+        5962
+      ],
+      [
+        0,
+        1060,
+        2245,
+        7309,
+        7739,
+        10043
+      ],
+      [
+        0,
+        1060,
+        2251,
+        2272,
+        4300,
+        10253
+      ],
+      [
+        0,
+        1060,
+        2455,
+        6369,
+        9177,
+        10076
+      ],
+      [
+        0,
+        1060,
+        3685,
+        5525,
+        8903,
+        10088
+      ],
+      [
+        0,
+        1060,
+        3710,
+        4669,
+        5436,
+        8791
+      ],
+      [
+        0,
+        1060,
+        4003,
+        8301,
+        9001,
+        10241
+      ]
+    ],
+    "saved_f16_symp_samples": [
+      [
+        87,
+        1169,
+        2100,
+        2439,
+        3451,
+        6329
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2439,
+        4287,
+        7412
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2439,
+        4313,
+        7393
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2439,
+        4557,
+        10362
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2439,
+        6311,
+        8453
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2439,
+        7438,
+        10352
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        3481,
+        10362
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        3503,
+        7590
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        4288,
+        4583
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        4288,
+        6290
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        4288,
+        7415
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        4322,
+        7373
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        4583,
+        7590
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        4583,
+        8417
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        5384,
+        10362
+      ],
+      [
+        87,
+        1169,
+        2100,
+        2450,
+        5414,
+        6329
+      ]
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "extend_row_direct_lrat": {
+    "control_9_1_5": {
+      "label": "known_sat_extend_9_1_5_to_ame10",
+      "status": "SAT",
+      "n_vars": 269,
+      "n_clauses": 15332,
+      "row": [
+        15,
+        10,
+        12,
+        2,
+        11
+      ],
+      "elapsed_s": 0.051
+    },
+    "target_unique_G_11_3_5": {
+      "label": "direct_lrat_no_5th_row_on_unique_G_11_3_5",
+      "status": "UNSAT_DIRECT_LRAT_VERIFIED",
+      "n_vars": 391,
+      "n_clauses": 48388,
+      "lrat_bytes": 618723,
+      "elapsed_s": 0.109
+    }
+  },
+  "m8_relax_direct_cnc_spot_22222224": {
+    "r0_orig": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4
+    ],
+    "r0_opt": [
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "cover": {
+      "status": "COVER_LRAT_VERIFIED",
+      "n_cubes": 160,
+      "n_vars": 252,
+      "n_clauses": 2417,
+      "lrat_bytes": 631601,
+      "elapsed_s": 0.052
+    },
+    "cubes_tested": 160,
+    "cubes_total": 160,
+    "n_unsat_lrat": 160,
+    "n_sat_verified": 0,
+    "cube_n_vars": 3184,
+    "cube_n_clauses": 25364,
+    "sum_solve_s": 618.55,
+    "sum_lrat_s": 89.39,
+    "max_cube_s": 7.548,
+    "total_lrat_bytes": 6875553486,
+    "wall_s": 179.78,
+    "sample_witness": null
+  },
+  "polish_from_z5_15_210": {
+    "fails": [
+      15,
+      15,
+      15,
+      15
+    ],
+    "min_fails": 15,
+    "verified": false,
+    "best_GX": [
+      5,
+      10,
+      17,
+      34,
+      65,
+      130,
+      257,
+      514,
+      5120,
+      10240,
+      17408,
+      34816,
+      66560,
+      133120,
+      263168,
+      526336
+    ],
+    "best_GZ": [
+      711608,
+      138577,
+      110939,
+      683028,
+      793301,
+      763137,
+      701678,
+      820564,
+      283915,
+      567772,
+      327974,
+      656045,
+      20882,
+      41834,
+      333634,
+      665719
+    ]
+  }
+}

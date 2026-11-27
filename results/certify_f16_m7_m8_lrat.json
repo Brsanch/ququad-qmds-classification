@@ -1,0 +1,350 @@
+{
+  "known_sat_ame_10_4_m5_k5": [
+    {
+      "m": 5,
+      "target_k": 5,
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "status": "SAT",
+      "n_rows": 864,
+      "n_canon": 8,
+      "n_vars": 1203,
+      "n_clauses": 2373,
+      "solve_s": 0.007,
+      "total_s": 0.01
+    },
+    {
+      "m": 5,
+      "target_k": 5,
+      "r0": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "status": "SAT",
+      "n_rows": 1152,
+      "n_canon": 96,
+      "n_vars": 10067,
+      "n_clauses": 19797,
+      "solve_s": 0.011,
+      "total_s": 0.018
+    },
+    {
+      "m": 5,
+      "target_k": 5,
+      "r0": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "status": "SAT",
+      "n_rows": 1152,
+      "n_canon": 48,
+      "n_vars": 5033,
+      "n_clauses": 9897,
+      "solve_s": 0.007,
+      "total_s": 0.012
+    },
+    {
+      "m": 5,
+      "target_k": 5,
+      "r0": [
+        1,
+        2,
+        2,
+        4,
+        4
+      ],
+      "status": "SAT",
+      "n_rows": 1160,
+      "n_canon": 290,
+      "n_vars": 36231,
+      "n_clauses": 71325,
+      "solve_s": 0.025,
+      "total_s": 0.04
+    }
+  ],
+  "target_m7_k5_12_2_6_to_ame14": [
+    {
+      "m": 7,
+      "target_k": 5,
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 120960,
+      "n_canon": 24,
+      "n_vars": 3479,
+      "n_clauses": 6925,
+      "solve_s": 0.007,
+      "lrat_s": 0.014,
+      "lrat_bytes": 6199,
+      "total_s": 0.047
+    },
+    {
+      "m": 7,
+      "target_k": 5,
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 100800,
+      "n_canon": 420,
+      "n_vars": 18227,
+      "n_clauses": 36165,
+      "solve_s": 0.012,
+      "lrat_s": 0.014,
+      "lrat_bytes": 39542,
+      "total_s": 0.225
+    },
+    {
+      "m": 7,
+      "target_k": 5,
+      "r0": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 100512,
+      "n_canon": 698,
+      "n_vars": 45069,
+      "n_clauses": 89409,
+      "solve_s": 0.022,
+      "lrat_s": 0.025,
+      "lrat_bytes": 100543,
+      "total_s": 0.378
+    },
+    {
+      "m": 7,
+      "target_k": 5,
+      "r0": [
+        1,
+        1,
+        1,
+        2,
+        2,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 100992,
+      "n_canon": 4208,
+      "n_vars": 184911,
+      "n_clauses": 366941,
+      "solve_s": 0.072,
+      "lrat_s": 0.083,
+      "lrat_bytes": 472037,
+      "total_s": 2.061
+    },
+    {
+      "m": 7,
+      "target_k": 5,
+      "r0": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 100800,
+      "n_canon": 140,
+      "n_vars": 6075,
+      "n_clauses": 12053,
+      "solve_s": 0.007,
+      "lrat_s": 0.009,
+      "lrat_bytes": 11919,
+      "total_s": 0.087
+    },
+    {
+      "m": 7,
+      "target_k": 5,
+      "r0": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 100992,
+      "n_canon": 2104,
+      "n_vars": 92455,
+      "n_clauses": 183469,
+      "solve_s": 0.037,
+      "lrat_s": 0.045,
+      "lrat_bytes": 226220,
+      "total_s": 1.036
+    }
+  ],
+  "target_m8_k4_12_4_5_to_13_3_6": [
+    {
+      "m": 8,
+      "target_k": 4,
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 806400,
+      "n_canon": 1120,
+      "n_vars": 2239,
+      "n_clauses": 4477,
+      "solve_s": 0.007,
+      "lrat_s": 0.007,
+      "lrat_bytes": 5611,
+      "total_s": 4.083
+    },
+    {
+      "m": 8,
+      "target_k": 4,
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 812160,
+      "n_canon": 5640,
+      "n_vars": 11279,
+      "n_clauses": 22557,
+      "solve_s": 0.01,
+      "lrat_s": 0.012,
+      "lrat_bytes": 33852,
+      "total_s": 20.406
+    },
+    {
+      "m": 8,
+      "target_k": 4,
+      "r0": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 812160,
+      "n_canon": 3384,
+      "n_vars": 6767,
+      "n_clauses": 13533,
+      "solve_s": 0.008,
+      "lrat_s": 0.01,
+      "lrat_bytes": 20316,
+      "total_s": 12.26
+    },
+    {
+      "m": 8,
+      "target_k": 4,
+      "r0": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 810432,
+      "n_canon": 11256,
+      "n_vars": 22511,
+      "n_clauses": 45021,
+      "solve_s": 0.013,
+      "lrat_s": 0.015,
+      "lrat_bytes": 67548,
+      "total_s": 40.535
+    },
+    {
+      "m": 8,
+      "target_k": 4,
+      "r0": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 806400,
+      "n_canon": 160,
+      "n_vars": 319,
+      "n_clauses": 637,
+      "solve_s": 0.006,
+      "lrat_s": 0.007,
+      "lrat_bytes": 650,
+      "total_s": 0.656
+    },
+    {
+      "m": 8,
+      "target_k": 4,
+      "r0": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        4,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 812160,
+      "n_canon": 1128,
+      "n_vars": 2255,
+      "n_clauses": 4509,
+      "solve_s": 0.007,
+      "lrat_s": 0.007,
+      "lrat_bytes": 5651,
+      "total_s": 4.157
+    }
+  ]
+}

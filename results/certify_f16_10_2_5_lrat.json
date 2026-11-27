@@ -1,0 +1,228 @@
+{
+  "known_sat_9_1_5": [
+    {
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "status": "SAT",
+      "n_rows": 864,
+      "n_edges": 11016,
+      "n_tri": 3024,
+      "n_vars": 5181,
+      "n_clauses": 10359,
+      "solve_s": 0.02,
+      "total_s": 0.517
+    },
+    {
+      "r0": [
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "status": "SAT",
+      "n_rows": 1152,
+      "n_edges": 11352,
+      "n_tri": 3696,
+      "n_vars": 6909,
+      "n_clauses": 13911,
+      "solve_s": 0.027,
+      "total_s": 0.792
+    },
+    {
+      "r0": [
+        1,
+        1,
+        1,
+        4,
+        4
+      ],
+      "status": "SAT",
+      "n_rows": 1152,
+      "n_edges": 11352,
+      "n_tri": 3696,
+      "n_vars": 6909,
+      "n_clauses": 13911,
+      "solve_s": 0.032,
+      "total_s": 0.799
+    },
+    {
+      "r0": [
+        1,
+        2,
+        2,
+        2,
+        2
+      ],
+      "status": "SAT",
+      "n_rows": 1152,
+      "n_edges": 11352,
+      "n_tri": 3696,
+      "n_vars": 6909,
+      "n_clauses": 13911,
+      "solve_s": 0.045,
+      "total_s": 0.823
+    },
+    {
+      "r0": [
+        1,
+        2,
+        2,
+        4,
+        4
+      ],
+      "status": "SAT",
+      "n_rows": 1160,
+      "n_edges": 12372,
+      "n_tri": 4656,
+      "n_vars": 6957,
+      "n_clauses": 14103,
+      "solve_s": 0.019,
+      "total_s": 0.824
+    },
+    {
+      "r0": [
+        1,
+        4,
+        4,
+        4,
+        4
+      ],
+      "status": "SAT",
+      "n_rows": 1152,
+      "n_edges": 11352,
+      "n_tri": 3696,
+      "n_vars": 6909,
+      "n_clauses": 13911,
+      "solve_s": 0.045,
+      "total_s": 0.809
+    }
+  ],
+  "target_10_2_5": [
+    {
+      "r0": [
+        1,
+        1,
+        1,
+        1,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 11400,
+      "n_edges": 77760,
+      "n_tri": 0,
+      "n_vars": 68397,
+      "n_clauses": 136791,
+      "solve_s": 28.017,
+      "lrat_s": 8.609,
+      "lrat_bytes": 857207875,
+      "total_s": 105.141
+    },
+    {
+      "r0": [
+        1,
+        1,
+        2,
+        2,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 11232,
+      "n_edges": 75168,
+      "n_tri": 192,
+      "n_vars": 67389,
+      "n_clauses": 134967,
+      "solve_s": 31.72,
+      "lrat_s": 11.26,
+      "lrat_bytes": 1192349242,
+      "total_s": 110.405
+    },
+    {
+      "r0": [
+        1,
+        1,
+        2,
+        4,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 11232,
+      "n_edges": 75168,
+      "n_tri": 192,
+      "n_vars": 67389,
+      "n_clauses": 134967,
+      "solve_s": 44.698,
+      "lrat_s": 19.715,
+      "lrat_bytes": 2122073439,
+      "total_s": 131.042
+    },
+    {
+      "r0": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 11400,
+      "n_edges": 77760,
+      "n_tri": 0,
+      "n_vars": 68397,
+      "n_clauses": 136791,
+      "solve_s": 39.121,
+      "lrat_s": 14.049,
+      "lrat_bytes": 1470378738,
+      "total_s": 124.188
+    },
+    {
+      "r0": [
+        2,
+        2,
+        2,
+        4,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 11232,
+      "n_edges": 75168,
+      "n_tri": 192,
+      "n_vars": 67389,
+      "n_clauses": 134967,
+      "solve_s": 31.811,
+      "lrat_s": 13.405,
+      "lrat_bytes": 1487670130,
+      "total_s": 111.216
+    },
+    {
+      "r0": [
+        2,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "status": "UNSAT_LRAT_VERIFIED",
+      "n_rows": 11400,
+      "n_edges": 77760,
+      "n_tri": 0,
+      "n_vars": 68397,
+      "n_clauses": 136791,
+      "solve_s": 31.405,
+      "lrat_s": 12.428,
+      "lrat_bytes": 1355118037,
+      "total_s": 113.2
+    }
+  ]
+}

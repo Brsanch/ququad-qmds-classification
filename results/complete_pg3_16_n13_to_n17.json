@@ -1,0 +1,34 @@
+{
+  "complete_pg2_18": {
+    "nodes": 271884,
+    "found": 92
+  },
+  "complete_pg2_13": {
+    "nodes": 998124,
+    "found": 32
+  },
+  "complete_pg2_12": {
+    "nodes": 1114901,
+    "found": 2784
+  },
+  "k18_breakdown": {
+    "total": 92,
+    "regular": 4,
+    "non_regular": 88
+  },
+  "n13_from_comp13_sub12": {
+    "lifts": 0,
+    "non_grs": 0,
+    "herm": 0
+  },
+  "n13_from_comp12": {
+    "n_comp12": 2784,
+    "lifts": 0,
+    "max_per_arc": 0,
+    "non_grs": 0,
+    "herm": 0,
+    "wits": []
+  },
+  "all_nonreg_ho_n13_lifts": 0,
+  "reg_ho_17_to_18_lifts": 0
+}

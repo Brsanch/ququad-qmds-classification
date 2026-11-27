@@ -1,0 +1,38 @@
+{
+  "control_9_1_5_to_ame10": {
+    "name": "control_9_1_5_to_ame10",
+    "k": 4,
+    "m": 5,
+    "dim_q": 2,
+    "n_proj": 5,
+    "stage_counts": {
+      "all_proj": 5,
+      "full_wt_m": 5,
+      "after_wsys_1": 5,
+      "after_wsys_2": 5,
+      "after_wsys_3": 5,
+      "after_wsys_4": 5
+    },
+    "n_good_proj_P": 5,
+    "n_2row_lifts": 10,
+    "elapsed_s": 0.0598
+  },
+  "target_S8_G11_to_12_2_6": {
+    "name": "target_S8_G11_to_12_2_6",
+    "k": 4,
+    "m": 7,
+    "dim_q": 6,
+    "n_proj": 1365,
+    "stage_counts": {
+      "all_proj": 1365,
+      "full_wt_m": 875,
+      "after_wsys_1": 0,
+      "after_wsys_2": 0,
+      "after_wsys_3": 0,
+      "after_wsys_4": 0
+    },
+    "n_good_proj_P": 0,
+    "n_2row_lifts": 0,
+    "elapsed_s": 0.0478
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "total_canonical_sols": 1808,
+  "schur_square_dims": [
+    10
+  ],
+  "distinct_pgammal_classes": 1,
+  "unique_canon_key": [
+    1059,
+    1380,
+    1783,
+    1881,
+    2478,
+    3739
+  ],
+  "aut_pgl_order": 6,
+  "aut_pgammal_order": 6,
+  "elapsed_s": 31.07
+}

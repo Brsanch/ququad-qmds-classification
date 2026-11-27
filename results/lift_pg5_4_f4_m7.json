@@ -1,0 +1,181 @@
+{
+  "control_g11": {
+    "dim_q": 8,
+    "n_good_proj": 5,
+    "n_lifts": 10
+  },
+  "control_non_f16_9_1_5_lifts_found": 20,
+  "total_non_f16_symp_10_arcs": 4253,
+  "total_weight_vectors_tested": 4657,
+  "proj_cosets_per_weight": 21845,
+  "total_proj_cosets_tested": 101732165,
+  "max_good_proj_P": 0,
+  "avg_good_proj_P": 0.0,
+  "total_lifts_to_11_3_5": 0,
+  "lifted_witnesses": [],
+  "per_orbit": [
+    {
+      "orbit_idx": 0,
+      "non_f16_symp_arcs": 633,
+      "total_w_tested": 689,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.883
+    },
+    {
+      "orbit_idx": 1,
+      "non_f16_symp_arcs": 610,
+      "total_w_tested": 662,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.845
+    },
+    {
+      "orbit_idx": 2,
+      "non_f16_symp_arcs": 61,
+      "total_w_tested": 71,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.083
+    },
+    {
+      "orbit_idx": 3,
+      "non_f16_symp_arcs": 297,
+      "total_w_tested": 312,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.299
+    },
+    {
+      "orbit_idx": 4,
+      "non_f16_symp_arcs": 215,
+      "total_w_tested": 260,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.244
+    },
+    {
+      "orbit_idx": 5,
+      "non_f16_symp_arcs": 311,
+      "total_w_tested": 333,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.566
+    },
+    {
+      "orbit_idx": 6,
+      "non_f16_symp_arcs": 211,
+      "total_w_tested": 227,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.218
+    },
+    {
+      "orbit_idx": 7,
+      "non_f16_symp_arcs": 295,
+      "total_w_tested": 322,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.31
+    },
+    {
+      "orbit_idx": 8,
+      "non_f16_symp_arcs": 102,
+      "total_w_tested": 106,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.286
+    },
+    {
+      "orbit_idx": 9,
+      "non_f16_symp_arcs": 327,
+      "total_w_tested": 363,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.343
+    },
+    {
+      "orbit_idx": 10,
+      "non_f16_symp_arcs": 472,
+      "total_w_tested": 519,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.726
+    },
+    {
+      "orbit_idx": 11,
+      "non_f16_symp_arcs": 111,
+      "total_w_tested": 129,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.157
+    },
+    {
+      "orbit_idx": 12,
+      "non_f16_symp_arcs": 240,
+      "total_w_tested": 263,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.33
+    },
+    {
+      "orbit_idx": 13,
+      "non_f16_symp_arcs": 102,
+      "total_w_tested": 116,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.123
+    },
+    {
+      "orbit_idx": 14,
+      "non_f16_symp_arcs": 28,
+      "total_w_tested": 29,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.09
+    },
+    {
+      "orbit_idx": 15,
+      "non_f16_symp_arcs": 136,
+      "total_w_tested": 146,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.147
+    },
+    {
+      "orbit_idx": 16,
+      "non_f16_symp_arcs": 96,
+      "total_w_tested": 104,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.109
+    },
+    {
+      "orbit_idx": 17,
+      "non_f16_symp_arcs": 6,
+      "total_w_tested": 6,
+      "max_good_proj": 0,
+      "sum_good_proj": 0,
+      "total_lifts_to_11_3_5": 0,
+      "elapsed_s": 0.035
+    }
+  ],
+  "elapsed_s": 2.721
+}

@@ -1,0 +1,51 @@
+{
+  "complete_pg2_17": {
+    "nodes": 334347,
+    "found": 0
+  },
+  "complete_pg2_16": {
+    "nodes": 440396,
+    "found": 0
+  },
+  "complete_pg2_15": {
+    "nodes": 604772,
+    "found": 0
+  },
+  "complete_pg2_14": {
+    "nodes": 810534,
+    "found": 0
+  },
+  "complete_pg2_13": {
+    "nodes": 998124,
+    "found": 32
+  },
+  "n14_from_complete13": {
+    "n_comp13": 32,
+    "lifts": 0,
+    "hermitian": 0
+  },
+  "n14_from_Regular_HO": {
+    "lifts": 9520,
+    "max_per_sub": 4,
+    "non_grs": 0,
+    "herm_hits": 0
+  },
+  "n14_from_Lunelli_Sce_HO": {
+    "lifts": 0,
+    "max_per_sub": 0,
+    "non_grs": 0,
+    "herm_hits": 0
+  },
+  "n13_from_Regular_HO": {
+    "lifts": 30940,
+    "max_per_sub": 5,
+    "non_grs": 0,
+    "herm_hits": 0
+  },
+  "n13_from_Lunelli_Sce_HO": {
+    "lifts": 0,
+    "max_per_sub": 0,
+    "non_grs": 0,
+    "herm_hits": 0
+  }
+}

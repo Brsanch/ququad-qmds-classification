@@ -1,0 +1,99 @@
+# Exact Classification and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququad Quantum MDS Codes
+
+Companion code, archived SAT/LRAT proof certificates, standalone code verifiers, and machine-readable data for:
+
+> Bryan Sanchez, *Exact Classification and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququad Quantum MDS Codes* (2026).
+
+## Main Results
+
+1. **Sporadic Non-GRS `[[11, 3, 5]]_4` Code and Optimal Children (Theorem 1 & Corollary 1):**
+   - Explicit $S_3$-symmetric Hermitian self-orthogonal $[11, 4, 8]_{16}$ MDS code $G_{11} = [I_4 \mid A_{11}]$ yielding a pure $[[11, 3, 5]]_4$ QMDS code (Schur-square dimension $10$, complete $11$-arc in $\mathrm{PG}(3, 16)$, $|\mathrm{Aut}(C_{11})| = 6$ in $S_{11}$, $\mathrm{PGL}(4, 16)$, and $\mathrm{P}\Gamma\mathrm{L}(4, 16)$, unique up to Hermitian isometry over $\mathbb{F}_{16}$ and up to local-Clifford equivalence among $\mathbb{F}_4$-linear codes).
+   - Derived $\mathbb{F}_4$-linear optimal pure $[[11, 2, 5]]_4$ and degenerate $[[12, 3, 5]]_4$ codes, closing three open entries in Grassl's table (`codetables.de`) from $4\text{--}5$ to exact distance $5$ and raising the $D = 4$, $n + k = 14$ QMDS lower bound in Huber–Wyderka's table from $[[10, 4, 4]]_4$ to $[[11, 3, 5]]_4$.
+2. **Three-Tier Nonexistence and Symplectic Rigidity at `[[10, 2, 5]]_4` (Theorem 2):**
+   - No $[[10, 2, 5]]_4$ code exists over $\mathbb{F}_{16}$ (direct algebraic Cube-and-Conquer SAT proof across $4/4$ completeness formulas verified by both `lrat-check` and `cake_lpr`, plus $1{,}972/1{,}972$ cubes verified by `lrat-check`), over $\mathbb{F}_4$, or over $\Gamma\mathrm{L}(2, \mathbb{F}_4)$-block systematic codes.
+   - Sharp symplectic rigidity collapse between $m = 5$ ($[[9, 1, 5]]_4$: $1{,}536$ strictly non-$\mathbb{F}_{16}$-linear $\mathbb{F}_4$-linear codes) and $m = 6$ ($[[10, 2, 5]]_4$: $0$ non-$\mathbb{F}_{16}$-linear compatible $3$-row-block pairs out of $305{,}856$ directly verified pairs across all $4/4$ canonical determinant tuples).
+3. **Complete $\mathbb{F}_{16}$-Linear and $\mathbb{F}_4$-Linear $q = 4$ QMDS Classification for $d \ge 5$ and $n \le 17$ (Theorem 3, Propositions 1 & 2):**
+   - Independent $\mathrm{PG}(2, 16) \to \mathrm{PG}(3, 16)$ complete-arc lifting ($n \ge 13$ implies GRS via exact $(18 - n)\binom{17}{n-1}$ twisted-cubic counting; no $18$-arc, corroborating Casse 1969, Casse–Glynn 1982, and Kéri 2006), exact $H_{17}^{(k)}$ Hermitian nullspace spectrum, direct $1$-row `lrat-check`/`cake_lpr` non-extendability of $G_{11}$, complete `6/6` two-level direct algebraic Cube-and-Conquer SAT refutation at $(m, k) = (8, 4)$ (`6/6` Level-1 proofs checked by `lrat-check` and `cake_lpr`, `19,530` Level-2 cubes checked by `lrat-check`, `152.22 GB` transient LRAT verified on the fly; corroborating compatibility-graph `lrat-check` refutations at $(m, k) = (7, 5)$ and $(8, 4)$), Ball–Gamboa–Lavrauw's additive-MDS rigidity theorem, and a norm-surjectivity symplectic-to-Hermitian bridge.
+   - Independent $\mathrm{PG}(5, 4)$ line-arc classification for $n \in \{8, 9, 10, 11\}$ reproducing Ball–Gamboa–Lavrauw (2023) (`203` non-linear classes at $n = 10$, of which `20` admit symplectic weights; `1` unique class at $n = 11$ with `0` symplectic weights), revealing non-monotonic symplectic rigidity at $k = 3$. Exhaustive symplectic lifting across all `4,253` raw non-$\mathbb{F}_{16}$-linear symplectic $(10, 16^3, 8)_{16}$ arcs (`4,657` weight vectors; `4,657 × 21,845 = 101,732,165` projective cosets) finds `max |P| = 0` and `0` lifts to `[[11, 3, 5]]_4`, and direct $\mathbb{F}_4$-linear coset enumeration on $S_8$ (`1,365` projective cosets in $\mathrm{PG}(S_8^\perp / S_8)$, `875` full-weight-7 cosets all eliminated at `w_sys = 1`, `|P| = 0`) closes `[[12, 2, 6]]_4`, `[[13, 1, 7]]_4`, and $\mathrm{AME}(14, 4) = [[14, 0, 8]]_4$ among all $\mathbb{F}_4$-linear codes.
+   - Together, all $29$ Singleton-admissible ququad QMDS parameters with $5 \le d \le 9$ and $9 \le n \le 17$ are completely resolved among $\mathbb{F}_{16}$-linear and $\mathbb{F}_4$-linear codes: codes exist iff $(n, k, d) \in \{(9, 1, 5), (10, 0, 6), (11, 3, 5), (17, 9, 5)\}$.
+
+## Quick Verification
+
+### 1. Standalone Zero-Dependency Code Verifier (< 1 s, stock Python 3)
+
+Verifies all three optimal constructions (`[[11, 3, 5]]_4`, `[[11, 2, 5]]_4`, `[[12, 3, 5]]_4`), Schur-square dimension $10$, completeness of the $11$-arc in $\mathrm{PG}(3, 16)$, and all $\binom{11}{4} = 330$ four-ququad submatrix ranks (a standalone Magma verifier is also included at `verifiers/verify_q4_constructions.m`):
+
+```bash
+python3 verifiers/verify_q4_constructions.py
+```
+
+### 2. Archived Compact CNF + LRAT Proof Verification (~2 s)
+
+Checks SHA-256 sums of all archived results and re-verifies all 11 archived CNF + LRAT proofs (`G_11` 1-row non-extendability, all `4/4` $m = 6$ completeness formulas, and all `6/6` $m = 8$ Level-1 completeness formulas) with `lrat-check` and (if installed) the formally verified CakeML checker `cake_lpr`:
+
+```bash
+shasum -a 256 -c results/certificates/SHA256SUMS
+python3 scripts/verify_compact_lrat_bundle.py
+```
+
+### 3. Independent Theorem & Witness Test Suite (< 10 s)
+
+Runs independent verification of all constructions, the rank-$10$ Hermitian-weight uniqueness lemma, the $H_{17}^{(k)}$ GRS spectrum, non-$\mathbb{F}_{16}$-linear $[[9, 1, 5]]_4$ and $[[10, 4, 4]]_4$ witnesses, the $\mathrm{SL}(2, \mathbb{F}_4)$ orbit-stabilizer identity, live NumPy verification of shortened $G_{11}$ (`|P| = 5`), exotic $[[10, 4, 4]]_4$ (`|P| = 0`), and direct $\mathbb{F}_4$-linear non-extendability of $S_8$ (`|P| = 0`), the $\mathrm{PG}(5, 4)$ / BGL class artifacts, all `4/4` $m = 6$ rigidity tuples, all `6/6` $m = 8, k = 4$ two-level direct LRAT certificates, and live `CaDiCaL` + `lrat-check` checks:
+
+```bash
+PYTHONPATH=src pytest -v
+```
+
+### 4. Reproducing Full Proofs & Figures
+
+- **Direct algebraic Cube-and-Conquer SAT proofs for $\mathbb{F}_{16}$-linear `[[10, 2, 5]]_4` (`m = 6`) and `[[12, 4, 5]]_4` (`m = 8`, all `6/6` cases, `CaDiCaL` 3.1.0 + `lrat-check`):**
+  ```bash
+  PYTHONPATH=. python3 scripts/certify_f16_10_2_5_direct_cnc_lrat.py --mode m6_all --workers 4
+  PYTHONPATH=. python3 scripts/certify_f16_m8_all6_direct_lrat.py --workers 6
+  ```
+- **Companion direct LRAT proofs (Hermitian-weight uniqueness, $G_{11}$ 1-row non-extendability, simultaneous 2-row $r_0 = (4, 2^7)$ cross-check):**
+  ```bash
+  PYTHONPATH=. python3 scripts/polish_z5_and_certify_m7_m8_spot.py
+  ```
+- **Exhaustive $\mathbb{F}_4$-linear, rigidity (`4/4` $m = 6$ tuples), and $\Gamma\mathrm{L}(2, \mathbb{F}_4)$-block `[[10, 2, 5]]_4` proofs:**
+  ```bash
+  PYTHONPATH=src python3 scripts/probe_f4_10_2_5.py
+  PYTHONPATH=src python3 scripts/solve_f4_10_2_5.py
+  PYTHONPATH=. python3 scripts/verify_f4_rigidity.py
+  PYTHONPATH=src python3 scripts/solve_gammal2_10_2_5.py
+  ```
+- **Independent $\mathrm{PG}(2, 16) \to \mathrm{PG}(3, 16)$ arc classification ($n \ge 13$) and $G_{11}$ uniqueness:**
+  ```bash
+  PYTHONPATH=. python3 scripts/classify_pg2_16_and_lift_pg3.py
+  PYTHONPATH=. python3 scripts/complete_pg3_16_n13_to_n17.py
+  PYTHONPATH=. python3 scripts/classify_11_3_5_uniqueness.py
+  ```
+- **Independent $\mathrm{PG}(5, 4)$ line-arc classification, $S_8$ direct non-extendability, and $\mathbb{F}_4$-linear $m = 7$ tower closure (including $\mathrm{AME}(14, 4)$):**
+  ```bash
+  PYTHONPATH=. python3 scripts/classify_pg5_4_f4_m7.py
+  PYTHONPATH=. python3 scripts/lift_pg5_4_f4_m7.py
+  PYTHONPATH=. python3 scripts/verify_pg5_4_bgl_classes.py
+  PYTHONPATH=. python3 scripts/verify_s8_f4_non_extendable.py
+  ```
+- **Publication figures:**
+  ```bash
+  python3 scripts/make_figures.py
+  ```
+
+## Repository Structure
+
+- `src/ququad_qmds/` — Core library modules for exact weight enumerators, rational Farkas verification, ququad symplectic local-Clifford gadgets (`pynauty`), and odd-length $\mathbb{F}_4$ AME utilities.
+- `scripts/` — Reproducible proof, classification, figure-generation, proof-bundle checking, and frontier diagnostic drivers.
+- `tests/` — Independent verification test suite (`test_ququad_qmds.py`, `test_core_sanity.py`).
+- `results/` — Machine-readable JSON summary artifacts for every computational result, plus `results/certificates/compact_lrat_proofs.tar.xz` (all 11 compact `cake_lpr`-verified CNF+LRAT proofs) and `results/certificates/SHA256SUMS`. Multi-gigabyte cube LRAT traces (`18.55 GB` at $m = 6$, `152.22 GB` at $m = 8$) are verified on the fly and deterministically reproducible from the archived scripts.
+- `verifiers/` — Standalone zero-dependency Python 3 (`verify_q4_constructions.py`) and Magma (`verify_q4_constructions.m`) verifiers for the three new optimal codes.
+
+## Software Environment
+
+- Python 3.11+ (`pytest`, `numpy`, `scipy`, `highspy`, `python-sat`, `pynauty`; `matplotlib` for figures)
+- C compiler (`clang` / `gcc` with `-O3`)
+- `CaDiCaL` 3.1.0, `lrat-check`, and optionally `cake_lpr` (for SAT proof generation and independent LRAT checking)
+
+## License
+
+MIT License (see `LICENSE`).

@@ -1,0 +1,36 @@
+{
+  "Regular_Hyperoval": {
+    "n=17": {
+      "subs_lifting": 17,
+      "total_lifts": 17,
+      "non_grs_lifts": 0
+    },
+    "n=16": {
+      "subs_lifting": 136,
+      "total_lifts": 272,
+      "non_grs_lifts": 0
+    },
+    "n=15": {
+      "subs_lifting": 680,
+      "total_lifts": 2040,
+      "non_grs_lifts": 0
+    }
+  },
+  "Lunelli_Sce_Hyperoval": {
+    "n=17": {
+      "subs_lifting": 0,
+      "total_lifts": 0,
+      "non_grs_lifts": 0
+    },
+    "n=16": {
+      "subs_lifting": 0,
+      "total_lifts": 0,
+      "non_grs_lifts": 0
+    },
+    "n=15": {
+      "subs_lifting": 0,
+      "total_lifts": 0,
+      "non_grs_lifts": 0
+    }
+  }
+}

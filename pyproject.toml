@@ -1,0 +1,23 @@
+[project]
+name = "ququad-qmds-classification"
+version = "1.0.0"
+description = "Verification code, SAT/LRAT proof generators, and data for the classification of F_16- and F_4-linear ququad quantum MDS codes (d >= 5, n <= 17)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Bryan Sanchez", email = "bryansanchez.bas@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "highspy>=1.7",
+    "python-sat>=1.8",
+    "pynauty>=2.8",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

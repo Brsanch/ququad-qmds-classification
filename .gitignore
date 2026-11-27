@@ -1,0 +1,23 @@
+# Python & compiled binaries
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.dylib
+*.so
+*.o
+*.egg-info/
+build/
+dist/
+
+# Manuscript & local notes (kept outside the public code archive)
+paper/
+reviews/
+docs/
+scratch/
+CLAUDE.md
+
+# Transient raw LRAT proofs regenerated on demand
+*.lrat
+*.drat
+.DS_Store
