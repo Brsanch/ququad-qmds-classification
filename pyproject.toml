@@ -1,6 +1,6 @@
 [project]
 name = "ququad-qmds-classification"
-version = "1.0.0"
+version = "1.0.1"
 description = "Verification code, SAT/LRAT proof generators, and data for the classification of F_16- and F_4-linear ququad quantum MDS codes (d >= 5, n <= 17)"
 readme = "README.md"
 license = { text = "MIT" }

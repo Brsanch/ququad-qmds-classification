@@ -710,3 +710,66 @@ def test_m8_all6_two_level_direct_lrat_artifact_and_live_cube() -> None:
                 break
         else:
             raise AssertionError("Expected at least one zero-solution F_cover2 cube among first 10 cubes")
+
+
+def test_cake_lpr_m6_and_companion_artifacts_and_live_check() -> None:
+    """Audit full m=6 (4 covers + 1,972 cubes) + G_11 + 6/6 m=8 Level-1 cake_lpr checker log
+    and fail-closed live-verify G_11 1-row non-extendability with both lrat-check and cake_lpr."""
+    import sys
+    import tempfile
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts.certify_cake_lpr_m6 import _solve_and_check, _verify_binaries
+    from scripts.polish_z5_and_certify_m7_m8_spot import build_direct_extend_row_cnf
+
+    data = json.loads(Path("results/cake_lpr_m6.json").read_text())
+    s = data["m6_summary"]
+    assert s["status"] == "ALL_VERIFIED_LRAT_AND_CAKE_LPR"
+    assert s["covers_total"] == 4 and s["covers_cake_lpr_verified"] == 4
+    assert s["cubes_total"] == 1972
+    assert s["cubes_lrat_verified"] == 1972
+    assert s["cubes_cake_lpr_verified"] == 1972
+    assert s["total_lrat_bytes"] == 18548741388
+
+    assert len(data["m6_cases"]) == 4
+    total_cubes = 0
+    for case in data["m6_cases"]:
+        cov = case["cover"]
+        assert cov["lrat_check"] == "VERIFIED" and cov["cake_lpr"] == "s VERIFIED UNSAT"
+        assert len(cov["cnf_sha256"]) == 64 and len(cov["lrat_sha256"]) == 64
+        assert len(case["cubes"]) == case["cubes_total"]
+        total_cubes += len(case["cubes"])
+        assert all(
+            c["lrat_check"] == "VERIFIED"
+            and c["cake_lpr"] == "s VERIFIED UNSAT"
+            and len(c["cnf_sha256"]) == 64
+            and len(c["lrat_sha256"]) == 64
+            for c in case["cubes"]
+        )
+    assert total_cubes == 1972
+
+    comp = data["companion_cake_lpr_proofs"]
+    g11 = comp["g11_1row_non_extendability"]
+    assert g11["lrat_check"] == "VERIFIED" and g11["cake_lpr"] == "s VERIFIED UNSAT"
+    assert g11["lrat_bytes"] == 618723 and len(g11["cnf_sha256"]) == 64 and len(g11["lrat_sha256"]) == 64
+    assert len(comp["m8_level1_covers"]) == 6
+    assert all(
+        c["lrat_check"] == "VERIFIED"
+        and c["cake_lpr"] == "s VERIFIED UNSAT"
+        and len(c["cnf_sha256"]) == 64
+        and len(c["lrat_sha256"]) == 64
+        for c in comp["m8_level1_covers"]
+    )
+
+    # Fail-closed live check: verify binaries exist and G_11 1-row passes live lrat-check + cake_lpr
+    _verify_binaries()
+    G11 = build_11_3_5_generator()
+    A11 = np.array([row[4:] for row in G11], dtype=np.uint8)
+    cnf, _ = build_direct_extend_row_cnf(A11)
+    with tempfile.TemporaryDirectory() as td:
+        cp = Path(td) / "g11.cnf"
+        lp = Path(td) / "g11.lrat"
+        cnf.write_dimacs(cp)
+        rec = _solve_and_check(cp, lp)
+    assert rec["lrat_check"] == "VERIFIED" and rec["cake_lpr"] == "s VERIFIED UNSAT"
+    assert rec["cnf_sha256"] == g11["cnf_sha256"]
+
