@@ -1,4 +1,5 @@
-// Magma verification helper for the three q = 4 stabilizer codes (4-5 -> 5 on codetables.de):
+// Magma transcription of verify_codetables_q4.py (not executed by the author) for the new q = 4 code
+// and its two derived codes (4-5 -> 5 on codetables.de):
 //   1. [[11, 3, 5]]_4 (pure F_16-linear non-GRS quantum MDS)
 //   2. [[11, 2, 5]]_4 (pure F_4-linear stabilizer code)
 //   3. [[12, 3, 5]]_4 (degenerate/impure F_4-linear stabilizer code)

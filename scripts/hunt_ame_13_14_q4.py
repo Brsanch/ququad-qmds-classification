@@ -3,9 +3,9 @@
        - AME(13, 4): ALL 4,096 Z_13-circulants, ALL 65,536 bordered Z_12-circulants over F_4.
        - AME(14, 4): ALL 16,384 bordered Z_13-circulants, ALL 16,384 Z_14-circulants over F_4.
   2. Exact incremental-subset C Simulated Annealing / Tabu Search over:
-       - Full F_2-additive 2n x 2n binary graph states (validated first on Known-SAT AME(10,4) & AME(11,4)!),
-         seeded from our 26/1716 (2/132) Z_13 near-miss + random restarts for AME(13,4), and for AME(14,4).
-       - F_4-linear n x n symmetric graph states over F_4 (validated first on Known-SAT AME(10,4) & AME(11,4)!).
+       - Full F_2-additive 2n x 2n binary graph states (validated first on Known-SAT AME(10,4) & AME(11,4)),
+         seeded from the 26/1716 (2/132) Z_13 near-miss + random restarts for AME(13,4), and for AME(14,4).
+       - F_4-linear n x n symmetric graph states over F_4 (validated first on Known-SAT AME(10,4) & AME(11,4)).
 """
 
 from __future__ import annotations
@@ -61,11 +61,11 @@ static uint64_t rng_next(uint64_t *st) {
     return x * 0x2545F4914F6CDD1DULL;
 }
 
-/* Incremental SA/Tabu search for F_2-additive binary graph state [[n, 0, m+1]]_4!
+/* Incremental SA/Tabu search for F_2-additive binary graph state [[n, 0, m+1]]_4.
  * Precomputes for each unordered ququad pair (q1 < q2) the exact list of subsets S
  * that contain EXACTLY ONE of {q1, q2} — flipping any of the 4 edges between q1 and q2
- * can ONLY change the rank of those subsets! (And flipping an intra-ququad edge (2q, 2q+1)
- * NEVER changes A[S, S^c] at all — intra-ququad edges are local Cliffords in Sp(4, 2)!!)
+ * can ONLY change the rank of those subsets. (And flipping an intra-ququad edge (2q, 2q+1)
+ * NEVER changes A[S, S^c] at all — intra-ququad edges are local Cliffords in Sp(4, 2))
  */
 int sa_f2_ququad_graph(
     int n,
@@ -245,9 +245,9 @@ int scan_f4_structured_13(const int *subs13, int n_subs13, const int *subs12b, i
     }
     out_best[0] = best_z13; out_best[1] = best_z13_mask;
 
-    /* 2. Exhaustive ALL 4^7 * 3 = 49152 bordered Z_12-circulants over F_4 (border edge in {1,2,3}, D0 has s=1..6 -> 6 entries + s=6 self-paired = 6 entries total!) */
-    /* Wait: for Z_12, shifts {1,11},{2,10},{3,9},{4,8},{5,7} (5 pairs) + {6} (1 self-inverse) = 6 entries in F_4 -> 4^6 = 4096,
-     * plus border-to-even/odd (2 entries in F_4 -> 16) = 65,536 total! */
+    /* 2. Exhaustive ALL 4^7 * 3 = 49152 bordered Z_12-circulants over F_4 (border edge in {1,2,3}, D0 has s=1..6 -> 6 entries + s=6 self-paired = 6 entries total) */
+    /* For Z_12, shifts {1,11},{2,10},{3,9},{4,8},{5,7} (5 pairs) + {6} (1 self-inverse) = 6 entries in F_4 -> 4^6 = 4096,
+     * plus border-to-even/odd (2 entries in F_4 -> 16) = 65,536 total. */
     int best_b12 = n_subs12b + 1, best_b12_mask = -1;
     for (int bval = 1; bval < 16; bval++) {
         uint8_t be = (uint8_t)(bval & 3);
@@ -282,7 +282,7 @@ int scan_f4_structured_13(const int *subs13, int n_subs13, const int *subs12b, i
 
 int scan_f4_structured_14(const int *subs14_b13, int n_subs_b13, const int *subs14_z14, int n_subs_z14, int *out_best) {
     uint8_t adj[16][16];
-    /* 1. ALL 4^6 = 4096 bordered Z_13-circulants (border val = 1 WLOG by Sp(2,4) scaling on border!) */
+    /* 1. ALL 4^6 = 4096 bordered Z_13-circulants (border val = 1 WLOG by Sp(2,4) scaling on border) */
     int best_b13 = n_subs_b13 + 1, best_b13_mask = -1;
     for (int mask = 0; mask < 4096; mask++) {
         memset(adj, 0, sizeof(adj));
@@ -538,7 +538,7 @@ def main() -> None:
         out[f"sanity_ame_{n}_4"] = {"f2_best": int(c2), "f4_best": int(c4)}
 
     print("\n=== 2. Exhaustive Structured F_4-Linear Graph-State Scans (AME(13,4) & AME(14,4)) ===", flush=True)
-    # Orbit-deduplicated subsets for Z_13, bordered Z_12 (step=2 for even/odd border weights!), bordered Z_13, Z_14
+    # Orbit-deduplicated subsets for Z_13, bordered Z_12 (step=2 for even/odd border weights), bordered Z_13, Z_14
     def dedup_cyclic(n: int, m: int, cyc: int, step: int = 1) -> np.ndarray:
         seen = set(); orbs = []
         for sub in itertools.combinations(range(n), m):
@@ -576,7 +576,7 @@ def main() -> None:
     workers = 4
     print(f"\n=== 3. {workers}-Core Incremental-Flip SA Hunt: AME(13, 4) (F_2-additive & F_4-linear) ===", flush=True)
     subs13_full = np.array(list(itertools.combinations(range(13), 6)), dtype=np.int32)
-    seed_rows_z13 = _z13_seed_rows(5, 25, 3678)  # our 26/1716 near-miss!
+    seed_rows_z13 = _z13_seed_rows(5, 25, 3678)  # the 26/1716 near-miss.
     rng = np.random.default_rng(20261127)
     tasks_f2_13 = []
     for w in range(workers):

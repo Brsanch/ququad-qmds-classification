@@ -1,11 +1,11 @@
 """Reproducible Exhaustive Uniqueness Classification of ALL 1,808 Canonical F_16-Linear
-[[11, 3, 5]]_4 ([11, 4, 8]_16 Hermitian MDS) Solutions Modulo PGammaL(4, 16)!
+[[11, 3, 5]]_4 ([11, 4, 8]_16 Hermitian MDS) Solutions Modulo PGammaL(4, 16).
 
 Verifies:
   1. Dumps all 1,808 canonical solutions across all 6 canonical r0 cases.
   2. Verifies Schur-square dimension == 10 (strictly non-GRS) for ALL 1,808 solutions.
   3. Computes exact PGammaL(4, 16) canonical 6-tuple for ALL 1,808 solutions and confirms
-     they collapse to EXACTLY 1 unique sporadic complete 11-arc class with |Aut_{PGL}| = |Aut_{PGammaL}| = 6!
+     they collapse to EXACTLY 1 unique sporadic complete 11-arc class with |Aut_{PGL}| = |Aut_{PGammaL}| = 6.
 """
 
 from __future__ import annotations

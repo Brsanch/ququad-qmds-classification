@@ -1,10 +1,10 @@
 """EXHAUSTIVE 4-Core C Solver for ALL F_16-linear Hermitian Self-Orthogonal [n, k, n-k+1]_16 MDS Codes
 at m = 8:
-  - k = 4 -> [[12, 4, 5]]_4 ([12, 4, 9]_16)   [codetables.de OPEN 4-5!]
-  - k = 5 -> [[13, 3, 6]]_4 ([13, 5, 9]_16)   [codetables.de OPEN 5-6!]
+  - k = 4 -> [[12, 4, 5]]_4 ([12, 4, 9]_16)   [codetables.de OPEN 4-5]
+  - k = 5 -> [[13, 3, 6]]_4 ([13, 5, 9]_16)   [codetables.de OPEN 5-6]
   - k = 6 -> [[14, 2, 7]]_4 ([14, 6, 9]_16)   (already known closed at d=6)
 
-Uses our validated _f16_m7_ext.dylib (which already handles m <= 8, since Row16 has v[8]!).
+Uses the _f16_m7_ext.dylib library (which already handles m <= 8, since Row16 has v[8]).
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from pathlib import Path
 import numpy as np
 
 from scripts.solve_f16_qmds_tower import canonical_r0_cases, stab_perms
+from scripts.solve_f16_m7_full_tower import _load_lib as build_and_load_m7_ext
 from scripts.solve_f16_m7_full_tower import check_grs_schur_dim
 
 SO_PATH = Path("src/ququad_qmds/_f16_m7_ext.dylib")
@@ -58,8 +59,9 @@ def _worker_m8(r0):
 
 def main() -> None:
     t0 = time.time()
+    build_and_load_m7_ext(compile_lib=True)  # build the shared library before the workers load it
     cases = canonical_r0_cases(8)
-    # Sort largest |Stab| first so fastest cases finish immediately!
+    # Sort largest |Stab| first so fastest cases finish immediately.
     cases.sort(key=lambda r: -len(stab_perms(r)))
     print(f"=== EXHAUSTIVE F_16-Linear m=8 Tower: [[12,4,5]]_4 & [[13,3,6]]_4 ({len(cases)} canon r0 cases) ===", flush=True)
     results = []

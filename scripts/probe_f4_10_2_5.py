@@ -1,4 +1,4 @@
-"""Exact Exhaustive Solver for ALL F_4-linear [[9, 1, 5]]_4 (Known-SAT) and [[10, 2, 5]]_4 (Target)!
+"""Exact Exhaustive Solver for ALL F_4-linear [[9, 1, 5]]_4 (Known-SAT) and [[10, 2, 5]]_4 (Target).
 
 Theorem: An F_4-linear symplectic self-orthogonal [[n, n-8, 5]]_4 code (n in {9, 10}, m = n - 4 in {5, 6})
 has exact block-systematic stabilizer generator G_S = [I_8 | M] where M is a 4 x m block matrix of 2x2 matrices
@@ -9,20 +9,20 @@ M_{i, j} in GL(2, F_4) such that:
   2. Writing M_{r, j} = U^{(r)}_j * D(d_j) for r in {1, 2, 3}:
        - Independent left local Cliffords on ququads 1, 2, 3 normalize U^{(r)}_0 = D(c_r), c_r in {1, 2, 3}.
        - Global SL(2, F_4) conjugation (ququad 0 + column compensation) acts on Row 1 by
-         U_j -> D(c_1) L^{-1} D(c_1)^{-1} U_j L (order 60), restricting Row 1 to canonical orbit reps!
+         U_j -> D(c_1) L^{-1} D(c_1)^{-1} U_j L (order 60), restricting Row 1 to canonical orbit reps.
        - Row-r self-orthogonality + orthogonality to Row 0 + 2x2 block invertibility with Row 0:
-           U_j in GL(2, F_4), det(U_{j1} ^ U_{j2}) != 0 (partial spread!),
+           U_j in GL(2, F_4), det(U_{j1} ^ U_{j2}) != 0 (partial spread),
            XOR_j d_j U_j == 0,  XOR_j d_j det(U_j) == 1.
        - Pair (U, V) compatibility (Rows r1, r2):
            XOR_j d_j U_j J_2 V_j^T == 0,
            all C(m, 2) 2x2 block minors of (U, V) invertible,
-           all C(m, 3) 3x3 block minors of (I, U, V) invertible (via exact 2x2 Schur complement!).
+           all C(m, 3) 3x3 block minors of (I, U, V) invertible (via exact 2x2 Schur complement).
        - Triple (U, V, W) compatibility (Rows 1, 2, 3):
            all C(m, 3) 3x3 block minors of (U, V, W) invertible,
-           all C(m, 4) 4x4 block minors of (I, U, V, W) invertible!
+           all C(m, 4) 4x4 block minors of (I, U, V, W) invertible.
 
-Every witness found is independently verified via full symplectic orthogonality + exact C(n, 4) rank-8 check!
-Validated first on Known-SAT [[9, 1, 5]]_4 (both with and without SL(2, F_4) orbit symmetry!).
+Every witness found is independently verified via full symplectic orthogonality + exact C(n, 4) rank-8 check.
+Validated first on Known-SAT [[9, 1, 5]]_4 (both with and without SL(2, F_4) orbit symmetry).
 """
 
 from __future__ import annotations
@@ -172,7 +172,7 @@ static int cmp_rowu_6(const RowU *a, const RowU *b, int m) {
     return 0;
 }
 
-/* Check if row r is the lexicographic minimum of its SL(2, F_4) orbit (order 60)! */
+/* Check if row r is the lexicographic minimum of its SL(2, F_4) orbit (order 60). */
 static int is_sl_canon(const RowU *r, int m) {
     uint8_t c = GL_DET[r->u[0]];
     uint8_t dc = m2_pack(c, 0, 0, 1);
@@ -192,8 +192,8 @@ static int is_sl_canon(const RowU *r, int m) {
 
 /* Check exact pair compatibility between normalized rows U and V:
  * 1. Orthogonality: XOR_j d_j * (U_j J_2 V_j^T) == 0
- * 2. 2x2 block minors of (U, V): all V_j * U_j^{-1} pairwise invertible!
- * 3. 3x3 block minors of (I, U, V): via exact 2x2 Schur complement!
+ * 2. 2x2 block minors of (U, V): all V_j * U_j^{-1} pairwise invertible.
+ * 3. 3x3 block minors of (I, U, V): via exact 2x2 Schur complement.
  */
 static inline int pair_compat(int m, const uint8_t *d, const RowU *U, const RowU *V) {
     /* 1. Orthogonality */
@@ -203,7 +203,7 @@ static inline int pair_compat(int m, const uint8_t *d, const RowU *U, const RowU
     }
     if (acc) return 0;
 
-    /* 2. 2x2 minors of (U, V): q[j] = V_j * U_j^{-1} (column ops multiply on RIGHT!) */
+    /* 2. 2x2 minors of (U, V): q[j] = V_j * U_j^{-1} (column ops multiply on RIGHT) */
     uint8_t q[6];
     for (int j = 0; j < m; j++) {
         q[j] = GL_MUL_ID[V->u[j]][GL_INV_ID[U->u[j]]];
@@ -213,8 +213,8 @@ static inline int pair_compat(int m, const uint8_t *d, const RowU *U, const RowU
     }
 
     /* 3. 3x3 minors of (I, U, V): for every j1 < j2 < j3,
-     * W_{j1, jk} = (V_{jk} ^ V_{j1}) * (U_{jk} ^ U_{j1})^{-1} must satisfy det(W_{j1,j2} ^ W_{j1,j3}) != 0!
-     * Note both V_{jk}^V_{j1} and U_{jk}^U_{j1} are guaranteed in GL(2,4)! */
+     * W_{j1, jk} = (V_{jk} ^ V_{j1}) * (U_{jk} ^ U_{j1})^{-1} must satisfy det(W_{j1,j2} ^ W_{j1,j3}) != 0.
+     * Note both V_{jk}^V_{j1} and U_{jk}^U_{j1} are guaranteed in GL(2,4). */
     for (int j1 = 0; j1 < m - 2; j1++) {
         uint8_t u1 = GL_MAT[U->u[j1]], v1 = GL_MAT[V->u[j1]];
         uint8_t w[6];
@@ -230,7 +230,7 @@ static inline int pair_compat(int m, const uint8_t *d, const RowU *U, const RowU
     return 1;
 }
 
-/* Check triple (U, V, W) 3x3 minors of (U, V, W) AND 4x4 minors of (I, U, V, W)! */
+/* Check triple (U, V, W) 3x3 minors of (U, V, W) AND 4x4 minors of (I, U, V, W). */
 static inline int triple_compat(int m, const RowU *U, const RowU *V, const RowU *W) {
     uint8_t M[6][6];
     /* 1. C(m, 3) 3x3 block minors of (U, V, W) -> 6x6 over F_4 */
@@ -244,7 +244,7 @@ static inline int triple_compat(int m, const RowU *U, const RowU *V, const RowU 
             }
         }
     }
-    /* 2. C(m, 4) 4x4 block minors of (I, U, V, W) -> Schur-reduced to 6x6 by XORing col j1 into j2, j3, j4! */
+    /* 2. C(m, 4) 4x4 block minors of (I, U, V, W) -> Schur-reduced to 6x6 by XORing col j1 into j2, j3, j4. */
     for (int j1 = 0; j1 < m; j1++) {
         uint8_t u1 = GL_MAT[U->u[j1]], v1 = GL_MAT[V->u[j1]], w1 = GL_MAT[W->u[j1]];
         for (int j2 = j1 + 1; j2 < m; j2++) {
@@ -320,9 +320,9 @@ static void enum_rows_rec(
     }
 }
 
-/* Solve one canonical d = (d_0..d_{m-1}) case for F_4-linear [[m+4, m-4, 5]]_4!
+/* Solve one canonical d = (d_0..d_{m-1}) case for F_4-linear [[m+4, m-4, 5]]_4.
  * Mode:
- *   use_sl_sym = 1: restrict Row 1 (index a) to canonical SL(2, F_4) orbits (60x faster, exact!).
+ *   use_sl_sym = 1: restrict Row 1 (index a) to canonical SL(2, F_4) orbits (60x faster, exact).
  *   stop_first = 1: stop on first valid witness.
  *   stats_out: [n_rows, n_canon_rows, total_deg, total_tri, total_sols]
  *   witness_out: 3 * m uint8_t packed 2x2 matrices of U^{(1)}, U^{(2)}, U^{(3)} (if found).
@@ -368,9 +368,9 @@ int solve_f4_mds_case(
     int *nbrs = (int *)malloc((size_t)N * sizeof(int));
 
     /* For each Row 1 candidate a in r1_list[0..limit-1]:
-     * Find ALL compatible Row 2/3 candidates b in [0..N-1] (if !use_sl_sym, b > a; if use_sl_sym, b != a, and we can enforce b < c!).
-     *Wait: with use_sl_sym=1, a is canonical under SL(2,F_4) (which acts SIMULTANEOUSLY on (a, b, c)!),
-     * so we MUST allow ALL b != a (NOT just b > a!), with b < c to avoid (b, c) swap duplicates! */
+     * Find ALL compatible Row 2/3 candidates b in [0..N-1] (if !use_sl_sym, b > a; if use_sl_sym, b != a, and we can enforce b < c).
+     *With use_sl_sym=1, a is canonical under SL(2,F_4) (which acts SIMULTANEOUSLY on (a, b, c)),
+     * so we MUST allow ALL b != a (NOT just b > a), with b < c to avoid (b, c) swap duplicates. */
     for (int ia = 0; ia < limit; ia++) {
         int a = r1_list[ia];
         const RowU *Ua = &pool.rows[a];
@@ -395,7 +395,7 @@ int solve_f4_mds_case(
             }
         }
         total_deg += deg;
-        /* Now search compatible pairs (b, c) among nbrs[0..deg-1] with ib < ic! */
+        /* Now search compatible pairs (b, c) among nbrs[0..deg-1] with ib < ic. */
         for (int ib = 0; ib < deg; ib++) {
             int b = nbrs[ib];
             const RowU *Ub = &pool.rows[b];
@@ -442,7 +442,7 @@ def _diag2(d: int) -> np.ndarray:
 def verify_f4_mds_witness(d_tup: tuple[int, ...], wit_flat: np.ndarray) -> bool:
     """Independently build full 8 x 2n stabilizer G_S over F_4 and verify:
       1. Exact F_4 symplectic self-orthogonality X Z^T ^ Z X^T == 0.
-      2. Exact full rank 8 on ALL C(n, 4) 4-ququad subsets (proving d(S^perp) == 5, hence [[n, n-8, 5]]_4!).
+      2. Exact full rank 8 on ALL C(n, 4) 4-ququad subsets (proving d(S^perp) == 5, hence [[n, n-8, 5]]_4).
     """
     m = len(d_tup)
     n = 4 + m
@@ -472,12 +472,18 @@ def verify_f4_mds_witness(d_tup: tuple[int, ...], wit_flat: np.ndarray) -> bool:
     return True
 
 
-def main() -> None:
-    t0 = time.time()
+def build_f4_mds_lib() -> Path:
+    """Write and compile the F_4-linear enumeration library from C_F4_MDS and return its path."""
     c_path = Path("src/ququad_qmds/_f4_mds.c")
     so_path = Path("src/ququad_qmds/_f4_mds.dylib")
     c_path.write_text(C_F4_MDS)
     subprocess.run(["clang", "-O3", "-shared", "-fPIC", str(c_path), "-o", str(so_path)], check=True)
+    return so_path
+
+
+def main() -> None:
+    t0 = time.time()
+    so_path = build_f4_mds_lib()
     lib = ctypes.CDLL(str(so_path))
     lib.solve_f4_mds_case.argtypes = [
         ctypes.c_int,
@@ -519,7 +525,7 @@ def main() -> None:
             flush=True,
         )
         out["known_sat_9_1_5"].append({"d": list(dt), "stats": [int(x) for x in stats], "verified": ok})
-    assert any(x["verified"] for x in out["known_sat_9_1_5"]), "Known-SAT [[9,1,5]]_4 failed!"
+    assert any(x["verified"] for x in out["known_sat_9_1_5"]), "Known-SAT [[9,1,5]]_4 failed"
 
     # 2. Target Pilot / Exhaustive Probe: F_4-linear [[10, 2, 5]]_4 (m = 6)
     print("\n=== 2. Target Probe: F_4-linear [[10, 2, 5]]_4 (m = 6) ===", flush=True)
@@ -535,7 +541,7 @@ def main() -> None:
         stats = np.zeros(5, dtype=np.int64)
         wit = np.zeros(3 * 6, dtype=np.uint8)
         ts = time.time()
-        # First pilot: check 200 canonical Row-1 orbits to measure exact rows/canon/rate before full sweep!
+        # First pilot: check 200 canonical Row-1 orbits to measure exact rows/canon/rate before full sweep.
         nsol = lib.solve_f4_mds_case(
             6, d_arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
             1, 1, 200,

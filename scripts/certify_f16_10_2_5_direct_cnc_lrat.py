@@ -1,8 +1,8 @@
-"""100% End-to-End Direct Algebraic Cube-and-Conquer SAT + CaDiCaL 3.1.0 --lrat + lrat-check Certifier
+"""End-to-End Direct Algebraic Cube-and-Conquer SAT + CaDiCaL 3.1.0 --lrat + lrat-check Certifier
 for ALL F_16-linear Hermitian Self-Orthogonal [[10, 2, 5]]_4 (m = 6, k = 4) QMDS Codes
-(GRS AND non-GRS!), with ZERO C pre-filtering and ZERO unverified enumeration!
+(GRS AND non-GRS), with ZERO C pre-filtering and ZERO unverified enumeration.
 
-Zero-Trust Heule-Style Cube-and-Conquer Architecture:
+Cube-and-Conquer architecture (after Heule et al.):
   For each of the 4 canonical Row-0 cases r0 (ordered smallest equal-r0 block first -> pure column perm):
     1. Completeness Proof (F_cover, lrat-check verified):
          Build pure algebraic Row-1 CNF F_row1(r0) over u0[0..m-1] in F_16* enforcing:
@@ -10,19 +10,19 @@ Zero-Trust Heule-Style Cube-and-Conquer Architecture:
            - Sound pure-CNF symmetry breaking: U_5 row scaling e5(A1[0]) == 0,
              e3(u0[0]) <= e3(u0[j]) on B0\\{0}, strict sorting on B0\\{0} and every other equal-r0 block B.
          Conjoin blocking clauses for every cube c in C_1..C_T and prove F_cover UNSAT via
-         CaDiCaL 3.1.0 --lrat + standalone lrat-check ('c VERIFIED')!
-         -> Formally certifies (ZERO trust in enumeration!) that EVERY valid Row 1 is in {C_1..C_T}.
+         CaDiCaL 3.1.0 --lrat + standalone lrat-check ('c VERIFIED').
+         -> Formally certifies (ZERO trust in enumeration) that EVERY valid Row 1 is in {C_1..C_T}.
     2. Direct Algebraic Per-Cube Refutation (F_cube(r0, u0), lrat-check verified):
          For each cube u0 in {C_1..C_T}, emit the pure algebraic CNF F_cube(r0, u0) over the two
          remaining variable rows (u1, u2) directly encoding:
            - Exact Hermitian self-orthogonality: Norm(A2)=Norm(A3)=1, <r0,A2>=<r0,A3>=<A1,A2>=<A1,A3>=<A2,A3>=0
            - Exact MDS minor non-vanishing of ALL orders 1, 2, 3, 4 via Schur-complement AllDifferent
-             (with constant-substituted u0 eliminating all redundant u0/slope0 variables!)
+             (with constant-substituted u0 eliminating all redundant u0/slope0 variables)
            - Sound row symmetry breaking on (u1, u2): e5(A2[0])=e5(A3[0])=0, (u1[0],u1[1]) < (u2[0],u2[1]).
-         Run CaDiCaL 3.1.0 --lrat + standalone lrat-check ('c VERIFIED') on EVERY cube!
+         Run CaDiCaL 3.1.0 --lrat + standalone lrat-check ('c VERIFIED') on EVERY cube.
 
 Validated FIRST on Known-SAT m = 5, k = 4 ([[9, 1, 5]]_4, all 4 r0 cases -> F_cover UNSAT_LRAT_VERIFIED
-and exact SAT_VERIFIED witnesses decoded and checked independently on all minors & Hermitian products!).
+and exact SAT_VERIFIED witnesses decoded and checked independently on all minors & Hermitian products).
 """
 
 from __future__ import annotations
@@ -60,7 +60,7 @@ for _x in range(1, 16):
 
 def order_r0_opt(r0: tuple[int, ...]) -> tuple[int, ...]:
     """Permute r0 so the smallest equal-value block comes first (pure S_m column perm -> maximizes
-    Stab_{S_m}(r0) strict sorting on all remaining blocks without interacting with col 0 U_5 fixing!)."""
+    Stab_{S_m}(r0) strict sorting on all remaining blocks without interacting with col 0 U_5 fixing)."""
     cnt = Counter(r0)
     return tuple(sorted(r0, key=lambda v: (cnt[v], v)))
 
@@ -76,7 +76,7 @@ def equal_blocks(r0: tuple[int, ...]) -> list[list[int]]:
 
 
 def enum_row1_cubes(r0: tuple[int, ...]) -> list[tuple[int, ...]]:
-    """Enumerate candidate Row-1 u0 tuples (verified 100% exhaustive by F_cover + lrat-check!)."""
+    """Enumerate candidate Row-1 u0 tuples (verified exhaustive by F_cover + lrat-check)."""
     m = len(r0)
     blocks = equal_blocks(r0)
     B0 = blocks[0]
@@ -184,8 +184,8 @@ def build_cube_k4_cnf(
     u0: tuple[int, ...],
     relax_r0_triples_only: bool = False,
 ) -> tuple[DirectF16CNF, list[list[F16Var]]]:
-    """Build ultra-compact 100% direct algebraic CNF for Rows 2 & 3 (u1, u2) given fixed (r0, u0)!
-    Substitutes the known constants r0[j] and u0[j] directly so zero redundant u0/slope0 vars exist!
+    """Build ultra-compact direct algebraic CNF for Rows 2 & 3 (u1, u2) given fixed (r0, u0).
+    Substitutes the known constants r0[j] and u0[j] directly so zero redundant u0/slope0 vars exist.
     """
     m = len(r0)
     cnf = DirectF16CNF()
@@ -204,7 +204,7 @@ def build_cube_k4_cnf(
         cnf.add_xor_parity([-u[r][j].e3[(1 - r0_e3[j]) % 3] for j in range(m)], 1)
         cnf.add_xor_parity([-u[r][j].e3[(0 - r0_e3[j]) % 3] for j in range(m)], 0)
 
-    # 2. <r0, A_r> == 0 AND <A1, A_r> == 0 (BOTH linear in u[r] -> direct 4-bit lookup from u[r].oh!)
+    # 2. <r0, A_r> == 0 AND <A1, A_r> == 0 (BOTH linear in u[r] -> direct 4-bit lookup from u[r].oh)
     for r in range(2):
         tb_r0: list[list[int]] = [[], [], [], []]
         tb_a1: list[list[int]] = [[], [], [], []]
@@ -243,7 +243,7 @@ def build_cube_k4_cnf(
     #   - (r0, r2) & (r0, r3): AllDifferent(u[0]), AllDifferent(u[1])
     cnf.add_all_diff(u[0])
     cnf.add_all_diff(u[1])
-    #   - (r1, r2) & (r1, r3): u[r][j] / u0[j] all distinct! (ZERO extra vars — direct binary clauses!)
+    #   - (r1, r2) & (r1, r3): u[r][j] / u0[j] all distinct. (ZERO extra vars — direct binary clauses)
     for r in range(2):
         for j1 in range(m):
             for j2 in range(j1 + 1, m):
@@ -265,8 +265,8 @@ def build_cube_k4_cnf(
             du_r.append([cnf.xor_pair_nonzero(u[r][j], u[r][j1]) for j in range(j1 + 1, m)])
         du.append(du_r)
 
-    #   - (r0, r1, r2) & (r0, r1, r3): slope s[j1][j] = du[r][j1][j] / (u0[j] ^ u0[j1]) all distinct!
-    #     ZERO extra vars — direct binary clauses on du[r][j1].oh!!
+    #   - (r0, r1, r2) & (r0, r1, r3): slope s[j1][j] = du[r][j1][j] / (u0[j] ^ u0[j1]) all distinct.
+    #     ZERO extra vars — direct binary clauses on du[r][j1].oh.
     for r in range(2):
         for j1 in range(m - 2):
             L = m - 1 - j1
@@ -278,14 +278,14 @@ def build_cube_k4_cnf(
                         v2 = int(MUL16[v1, ratio])
                         cnf.add([-du[r][j1][i1].oh[v1], -du[r][j1][i2].oh[v2]])
 
-    #   - (r0, r2, r3): slope s023[j1][idx] = du[1][j1][idx] / du[0][j1][idx], AllDifferent!
+    #   - (r0, r2, r3): slope s023[j1][idx] = du[1][j1][idx] / du[0][j1][idx], AllDifferent.
     for j1 in range(m - 2):
         row_s = [cnf.div_var(du[1][j1][idx], du[0][j1][idx], with_bits=False) for idx in range(m - 1 - j1)]
         cnf.add_all_diff(row_s)
 
     if not relax_r0_triples_only:
-        # 6. Order-3 MDS minors NOT containing r0: (r1, r2, r3)!
-        #    Rows [1; w0; w1] where w_r[j] = u[r][j] / u0[j] (constant scaling of u[r][j] -> 4 bits via lookup!)
+        # 6. Order-3 MDS minors NOT containing r0: (r1, r2, r3).
+        #    Rows [1; w0; w1] where w_r[j] = u[r][j] / u0[j] (constant scaling of u[r][j] -> 4 bits via lookup)
         w_bits: list[list[list[int]]] = [[], []]
         for r in range(2):
             for j in range(m):
@@ -310,11 +310,11 @@ def build_cube_k4_cnf(
             cnf.add_all_diff(row_s123)
 
         # 7. Order-4 MDS minors (r0, r1, r2, r3):
-        #    Schur complement of s01[j1][idx] = du[0][j1][idx] / du0[j1][idx] and s02[j1][idx] = du[1][j1][idx] / du0[j1][idx]!
+        #    Schur complement of s01[j1][idx] = du[0][j1][idx] / du0[j1][idx] and s02[j1][idx] = du[1][j1][idx] / du0[j1][idx].
         for j1 in range(m - 3):
             L = m - 1 - j1
             du0_inv = [INV16[u0[j] ^ u0[j1]] for j in range(j1 + 1, m)]
-            # Build 4-bit vectors for s01[idx] and s02[idx] directly via lookup on du[r][j1][idx].oh!
+            # Build 4-bit vectors for s01[idx] and s02[idx] directly via lookup on du[r][j1][idx].oh.
             s_bits: list[list[list[int]]] = [[], []]
             for r in range(2):
                 for idx in range(L):
@@ -350,7 +350,7 @@ def build_cube_k4_cnf(
 
 
 def certify_cover(r0: tuple[int, ...], cubes: list[tuple[int, ...]]) -> dict:
-    """Certify with CaDiCaL --lrat + lrat-check that `cubes` covers 100% of F_row1(r0)!"""
+    """Certify with CaDiCaL --lrat + lrat-check that `cubes` covers all of F_row1(r0)"""
     t0 = time.time()
     cnf = build_row1_cover_cnf(r0, cubes)
     with tempfile.TemporaryDirectory() as td:
@@ -358,7 +358,7 @@ def certify_cover(r0: tuple[int, ...], cubes: list[tuple[int, ...]]) -> dict:
         lp = Path(td) / "cover.lrat"
         cnf.write_dimacs(cp)
         r1 = subprocess.run([CADICAL_BIN, "--lrat", "--no-binary", str(cp), str(lp)], capture_output=True, text=True)
-        assert r1.returncode == 20, f"F_cover NOT UNSAT (rc={r1.returncode}) for r0={r0} — missing cube!"
+        assert r1.returncode == 20, f"F_cover NOT UNSAT (rc={r1.returncode}) for r0={r0} — missing cube"
         r2 = subprocess.run([LRAT_CHECK_BIN, str(cp), str(lp)], capture_output=True, text=True)
         assert r2.returncode == 0 and "c VERIFIED" in r2.stdout, f"lrat-check cover failed: {r2.stdout}"
         return {
@@ -391,7 +391,7 @@ def _certify_cube_worker(args):
             return ("UNSAT_LRAT", cnf.n_vars, len(cnf.clauses), solve_s, lrat_s, lp.stat().st_size, None)
         elif r1.returncode == 10:
             if expect_unsat:
-                raise RuntimeError(f"UNEXPECTED SAT at r0={r0}, u0={u0}!")
+                raise RuntimeError(f"UNEXPECTED SAT at r0={r0}, u0={u0}")
             model = parse_cadical_model(r1.stdout, cnf.n_vars)
             A = np.zeros((4, m), dtype=np.uint8)
             A[0] = np.array(r0, dtype=np.uint8)
@@ -484,12 +484,12 @@ def main() -> None:
                 f"SAT={r['n_sat_verified']} UNSAT_LRAT={r['n_unsat_lrat']} vars={r['cube_n_vars']} wall={r['wall_s']}s",
                 flush=True,
             )
-            assert r["n_sat_verified"] > 0, f"Known-SAT [[9,1,5]]_4 missed witness on {r0}!"
+            assert r["n_sat_verified"] > 0, f"Known-SAT [[9,1,5]]_4 missed witness on {r0}"
             res5.append(r)
         out["known_sat_9_1_5_m5_k4"] = res5
 
     if args.mode == "sanity":
-        print("\n=== 2. Pilot: m = 6, k = 4 ([[10, 2, 5]]_4) on r0=(4,2,2,2,2,2) (ALL 95 cubes!) ===", flush=True)
+        print("\n=== 2. Pilot: m = 6, k = 4 ([[10, 2, 5]]_4) on r0=(4,2,2,2,2,2) (ALL 95 cubes) ===", flush=True)
         r6_pilot = run_case((2, 2, 2, 2, 2, 4), args.workers, relax=False, expect_unsat=True)
         print(
             f"  m=6 r0={tuple(r6_pilot['r0_opt'])}: cover={r6_pilot['cover']['status']} ({r6_pilot['cubes_total']} cubes) | "
@@ -501,7 +501,7 @@ def main() -> None:
         out["pilot_m6_222224"] = r6_pilot
 
     if args.mode == "m6_all":
-        print("\n=== 2. FULL DIRECT ALGEBRAIC CUBE-AND-CONQUER LRAT PROOF: [[10, 2, 5]]_4 (ALL 4 r0 cases, 1,972 cubes!) ===", flush=True)
+        print("\n=== 2. FULL DIRECT ALGEBRAIC CUBE-AND-CONQUER LRAT PROOF: [[10, 2, 5]]_4 (ALL 4 r0 cases, 1,972 cubes) ===", flush=True)
         res6 = []
         for r0 in canonical_r0_cases(6):
             r = run_case(r0, args.workers, relax=False, expect_unsat=True)
@@ -516,10 +516,10 @@ def main() -> None:
         out["target_10_2_5_m6_k4_direct_cnc_lrat"] = res6
         tot_cubes = sum(r["cubes_total"] for r in res6)
         tot_mb = sum(r["total_lrat_bytes"] for r in res6) / 1e6
-        print(f"\n  *** 100% DIRECT ALGEBRAIC LRAT VERIFIED FOR ALL F_16-LINEAR [[10,2,5]]_4: {tot_cubes}/{tot_cubes} cubes + 4/4 covers ({tot_mb:.1f} MB LRAT) in {time.time()-t0:.1f}s! ***", flush=True)
+        print(f"\n  *** DIRECT ALGEBRAIC LRAT VERIFIED FOR ALL F_16-LINEAR [[10,2,5]]_4: {tot_cubes}/{tot_cubes} cubes + 4/4 covers ({tot_mb:.1f} MB LRAT) in {time.time()-t0:.1f}s. ***", flush=True)
 
     if args.mode == "m8_sample":
-        print("\n=== Pilot: m = 8, k = 4 (relax=True) on r0=(4,2,2,2,2,2,2,2) (ALL 160 cubes!) ===", flush=True)
+        print("\n=== Pilot: m = 8, k = 4 (relax=True) on r0=(4,2,2,2,2,2,2,2) (ALL 160 cubes) ===", flush=True)
         r8 = run_case((2, 2, 2, 2, 2, 2, 2, 4), args.workers, relax=True, expect_unsat=True)
         print(
             f"  m=8 r0={tuple(r8['r0_opt'])}: cover={r8['cover']['status']} ({r8['cubes_total']} cubes) | "

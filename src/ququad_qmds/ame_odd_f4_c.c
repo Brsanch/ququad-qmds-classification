@@ -1,7 +1,7 @@
 /* Exact bitset d-clique zero-sum dual-basis enumerator for odd-length F_4-linear
  * self-dual ququad AME states [[2d - 1, 0, d]]_4 (d in {5, 6, 7}).
  *
- * v2 Optimizations (100% mathematically equivalent to v1, zero heuristics):
+ * v2 Optimizations (mathematically equivalent to v1, zero heuristics):
  *   1. Incremental cand-bitset filtering at EVERY depth >= 2:
  *      When adding sel[depth - 1] = v_new, filter ALL remaining bits x in cand ONCE
  *      against all new triples (sel[a], v_new, x) (9 F_4 combinations, wt >= d-3 / max(d-3,3))
@@ -211,8 +211,8 @@ static int filter_cand_incremental(
 }
 
 /* Check ONLY the final pair (v1, v2) against each other + sel[0..d-3] (since both v1, v2
- * already passed all triples/quads against sel[0..d-3] via incremental cand filtering!).
- * Remaining unchecked triples are (sel[a], v1, v2) and quads (sel[a], sel[b], v1, v2)! */
+ * already passed all triples/quads against sel[0..d-3] via incremental cand filtering).
+ * Remaining unchecked triples are (sel[a], v1, v2) and quads (sel[a], sel[b], v1, v2). */
 static inline int check_final_pair(const AmeF4Ctx *ctx, const int *sel, int depth_prev, int id1, int id2) {
     int d = ctx->d;
     int min_wt3 = d - 3;
@@ -268,7 +268,7 @@ static void dfs(
     int cap = ctx->max_line_cap;
     int need_rem = d - depth;
 
-    /* Fast path at depth == d - 2: both v1 and v2 are already in cand (passing all sel[0..d-3] filters)! */
+    /* Fast path at depth == d - 2: both v1 and v2 are already in cand (passing all sel[0..d-3] filters). */
     if (depth == d - 2) {
         if (ctx->stop_at_max && ctx->n_sols >= ctx->max_out_sols) return;
         for (int w = 0; w < nw; w++) {
@@ -335,7 +335,7 @@ static void dfs(
                     int l = ctx->w_line[v][q];
                     line_cnt[q][l]++;
                     if (line_cnt[q][l] == cap) {
-                        /* Clear all remaining vertices sharing line l on ququad q! */
+                        /* Clear all remaining vertices sharing line l on ququad q. */
                         const uint64_t *lm = ctx->line_mask[q][l];
                         int ws = v >> 6;
                         for (int k = ws; k < nw; k++) next_cand[k] &= ~lm[k];

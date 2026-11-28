@@ -1,0 +1,122 @@
+{
+  "source": "Keri, J. Combin. Des. 14 (2006) 363-390; online matrix list 16q4x7.txt (A-list)",
+  "arcs": [
+    {
+      "index": 1,
+      "block": [
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          3,
+          2,
+          10,
+          11,
+          9,
+          15
+        ],
+        [
+          14,
+          12,
+          11,
+          4,
+          13,
+          2
+        ]
+      ],
+      "mds": true,
+      "schur_square_dim": 8,
+      "hermitian_weight_dim_f4": 0,
+      "stabilizer_order_pgammal": 4,
+      "collineations_onto_c11": 0,
+      "first_collineation_onto_c11": null
+    },
+    {
+      "index": 2,
+      "block": [
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          3,
+          5,
+          8,
+          13,
+          4,
+          6
+        ],
+        [
+          6,
+          7,
+          10,
+          14,
+          13,
+          5
+        ]
+      ],
+      "mds": true,
+      "schur_square_dim": 10,
+      "hermitian_weight_dim_f4": 1,
+      "stabilizer_order_pgammal": 6,
+      "collineations_onto_c11": 6,
+      "first_collineation_onto_c11": {
+        "frobenius_power": 3,
+        "frame_image": [
+          5,
+          0,
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "block": [
+        [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        [
+          4,
+          10,
+          12,
+          6,
+          14,
+          3
+        ],
+        [
+          11,
+          8,
+          15,
+          3,
+          10,
+          14
+        ]
+      ],
+      "mds": true,
+      "schur_square_dim": 8,
+      "hermitian_weight_dim_f4": 0,
+      "stabilizer_order_pgammal": 2,
+      "collineations_onto_c11": 0,
+      "first_collineation_onto_c11": null
+    }
+  ],
+  "c11_is_keri_arc": [
+    2
+  ]
+}

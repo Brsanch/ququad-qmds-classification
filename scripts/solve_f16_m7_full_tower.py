@@ -1,11 +1,11 @@
 """EXHAUSTIVE 4-Core C Clique Extension on m = 7 over F_16:
   - 3-cliques (+ r0) -> [[11, 3, 5]]_4 ([11, 4, 8]_16 Hermitian MDS)
-  - 4-cliques (+ r0) -> [[12, 2, 6]]_4 ([12, 5, 8]_16 Hermitian MDS)  [codetables.de OPEN 5-6!]
-  - 5-cliques (+ r0) -> [[13, 1, 7]]_4 ([13, 6, 8]_16 Hermitian MDS)  [codetables.de OPEN 6-7!]
-  - 6-cliques (+ r0) -> [[14, 0, 8]]_4 ([14, 7, 8]_16 = AME(14, 4)!)  [OPEN on codetables.de & ame.html!]
+  - 4-cliques (+ r0) -> [[12, 2, 6]]_4 ([12, 5, 8]_16 Hermitian MDS)  [codetables.de OPEN 5-6]
+  - 5-cliques (+ r0) -> [[13, 1, 7]]_4 ([13, 6, 8]_16 Hermitian MDS)  [codetables.de OPEN 6-7]
+  - 6-cliques (+ r0) -> [[14, 0, 8]]_4 ([14, 7, 8]_16 = AME(14, 4))  [OPEN on codetables.de & ame.html]
 
 Also checks whether our [[11, 3, 5]]_4 witnesses are GRS or NON-GRS (via Schur-square dimension /
-evaluation-point test: a [11, 4, 8]_16 code is GRS iff dim(C * C) == 2*4 - 1 = 7!).
+evaluation-point test: a [11, 4, 8]_16 code is GRS iff dim(C * C) == 2*4 - 1 = 7).
 """
 
 from __future__ import annotations
@@ -82,13 +82,13 @@ static int full_rank_k_f16(uint8_t M[7][7], int k) {
     return 1;
 }
 
-/* Check ALL s x s minors of row-stack R[0..n_rows-1] involving the NEWEST row R[n_rows-1] (for s = 2..min(n_rows, m))!
- * Wait: for an MDS [n_rows + m, n_rows, m + 1]_16 code, EVERY s x s submatrix of R (s = 1..n_rows) must be invertible!
+/* Check ALL s x s minors of row-stack R[0..n_rows-1] involving the NEWEST row R[n_rows-1] (for s = 2..min(n_rows, m)).
+ * For an MDS [n_rows + m, n_rows, m + 1]_16 code, EVERY s x s submatrix of R (s = 1..n_rows) must be invertible.
  * Since prior rows R[0..n_rows-2] already had all their minors invertible, adding row R[n_rows-1] only needs
- * minors that INCLUDE row (n_rows - 1), of size s = 2..n_rows (and s <= m)! */
+ * minors that INCLUDE row (n_rows - 1), of size s = 2..n_rows (and s <= m). */
 static int check_new_row_minors(int m, int n_rows, const uint8_t R[7][8]) {
     int nr = n_rows - 1;
-    /* Check all subsets of rows of size s-1 from 0..nr-1, combined with row nr, and all s-subsets of cols 0..m-1! */
+    /* Check all subsets of rows of size s-1 from 0..nr-1, combined with row nr, and all s-subsets of cols 0..m-1. */
     int max_s = (n_rows < m) ? n_rows : m;
     for (int s = 2; s <= max_s; s++) {
         /* Iterate row masks of size s-1 in 0..nr-1 */
@@ -196,8 +196,8 @@ static inline int pair_ok_f16(int m, const uint8_t *r0, const uint8_t *va, const
     return 1;
 }
 
-/* Recursive clique search up to depth 6 (7 rows total = AME(14,4)!)
- * Records exact counts for total rows k = 4, 5, 6, 7 and saves first witness for EACH k! */
+/* Recursive clique search up to depth 6 (7 rows total = AME(14,4))
+ * Records exact counts for total rows k = 4, 5, 6, 7 and saves first witness for EACH k. */
 typedef struct {
     int m;
     const uint8_t *r0;
@@ -227,9 +227,9 @@ static void dfs_ext(
         int b = cands[i];
         const uint8_t *vb = ctx->rows[b].v;
         for (int j = 0; j < ctx->m; j++) R[cur_k][j] = vb[j];
-        /* Note: pair_ok with r0 & all prior rows is ALREADY guaranteed by candidate intersection!
+        /* Note: pair_ok with r0 & all prior rows is ALREADY guaranteed by candidate intersection.
          * Check all new minors of size >= 3 (for cur_k >= 2, i.e., new_k >= 3, pair_ok already checked 2x2 and (r0,x,y) 3x3;
-         * for safety check ALL new minors s >= 2!) */
+         * for safety check ALL new minors s >= 2) */
         if (cur_k >= 3 && !check_new_row_minors(ctx->m, cur_k + 1, R)) continue;
         /* Filter remaining candidates j > i compatible with vb */
         int nn = 0;
@@ -315,7 +315,7 @@ def _load_lib(compile_lib: bool = True) -> ctypes.CDLL:
 
 
 def check_grs_schur_dim(G: np.ndarray) -> int:
-    """Compute dim_{F_16}(C * C) (Schur square): a [n, k] MDS code is GRS iff dim(C*C) == min(n, 2k - 1)!"""
+    """Compute dim_{F_16}(C * C) (Schur square): a [n, k] MDS code is GRS iff dim(C*C) == min(n, 2k - 1)"""
     k, n = G.shape
     rows = []
     for i in range(k):

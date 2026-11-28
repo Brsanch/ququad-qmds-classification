@@ -1,20 +1,20 @@
-"""Zero-Solver-Trust CaDiCaL 3.1.0 --lrat + lrat-check Certifier for:
-  1. m = 7, k = 5 ([[12, 2, 6]]_4 -> [[13, 1, 7]]_4 -> AME(14, 4) = [[14, 0, 8]]_4) over ALL F_16-linear codes!
-  2. m = 8, k = 4 ([[12, 4, 5]]_4 -> [[13, 3, 6]]_4) over ALL F_16-linear codes!
-  + Known-SAT positive control: m = 5, k = 5 (AME(10, 4) = [[10, 0, 6]]_4) -> SAT!
+"""CaDiCaL 3.1.0 --lrat + lrat-check Certifier for:
+  1. m = 7, k = 5 ([[12, 2, 6]]_4 -> [[13, 1, 7]]_4 -> AME(14, 4) = [[14, 0, 8]]_4) over ALL F_16-linear codes.
+  2. m = 8, k = 4 ([[12, 4, 5]]_4 -> [[13, 3, 6]]_4) over ALL F_16-linear codes.
+  + Known-SAT positive control: m = 5, k = 5 (AME(10, 4) = [[10, 0, 6]]_4) -> SAT.
 
 Architecture (clean, compact, and fast):
   For each canonical r0 case (with exact Stab_{S_m}(r0) + U_5 Row-1 canonicalization):
   - C extracts the exact canonical Row-1 candidates a_0..a_{K-1}, their exact pair-compatible
     neighbor lists N(a_i), and for every triple (a_i, b, c) (or quad (a_i, b, c, d) for k=5)
-    passing pairwise compatibility, records the exact forbidden tuples failing det3/det4/det5!
+    passing pairwise compatibility, records the exact forbidden tuples failing det3/det4/det5.
   - Python emits a single equisatisfiable DIMACS CNF per r0 case:
       - Pick exactly one canonical Row 1 `a` (ALO + Sinz AMO over x_0..x_{K-1}).
       - For each `a`, locally scoped slot variables y2_{a,u}, y3_{a,v} (and y4_{a,w} for k=5)
         over u < v (< w) in N(a), with exact implications, Sinz AMO, edge compatibility clauses,
-        and exact minor-failure clauses!
+        and exact minor-failure clauses.
   - CaDiCaL 3.1.0 --lrat produces an LRAT proof, independently verified by standalone `lrat-check`
-    (asserting returncode == 0 and 'c VERIFIED' in stdout)!
+    (asserting returncode == 0 and 'c VERIFIED' in stdout).
 """
 
 from __future__ import annotations
@@ -126,7 +126,7 @@ static int tok4(int m, const uint8_t *r0, const uint8_t *va, const uint8_t *vb, 
     return 1;
 }
 static int qok5(int m, const uint8_t *r0, const uint8_t *va, const uint8_t *vb, const uint8_t *vc, const uint8_t *vd) {
-    /* Already know (r0,a,b,c), (r0,a,b,d), (r0,a,c,d) are tok4! Check remaining 3x3(b,c,d), 4x4(a,b,c,d), 4x4(r0,b,c,d), and 5x5(r0,a,b,c,d)! */
+    /* Already know (r0,a,b,c), (r0,a,b,d), (r0,a,c,d) are tok4. Check remaining 3x3(b,c,d), 4x4(a,b,c,d), 4x4(r0,b,c,d), and 5x5(r0,a,b,c,d). */
     if (!tok4(m, r0, vb, vc, vd)) return 0;
     uint8_t M[5][5];
     for(int j1=0;j1<m-3;j1++) for(int j2=j1+1;j2<m-2;j2++) for(int j3=j2+1;j3<m-1;j3++) for(int j4=j3+1;j4<m;j4++){
@@ -174,25 +174,25 @@ static void cnf_add_amo_sinz(CNF *c, const int *vars, int k) {
     free(s);
 }
 
-/* Write exact DIMACS CNF for target_k in {4, 5} rows total (including r0!) on given r0 case!
+/* Write exact DIMACS CNF for target_k in {4, 5} rows total (including r0) on given r0 case.
  * Encoding:
  *   For each canonical Row-1 candidate a_i (i = 0..K-1), let x_i be true iff Row 1 == a_i.
  *   ALO(x) + Sinz AMO(x).
  *   For each i: let N_i = {b != a_i : pair_ok(r0, a_i, b)} (size deg).
  *   If target_k == 4:
- *     If deg < 2: add unit clause [-x_i]!
+ *     If deg < 2: add unit clause [-x_i].
  *     Else create local 1-hot vars y2[0..deg-1] and y3[0..deg-1]:
  *       x_i => OR_u y2[u], x_i => OR_v y3[v], AMO(y2), AMO(y3),
  *       for each u: y2[u] => OR_{v > u, pok(b_u, b_v)} y3[v],
- *       for each pair u < v with pok(b_u, b_v) and !tok4(a_i, b_u, b_v): [-y2[u], -y3[v]]!
+ *       for each pair u < v with pok(b_u, b_v) and !tok4(a_i, b_u, b_v): [-y2[u], -y3[v]].
  *   If target_k == 5:
- *     If deg < 3: add unit clause [-x_i]!
+ *     If deg < 3: add unit clause [-x_i].
  *     Else create local 1-hot vars y2[0..deg-1], y3[0..deg-1], y4[0..deg-1]:
  *       x_i => OR y2, x_i => OR y3, x_i => OR y4, AMO(y2), AMO(y3), AMO(y4),
  *       pairwise edge implications (y2[u] => OR_{v>u, pok & tok4(a,u,v)} y3[v], etc.),
- *       and for every 3-tuple u < v < w passing all tok4 checks that fails qok5: [-y2[u], -y3[v], -y4[w]]!
- * Note: For target_k == 5, notice y2[u] AND y3[v] requires BOTH pok(b_u, b_v) AND tok4(r0, a_i, b_u, b_v)!
- * So every surviving triple (u < v < w) is a valid 4-clique in the tok4-filtered local graph on N(a_i)!
+ *       and for every 3-tuple u < v < w passing all tok4 checks that fails qok5: [-y2[u], -y3[v], -y4[w]].
+ * Note: For target_k == 5, notice y2[u] AND y3[v] requires BOTH pok(b_u, b_v) AND tok4(r0, a_i, b_u, b_v).
+ * So every surviving triple (u < v < w) is a valid 4-clique in the tok4-filtered local graph on N(a_i).
  */
 int write_f16_tower_cnf(
     int m, int target_k, const uint8_t *r0, const uint8_t *perms, int np,
@@ -236,7 +236,7 @@ int write_f16_tower_cnf(
             int cl1[1] = {-x[ia]}; cnf_add(&cnf, cl1, 1);
             continue;
         }
-        /* Build compatibility matrix among nbrs[0..deg-1]: for k=4 -> pok; for k=5 -> pok && tok4(r0, va, vb, vc)! */
+        /* Build compatibility matrix among nbrs[0..deg-1]: for k=4 -> pok; for k=5 -> pok && tok4(r0, va, vb, vc). */
         uint8_t *emat = (uint8_t*)calloc((size_t)deg * (size_t)deg, 1);
         int any_edge = 0;
         for (int u = 0; u < deg; u++) {
@@ -401,7 +401,7 @@ def main() -> None:
         ("target_m8_k4_12_4_5_to_13_3_6", 8, 4),
     ):
         cases = canonical_r0_cases(m)
-        print(f"\n=== Zero-Trust LRAT Certifier: {label} (m={m}, k={target_k}, {len(cases)} canon r0 cases) ===", flush=True)
+        print(f"\n=== LRAT certifier: {label} (m={m}, k={target_k}, {len(cases)} canon r0 cases) ===", flush=True)
         res = []
         with ProcessPoolExecutor(max_workers=4) as ex:
             futs = [ex.submit(_certify_one, (m, target_k, r0)) for r0 in cases]

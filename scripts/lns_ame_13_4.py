@@ -1,15 +1,15 @@
-"""Deep Push on Stabilizer AME(13, 4) = [[13, 0, 7]]_4 (and AME(14, 4) = [[14, 0, 8]]_4):
-  1. Known-SAT Validation on AME(10, 4) & AME(11, 4) for ALL engines below!
+"""Search for stabilizer AME(13, 4) = [[13, 0, 7]]_4 (and AME(14, 4) = [[14, 0, 8]]_4):
+  1. Known-SAT Validation on AME(10, 4) & AME(11, 4) for ALL engines below.
   2. Exhaustive Unscanned Structured Binary Ququad Graph-State Family for AME(13, 4):
        - ALL 2^22 = 4,194,304 (modulo d0 <= d1) Bordered-Z_12 binary ququad graph states
-         with uniform rank-2 border block I_2 (only 144 Z_12-orbits of 6-subsets -> ~3s on 4 cores!).
+         with uniform rank-2 border block I_2 (only 144 Z_12-orbits of 6-subsets -> ~3s on 4 cores).
        - Targeted Z_6-symmetric (2 orbits of 6 + 1 border, 54 bits, 288 subset orbits) &
          Z_4-symmetric (3 orbits of 4 + 1 border, 430 subset orbits) binary ququad graph states via
-         C Block-SA / Tabu!
+         C Block-SA / Tabu.
   3. Multi-Ququad Spatial-Window LNS + Exact 1-Block & 2-Block Atomic Moves + Diversity Plateau-Hopping
      on Full Unconstrained 26x26 Binary AME(13, 4),
-     seeded from our 26/1716 (2/132) Z_13 near-miss (d0=5, d1=25, b=3678) + best structured seeds!
-  4. Multi-Entry Spatial-Window LNS on Full Unconstrained 13x13 F_4-Linear AME(13, 4)!
+     seeded from the 26/1716 (2/132) Z_13 near-miss (d0=5, d1=25, b=3678) + best structured seeds.
+  4. Multi-Entry Spatial-Window LNS on Full Unconstrained 13x13 F_4-Linear AME(13, 4).
 """
 
 from __future__ import annotations
@@ -77,9 +77,9 @@ static uint64_t hash_adj_u32(const uint32_t *adj, int len) {
 /* Ququads 0..11 form a Z_12-circulant binary graph:
  *   d0 in [0..63]: bits 0..4 = shifts (1,11)..(5,7), bit 5 = shift 6
  *   d1 in [0..63]: same
- *   b  in [0..2047]: bits 0..10 = shifts 1..11 (shift 0 is intra-ququad, irrelevant!)
+ *   b  in [0..2047]: bits 0..10 = shifts 1..11 (shift 0 is intra-ququad, irrelevant)
  * Border ququad 12 connects to every i in 0..11 via 2x2 block B0 (bits b00,b01,b10,b11 -> WLOG I_2 = 0b1001).
- * Partitioned by d0_lo..d0_hi for 4-core parallelism; uses d0 <= d1 symmetry when B0 is symmetric (I_2)!
+ * Partitioned by d0_lo..d0_hi for 4-core parallelism; uses d0 <= d1 symmetry when B0 is symmetric (I_2).
  */
 int scan_bordered_z12_bin(
     int d0_lo, int d0_hi,
@@ -153,7 +153,7 @@ done:
 /* ==================== 2. Z_k-Symmetric Binary Ququad Graph-State SA (Z_6 / Z_4) ==================== */
 /* Generic orbit-parameterized symmetric binary graph on 2n qubits:
  *   `n_params` free bits, where parameter p flips a fixed list of edge pairs `(u, v)`.
- *   Evaluates only the `n_subs` orbit-representative subsets!
+ *   Evaluates only the `n_subs` orbit-representative subsets.
  */
 int sa_equivariant_bin(
     int n, int m,
@@ -183,7 +183,7 @@ int sa_equivariant_bin(
     double log_ratio = log(t_end / t_start);
 
     for (int step = 0; step < max_steps && best_cost > 0; step++) {
-        /* 80% 1-param flip, 20% 2-param simultaneous flip! */
+        /* 80% 1-param flip, 20% 2-param simultaneous flip. */
         uint64_t rv = rng_next(&rng);
         int p1 = (int)(rv % (uint64_t)n_params);
         int do2 = ((rv >> 24) % 5ULL == 0) && (n_params >= 2);
@@ -254,14 +254,14 @@ static inline void set_blk(uint32_t *adj, int q1, int q2, int val) {
     adj[2 * q2 + 1] = (adj[2 * q2 + 1] & c1) | ((uint32_t)t1 << (2 * q1));
 }
 
-/* Spatial-Window LNS + Exact 1-Block Descent + Exact 2-Block (256-state) Window Solve + Diversity Hopping!
+/* Spatial-Window LNS + Exact 1-Block Descent + Exact 2-Block (256-state) Window Solve + Diversity Hopping.
  * - Phase A: Steepest exact 1-block descent over ALL C(n,2) ququad pairs (all 16 2x2 blocks per pair).
- * - Phase B: When stuck at a local minimum (e.g. 26/1716!), focus directly on the failing subsets:
+ * - Phase B: When stuck at a local minimum (e.g. 26/1716), focus directly on the failing subsets:
  *     Rank ququad pairs (q1, q2) by how many failing subsets cut across (q1, q2),
  *     pick 2 high-impact ququad pairs (pA, pB) and EXHAUSTIVELY solve ALL 256 joint (blkA, blkB)
- *     states! Only evaluates subsets cut by pA OR pB (~600-800 subsets -> 256 states takes ~4 ms!).
+ *     states. Only evaluates subsets cut by pA OR pB (~600-800 subsets -> 256 states takes ~4 ms).
  * - Phase C: Diversity plateau-hopping / targeted ruin-and-recreate on 2-3 failing-subset blocks,
- *     rejecting recently visited state hashes via a hash ring!
+ *     rejecting recently visited state hashes via a hash ring.
  */
 int lns_f2_ququad_graph(
     int n, int m,
@@ -374,7 +374,7 @@ int lns_f2_ququad_graph(
         }
         if (best_cost == 0) break;
 
-        /* 2. Exact 2-Block Spatial-Window LNS focused on failing subsets (256 joint states per window!) */
+        /* 2. Exact 2-Block Spatial-Window LNS focused on failing subsets (256 joint states per window) */
         for (int w = 0; w < n_2blk_windows_per_round && cur_cost > 0; w++) {
             /* Score pairs by how many currently failing subsets cut them */
             int n_hot = 0;
@@ -432,7 +432,7 @@ int lns_f2_ququad_graph(
                     if (nf < best_nf) {
                         best_nf = nf; best_vA = vA; best_vB = vB; n_eq = 1;
                     } else if (nf == best_nf && nf <= base_f) {
-                        /* Diversity plateau-hop: check if unvisited! */
+                        /* Diversity plateau-hop: check if unvisited. */
                         uint64_t h = hash_adj_u32(adj, 2 * n);
                         int seen = 0;
                         int lim = n_vis < 1024 ? n_vis : 1024;
@@ -463,7 +463,7 @@ int lns_f2_ququad_graph(
         }
         if (best_cost == 0) break;
 
-        /* 3. Hybrid Metropolis SA burst (escapes zero-temp basins smoothly on both AME(10,4) and AME(13,4)!) */
+        /* 3. Hybrid Metropolis SA burst (escapes zero-temp basins smoothly on both AME(10,4) and AME(13,4)) */
         if ((rnd % 4) == 3) {
             memcpy(adj, best_adj, (size_t)(2 * n) * sizeof(uint32_t));
             cur_cost = 0;
@@ -640,7 +640,7 @@ int lns_f4_graph(
         }
         if (best_cost == 0) break;
 
-        /* 3-entry atomic spatial window (4^3 = 64 states!) on hot pairs */
+        /* 3-entry atomic spatial window (4^3 = 64 states) on hot pairs */
         for (int w = 0; w < n_3ent_windows_per_round && cur_cost > 0; w++) {
             int n_hot = 0;
             for (int p = 0; p < n_pairs; p++) {
@@ -794,7 +794,7 @@ def dedup_orbits(n: int, m: int, perm_gen) -> np.ndarray:
 
 
 def build_equivariant_params(n: int, perm_gen, order: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Partition all inter-ququad unordered qubit edges {(u,v) : u//2 != v//2} into orbits under perm_gen!"""
+    """Partition all inter-ququad unordered qubit edges {(u,v) : u//2 != v//2} into orbits under perm_gen"""
     seen = set()
     offs = [0]
     us: list[int] = []
@@ -926,7 +926,7 @@ def main() -> None:
 
     print("=== 1. Known-SAT Validation of Spatial-Window LNS on Odd-n AME(7, 4), AME(9, 4), & AME(11, 4) ===", flush=True)
     rng = np.random.default_rng(20261127)
-    # 1a. AME(7, 4) (n=7, m=3, C(7,3)=35) & AME(9, 4) (n=9, m=4, C(9,4)=126) random init MUST hit 0!
+    # 1a. AME(7, 4) (n=7, m=3, C(7,3)=35) & AME(9, 4) (n=9, m=4, C(9,4)=126) random init MUST hit 0.
     for n_s, m_s, rounds_s in ((7, 3, 10), (9, 4, 20)):
         subs_s = np.array(list(itertools.combinations(range(n_s), m_s)), dtype=np.int32)
         M2_s = rng.integers(0, 2, size=(2 * n_s, 2 * n_s), dtype=np.uint8); M2_s = np.triu(M2_s, 1); M2_s ^= M2_s.T
@@ -1007,7 +1007,7 @@ def main() -> None:
     out["lns_f2_ame13"] = {"costs": costs_lns2, "min_cost": best_c2, "best_adj": best_adj2, "elapsed_s": round(time.time() - ts, 2)}
 
     print("\n=== 5. Spatial-Window LNS (3-Entry Atomic) on Full 13x13 F_4-Linear AME(13, 4) ===", flush=True)
-    # Build the 4/132 (52/1716) Z_13 F_4-linear near-miss (mask=73) as seed for 2 workers!
+    # Build the 4/132 (52/1716) Z_13 F_4-linear near-miss (mask=73) as seed for 2 workers.
     z13_f4_seed = np.zeros((13, 13), dtype=np.uint8)
     row0_f4 = [0] * 13
     for s in range(1, 7):

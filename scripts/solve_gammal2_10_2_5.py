@@ -1,13 +1,13 @@
 """EXHAUSTIVE 4-Core Solver for ALL GammaL(2, F_4)-block (Per-Coordinate F_4-Semilinear,
-Strictly F_2-Additive!) [[9, 1, 5]]_4 (Known-SAT) and [[10, 2, 5]]_4 (Target) Quantum MDS Codes!
+Strictly F_2-Additive) [[9, 1, 5]]_4 (Known-SAT) and [[10, 2, 5]]_4 (Target) Quantum MDS Codes.
 
 Every block M_{i,j} lies in GammaL(2, F_4) = GL(2, F_4) u GL(2, F_4)*sigma subset GL(4, F_2)
-(order 360 = 180 F_4-linear + 180 F_4-antilinear), which is the FULL normalizer of F_4 inside GL(4, F_2)!
+(order 360 = 180 F_4-linear + 180 F_4-antilinear), which is the FULL normalizer of F_4 inside GL(4, F_2).
 Because M_4(F_2) = L (+) A (direct sum of F_4-linear and F_4-antilinear 4x4 matrices) and
 Omega(d_j) in L * J_4, the orthogonality constraint sum_j Omega(d_j) U_j^T == 0 splits cleanly
 into INDEPENDENT linear-part and antilinear-part sums (forcing |J_A| in {0, 2, 3, 4} for m=6,
 and |J_A| in {0, 2, 3} for m=5), making the ENTIRE 360-element semilinear search space exhaustively
-solvable in ~60-120 seconds on 4 cores!
+solvable in ~60-120 seconds on 4 cores.
 
 Self-checks before target sweep:
   1. Verifies exact group orders: |GL(2,4)|=180, |GammaL(2,4)|=360, |GammaSp(2,4)|=120,
@@ -61,9 +61,9 @@ def _build_gammal2_tables() -> dict:
     # Verify F_row properties
     assert np.array_equal(bmul(F_row, F_row), np.eye(2, dtype=np.uint8))
     assert np.array_equal(bmul(bmul(F_row, S2[2]), F_row), S2[3])
-    assert np.array_equal(bmul(bmul(SIGMA4, J4), SIGMA4.T), J4), "SIGMA4 must lie in Sp(4,2)!"
+    assert np.array_equal(bmul(bmul(SIGMA4, J4), SIGMA4.T), J4), "SIGMA4 must lie in Sp(4,2)"
 
-    # Build ALL 256 F_4-linear 2x2 matrices as 4x4 binary matrices, and their sigma-twists (antilinear!)
+    # Build ALL 256 F_4-linear 2x2 matrices as 4x4 binary matrices, and their sigma-twists (antilinear)
     L_all = []
     A_all = []
     gl_mats = []
@@ -91,12 +91,12 @@ def _build_gammal2_tables() -> dict:
             omM = pack4(bmul(bmul(M, J4), M.T))
             assert omega_pack_to_d[omM] == dt
             omMA = pack4(bmul(bmul(MA, J4), MA.T))
-            assert omega_pack_to_d[omMA] == dt  # since SIGMA4 J4 SIGMA4^T == J4!
+            assert omega_pack_to_d[omMA] == dt  # since SIGMA4 J4 SIGMA4^T == J4.
             gl_mats.append(pM)
             gl_is_anti.append(0)
             gl_det.append(dt)
 
-    # Append the 180 antilinear matrices AFTER the 180 linear matrices (so 0..179 = L, 180..359 = A!)
+    # Append the 180 antilinear matrices AFTER the 180 linear matrices (so 0..179 = L, 180..359 = A)
     for a, b, c, d in itertools.product(range(4), repeat=4):
         dt = MUL4[a][d] ^ MUL4[b][c]
         if dt != 0:
@@ -107,15 +107,15 @@ def _build_gammal2_tables() -> dict:
             gl_det.append(dt)
 
     assert len(gl_mats) == 360 and len(set(gl_mats)) == 360
-    # Verify exact direct sum L (+) A == M_4(F_2): L cap A == {0}!
+    # Verify exact direct sum L (+) A == M_4(F_2): L cap A == {0}.
     assert (set(L_all) & set(A_all)) == {0}
 
-    # Verify Omega(d) * U^T also respects direct sum!
+    # Verify Omega(d) * U^T also respects direct sum.
     for d in (1, 2, 3):
         img_L = {pack4(bmul(Omega[d], unpack4(p).T)) for p in L_all}
         img_A = {pack4(bmul(Omega[d], unpack4(p).T)) for p in A_all}
-        assert (img_L & img_A) == {0}, f"Direct sum broken for Omega({d})!"
-    # Furthermore, check that img_L is THE SAME 8-dim subspace across all d in {1,2,3}, and img_A is THE SAME across all d!
+        assert (img_L & img_A) == {0}, f"Direct sum broken for Omega({d})"
+    # Furthermore, check that img_L is THE SAME 8-dim subspace across all d in {1,2,3}, and img_A is THE SAME across all d.
     img_L_1 = {pack4(bmul(Omega[1], unpack4(p).T)) for p in L_all}
     img_A_1 = {pack4(bmul(Omega[1], unpack4(p).T)) for p in A_all}
     for d in (2, 3):
@@ -276,10 +276,10 @@ static void poolg_push(PoolG *p, const RowG *r) {
     p->rows[p->n++] = *r;
 }
 
-/* Enumerate ALL valid Row-1 tuples with FIXED anti_mask (bit j == 1 iff U_j in A; bit 0 ALWAYS 0!)
+/* Enumerate ALL valid Row-1 tuples with FIXED anti_mask (bit j == 1 iff U_j in A; bit 0 ALWAYS 0)
  * Because L and A sum to 0 INDEPENDENTLY under GL_ORTH0:
- *   - last_L = highest j with anti_mask bit 0: U_{last_L} is UNIQUELY determined by sum_L!
- *   - last_A = highest j with anti_mask bit 1 (if any): U_{last_A} is UNIQUELY determined by sum_A!
+ *   - last_L = highest j with anti_mask bit 0: U_{last_L} is UNIQUELY determined by sum_L.
+ *   - last_A = highest j with anti_mask bit 1 (if any): U_{last_A} is UNIQUELY determined by sum_A.
  */
 static void enum_mask_rec(
     int m, const uint8_t *d, int anti_mask, int last_L, int last_A,
@@ -318,7 +318,7 @@ static void enum_mask_rec(
         enum_mask_rec(m, d, anti_mask, last_L, last_A, depth + 1, cur_u, sum_L, 0, (uint8_t)(sum_self ^ GL_SELF[dj][aid]), nc, pool);
         return;
     }
-    /* Free coordinate: iterate over set bits in cand belonging to L (0..179) or A (180..359)! */
+    /* Free coordinate: iterate over set bits in cand belonging to L (0..179) or A (180..359). */
     int w_start = is_a ? 2 : 0;
     int w_end   = is_a ? 5 : 2;
     for (int w = w_start; w <= w_end; w++) {
@@ -346,19 +346,19 @@ static void enum_mask_rec(
     }
 }
 
-/* Check if row r is the lexicographic minimum of its GammaSp(2, F_4) orbit (order 120)!
- * Wait: careful! Applying L in GammaSp(2, F_4) on ququad 0 AND R_j = D(d_j)^{-1} L D(d_j) on col j:
- *   WAIT A SECOND! Is R_j = D(d_j)^{-1} L D(d_j) in Sp(4, 2) when L is ANTILINEAR (has sigma)?!
- *   CHECK!! D(d_j) J4 D(d_j)^T = Omega(d_j).
+/* Check if row r is the lexicographic minimum of its GammaSp(2, F_4) orbit (order 120).
+ * Careful. Applying L in GammaSp(2, F_4) on ququad 0 AND R_j = D(d_j)^{-1} L D(d_j) on col j:
+ *   Is R_j = D(d_j)^{-1} L D(d_j) in Sp(4, 2) when L is ANTILINEAR (has sigma)?
+ *   CHECK. D(d_j) J4 D(d_j)^T = Omega(d_j).
  *   For R_j to preserve J4: R_j J4 R_j^T = D(d_j)^{-1} L Omega(d_j) L^T D(d_j)^{-T}.
- *   When L is ANTILINEAR (L = A sigma, det A = 1): L Omega(d_j) L^T = Omega(d_j^2) != Omega(d_j) if d_j != 1!!
- *   SO ONLY L in SL(2, F_4) (the 60 LINEAR elements!) preserves Row 0 = (D(d_0),...,D(d_{m-1})) for general d!
- *   THANK GOODNESS WE CHECKED THAT!! Use ONLY the 60 LINEAR elements L in SL(2, F_4) (which preserve Omega(d_j) identically!). */
+ *   When L is ANTILINEAR (L = A sigma, det A = 1): L Omega(d_j) L^T = Omega(d_j^2) != Omega(d_j) if d_j != 1.
+ *   SO ONLY L in SL(2, F_4) (the 60 LINEAR elements) preserves Row 0 = (D(d_0),...,D(d_{m-1})) for general d.
+ *   THANK GOODNESS WE CHECKED THAT. Use ONLY the 60 LINEAR elements L in SL(2, F_4) (which preserve Omega(d_j) identically). */
 static int is_sl60_canon(const RowG *r, int m) {
     uint16_t u0 = r->u[0];
     uint16_t u0_inv = GL_INV_ID[u0];
     for (int li = 0; li < 60; li++) {
-        uint16_t L = GSP_ID[li]; /* First 60 of GSP_ID are ALL linear SL(2, F_4)! */
+        uint16_t L = GSP_ID[li]; /* First 60 of GSP_ID are ALL linear SL(2, F_4). */
         uint16_t Li = GL_INV_ID[L];
         uint16_t left = GL_MUL_ID[u0][GL_MUL_ID[Li][u0_inv]];
         for (int j = 1; j < m; j++) {
@@ -376,7 +376,7 @@ static inline int pair_compat_g(int m, const uint8_t *d, const RowG *U, const Ro
     for (int j = 0; j < m; j++) acc ^= GL_SYMP[d[j]][U->u[j]][V->u[j]];
     if (acc) return 0;
 
-    /* 2. 2x2 block minors (U, V): q[j] = V_j * U_j^{-1} pairwise invertible! */
+    /* 2. 2x2 block minors (U, V): q[j] = V_j * U_j^{-1} pairwise invertible. */
     uint16_t q[6];
     for (int j = 0; j < m; j++) {
         q[j] = GL_MUL_ID[V->u[j]][GL_INV_ID[U->u[j]]];
@@ -385,9 +385,9 @@ static inline int pair_compat_g(int m, const uint8_t *d, const RowG *U, const Ro
         }
     }
 
-    /* 3. 3x3 block minors of (I, U, V): WARNING! U_k ^ U_1 might NOT lie in GammaL(2,4) if one is L and one is A!
-     * (Sum of a linear and an antilinear matrix is an arbitrary invertible matrix in GL(4,2), NOT in GammaL(2,4)!)
-     * So we compute exact 8x8 binary full rank of [[U_j2^U_j1, U_j3^U_j1], [V_j2^V_j1, V_j3^V_j1]] directly! */
+    /* 3. 3x3 block minors of (I, U, V): WARNING. U_k ^ U_1 might NOT lie in GammaL(2,4) if one is L and one is A.
+     * (Sum of a linear and an antilinear matrix is an arbitrary invertible matrix in GL(4,2), NOT in GammaL(2,4))
+     * So we compute exact 8x8 binary full rank of [[U_j2^U_j1, U_j3^U_j1], [V_j2^V_j1, V_j3^V_j1]] directly. */
     for (int j1 = 0; j1 < m - 2; j1++) {
         uint16_t u1 = GL_MAT[U->u[j1]], v1 = GL_MAT[V->u[j1]];
         for (int j2 = j1 + 1; j2 < m - 1; j2++) {
@@ -455,10 +455,10 @@ int solve_gammal2_case(
     PoolG pool = {NULL, 0, 0};
     int n_masks = 1 << (m - 1);
     for (int hm = 0; hm < n_masks; hm++) {
-        int anti_mask = hm << 1; /* bit 0 is ALWAYS 0 (U_0 = D(c) in L)! */
+        int anti_mask = hm << 1; /* bit 0 is ALWAYS 0 (U_0 = D(c) in L). */
         int n_a = __builtin_popcount(anti_mask);
         int n_l = m - n_a;
-        if (n_l == 1 || n_a == 1) continue; /* impossible for 1 invertible matrix to sum to 0! */
+        if (n_l == 1 || n_a == 1) continue; /* impossible for 1 invertible matrix to sum to 0. */
         int last_L = -1, last_A = -1;
         for (int j = 0; j < m; j++) {
             if ((anti_mask >> j) & 1) last_A = j;
@@ -604,7 +604,7 @@ def main() -> None:
     t0 = time.time()
     tabs = _build_gammal2_tables()
     _load_lib(compile_lib=True)
-    print("Verified GammaL(2, F_4) (360), GammaSp(2, F_4) (120), exact direct sum L (+) A!", flush=True)
+    print("Verified GammaL(2, F_4) (360), GammaSp(2, F_4) (120), exact direct sum L (+) A", flush=True)
 
     out = {}
     print("\n=== 1. Known-SAT [[9, 1, 5]]_4 Exhaustive GammaL(2, F_4) ===", flush=True)
@@ -620,7 +620,7 @@ def main() -> None:
         )
     out["known_sat_9_1_5"] = res5
 
-    print("\n=== 2. EXHAUSTIVE 4-Core Solve: ALL GammaL(2, F_4)-block (Per-Coord Semilinear!) [[10, 2, 5]]_4 ===", flush=True)
+    print("\n=== 2. EXHAUSTIVE 4-Core Solve: ALL GammaL(2, F_4)-block (Per-Coord Semilinear) [[10, 2, 5]]_4 ===", flush=True)
     d6_cases = [(1, 1, 1, 1, 2, 3), (1, 1, 2, 2, 2, 3), (2, 2, 2, 2, 2, 3), (2, 2, 2, 3, 3, 3)]
     with ProcessPoolExecutor(max_workers=4) as ex:
         res6 = list(ex.map(_worker, [(6, dt, False, tabs) for dt in d6_cases]))

@@ -1,9 +1,9 @@
 """Mandatory Known-SAT validation of F_4-linear odd-AME C bitset + LRAT engine:
   1. Verify unique enumerators + u >= d+1 Farkas for d = 5 (AME(9,4)), d = 6 (AME(11,4)), d = 7 (AME(13,4)).
   2. Known-SAT AME(9, 4) ([[9, 0, 5]]_4, t = 4, 4 classes):
-       - Must recover independently verified witnesses, AND cross-check use_aut=True vs False + use_bx_shear=True vs False!
+       - Must recover independently verified witnesses, AND cross-check use_aut=True vs False + use_bx_shear=True vs False.
   3. Known-SAT AME(11, 4) ([[11, 0, 6]]_4, t = 5, 7 classes):
-       - Must recover independently verified witnesses (Grassl's May 2024 code family!) AND measure exact speed!
+       - Must recover independently verified witnesses (Grassl's May 2024 code family) AND measure exact speed.
 """
 
 from __future__ import annotations
@@ -54,17 +54,17 @@ def main() -> None:
     for i, (G0, dg) in enumerate(g0_4):
         r = solve_ame_odd_f4_class(G0, 5, use_aut=True, use_bx_shear=True, verify_lrat=True, stop_on_sat=True, max_sols=500_000, stop_at_max_sols=True)
         r_noaut = solve_ame_odd_f4_class(G0, 5, use_aut=False, use_bx_shear=False, verify_lrat=False, stop_on_sat=True, max_sols=50_000, stop_at_max_sols=True)
-        assert (r["status"] == "SAT") == (r_noaut["status"] == "SAT"), f"Symmetry break mismatch on t=4 cls {i}: {r['status']} vs {r_noaut['status']}!"
+        assert (r["status"] == "SAT") == (r_noaut["status"] == "SAT"), f"Symmetry break mismatch on t=4 cls {i}: {r['status']} vs {r_noaut['status']}"
         print(f"  cls {i} (d_g0={dg}): status={r['status']}, n_w={r['n_w']}, reps={r['n_reps']}, nodes={r['nodes']:,}, y_valid={r['y_g0_valid']}, coset={r['y_pass_coset']}, lrat={r['bx_lrat_verified']}, t={r['elapsed_s']}s (noaut={r_noaut['status']})")
         res9_aut.append({k: v for k, v in r.items() if k != "witness"})
-    assert any(r["status"] == "SAT" for r in res9_aut), "BUG: Known-SAT AME(9,4) found 0 witnesses!"
+    assert any(r["status"] == "SAT" for r in res9_aut), "BUG: Known-SAT AME(9,4) found 0 witnesses"
     out["ame_9_4"] = res9_aut
 
     print("\n=== 3. Known-SAT Validation: AME(11, 4) = [[11, 0, 6]]_4 (t = 5) ===", flush=True)
     ts5 = time.time()
     g0_5 = enumerate_f4_self_dual_g0_classes(5, min_dist=2)
     print(f"  t=5 G0 classes (d>=2): {len(g0_5)} enumerated & mass-verified in {time.time()-ts5:.2f}s (dists={[x[1] for x in g0_5]})", flush=True)
-    # Use max_sols=2000 for Known-SAT check on AME(11,4) so we don't spend minutes enumerating millions of valid Ys!
+    # Use max_sols=2000 for Known-SAT check on AME(11,4) so we don't spend minutes enumerating millions of valid Ys.
     res11 = []
     for i, (G0, dg) in enumerate(g0_5):
         r = solve_ame_odd_f4_class(G0, 6, use_aut=True, use_bx_shear=True, verify_lrat=True, stop_on_sat=True, max_sols=2000, stop_at_max_sols=True)
@@ -72,7 +72,7 @@ def main() -> None:
         r["d_g0"] = dg
         print(f"  cls {i} (d_g0={dg}): status={r['status']}, n_w={r['n_w']}, reps={r['n_reps']}, nodes={r['nodes']:,}, y_valid={r['y_g0_valid']}, coset={r['y_pass_coset']}, bx_chk={r['bx_checked']}, lrat={r['bx_lrat_verified']}, t={r['elapsed_s']}s", flush=True)
         res11.append({k: v for k, v in r.items() if k != "witness"})
-    assert any(r["status"] == "SAT" for r in res11), "BUG: Known-SAT AME(11,4) found 0 witnesses!"
+    assert any(r["status"] == "SAT" for r in res11), "BUG: Known-SAT AME(11,4) found 0 witnesses"
     out["ame_11_4"] = res11
 
     print("\n=== 4. Profile ALL 30 t=6 G0 classes for AME(13, 4) = [[13, 0, 7]]_4 ===", flush=True)
@@ -117,7 +117,7 @@ def main() -> None:
         print(f"    t=6 cls {i:2d} (d_g0={dg}): n_w={nw:4d}, reps={n_reps:3d}, |Aut|={aut_ord:10d}", flush=True)
     out["ame_13_4_class_profile"] = [{"cls_idx": i, "d_g0": dg, "n_w": nw, "n_reps": n_reps, "aut_order": aut_ord} for n_reps, nw, aut_ord, i, dg in cls_stats]
 
-    # Quick pilot solve of the 3 classes with smallest n_reps on AME(13, 4)!
+    # Quick pilot solve of the 3 classes with smallest n_reps on AME(13, 4).
     print("\n=== 5. Pilot Solve of 3 Easiest t=6 Classes for AME(13, 4) ===", flush=True)
     pilot = []
     for n_reps, nw, aut_ord, i, dg in cls_stats[:3]:
@@ -128,7 +128,7 @@ def main() -> None:
     out["ame_13_4_pilot"] = pilot
 
     Path("results/validate_ame_f4.json").write_text(json.dumps(out, indent=2))
-    print(f"\nALL KNOWN-SAT VALIDATIONS + t=6 PILOT PASSED in {time.time() - t0:.2f}s!", flush=True)
+    print(f"\nALL KNOWN-SAT VALIDATIONS + t=6 PILOT PASSED in {time.time() - t0:.2f}s", flush=True)
 
 
 if __name__ == "__main__":

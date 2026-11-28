@@ -1,4 +1,4 @@
-"""EXHAUSTIVE 4-Core Solver & Verification Suite for ALL F_4-linear [[10, 2, 5]]_4 Quantum MDS Codes!
+"""EXHAUSTIVE 4-Core Solver & Verification Suite for ALL F_4-linear [[10, 2, 5]]_4 Quantum MDS Codes.
 
 Self-verification tests run BEFORE the target sweep:
   1. Exhaustive orbit-reduction check: verifies EVERY m-tuple in {1,2,3}^m with XOR == 1 reduces
@@ -8,7 +8,7 @@ Self-verification tests run BEFORE the target sweep:
   (See tests/test_ququad_qmds.py for the use_sl_sym=0 vs 1 orbit-stabilizer verification.)
 
 Then solves ALL 4 canonical cases of F_4-linear [[10, 2, 5]]_4 in parallel across 4 workers
-(max_canon=0, stop_first=0 — 100% EXHAUSTIVE!).
+(max_canon=0, stop_first=0 — EXHAUSTIVE).
 """
 
 from __future__ import annotations
@@ -24,6 +24,11 @@ from pathlib import Path
 import numpy as np
 
 from ququad_qmds.ame_odd_f4 import MUL4, f4_matmul, f4_rref
+
+try:  # run as `python3 scripts/solve_f4_10_2_5.py` or imported as `scripts.solve_f4_10_2_5`
+    from scripts.probe_f4_10_2_5 import build_f4_mds_lib
+except ImportError:
+    from probe_f4_10_2_5 import build_f4_mds_lib
 
 SO_PATH = Path("src/ququad_qmds/_f4_mds.dylib")
 
@@ -94,7 +99,7 @@ def verify_d_case_completeness(m: int, canonical: list[tuple[int, ...]]) -> None
         t1 = tuple(sorted(tup))
         t2 = tuple(sorted(frob[v] for v in tup))
         rep = min(t1, t2)
-        assert rep in canon_set, f"MISSING canonical d-tuple {rep} from {tup}!"
+        assert rep in canon_set, f"MISSING canonical d-tuple {rep} from {tup}"
     print(f"  [PASS] Exhaustive d-tuple completeness for m={m}: all {total} valid tuples reduce to {len(canonical)} cases.", flush=True)
 
 
@@ -110,14 +115,14 @@ def _solve_one_d_case(args):
         d_arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
         1 if use_sl_sym else 0,
         1 if stop_first else 0,
-        0,  # ALL canonical rows — 100% EXHAUSTIVE!
+        0,  # ALL canonical rows — EXHAUSTIVE.
         stats.ctypes.data_as(ctypes.POINTER(ctypes.c_int64)),
         wit.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)),
     )
     el = time.time() - ts
     ok = verify_f4_mds_witness(dt, wit) if nsol > 0 else False
     if nsol > 0:
-        assert ok, f"BUG: witness for {dt} failed independent verification!"
+        assert ok, f"BUG: witness for {dt} failed independent verification"
     return {
         "m": m,
         "d": list(dt),
@@ -136,9 +141,9 @@ def _solve_one_d_case(args):
 
 def main() -> None:
     t0 = time.time()
-    # Ensure compiled shared lib is up to date from probe_f4_10_2_5.py
-    if not SO_PATH.exists():
-        raise FileNotFoundError(f"Compile {SO_PATH} first via scripts/probe_f4_10_2_5.py")
+    # Build the shared library from its embedded source, so this script runs from a clean clone.
+    so_built = build_f4_mds_lib()
+    assert so_built == SO_PATH
 
     d5_cases = [
         (1, 1, 1, 1, 1),
@@ -157,8 +162,8 @@ def main() -> None:
     verify_d_case_completeness(5, d5_cases)
     verify_d_case_completeness(6, d6_cases)
 
-    # Full count on Known-SAT [[9, 1, 5]]_4 d=(1,2,2,2,2): use_sl_sym=1 (exhaustive) AND verify witness!
-    # Also check ALL 4 m=5 cases with stop_first=0, use_sl_sym=1 (fast: ~1.5s total!)
+    # Full count on Known-SAT [[9, 1, 5]]_4 d=(1,2,2,2,2): use_sl_sym=1 (exhaustive) AND verify witness.
+    # Also check ALL 4 m=5 cases with stop_first=0, use_sl_sym=1 (fast: ~1.5s total)
     print("\n=== 2. Known-SAT [[9, 1, 5]]_4 Exhaustive Count (use_sl_sym=1, stop_first=0) ===", flush=True)
     m5_res = []
     for dt in d5_cases:
@@ -184,7 +189,7 @@ def main() -> None:
                 flush=True,
             )
             if r["n_sols"] > 0:
-                print(f"  *** BREAKTHROUGH: FOUND VERIFIED F_4-LINEAR [[10, 2, 5]]_4 IN d={r['d']}! ***", flush=True)
+                print(f"  *** FOUND VERIFIED F_4-LINEAR [[10, 2, 5]]_4 IN d={r['d']}. ***", flush=True)
             m6_res.append(r)
     m6_res.sort(key=lambda x: x["d"])
 

@@ -161,18 +161,18 @@ def main() -> None:
         A_hist[wt] = A_hist.get(wt, 0) + 1
     assert A_hist == {8: 2475, 9: 6600, 10: 24420, 11: 32040}, f"Unexpected A: {A_hist}"
 
-    # Verify all C(11, 4) = 330 4-column submatrices have full rank 4 => d(S^perp) = 5 (pure!)
+    # Verify all C(11, 4) = 330 4-column submatrices have full rank 4 => d(S^perp) = 5 (pure)
     for cols in itertools.combinations(range(11), 4):
         assert rank_f16([[G11[r][c] for c in cols] for r in range(4)]) == 4
 
-    # Verify Schur-square dim == 10 (strictly non-GRS!)
+    # Verify Schur-square dim == 10 (strictly non-GRS)
     sq_rows = []
     for r1 in range(4):
         for r2 in range(r1, 4):
             sq_rows.append([mul16(G11[r1][j], G11[r2][j]) for j in range(11)])
     assert rank_f16(sq_rows) == 10
 
-    # Verify completeness of the 11-arc in PG(3, 16) (0 of 4,369 points extend it!)
+    # Verify completeness of the 11-arc in PG(3, 16) (0 of 4,369 points extend it)
     cols11 = [[G11[r][j] for r in range(4)] for j in range(11)]
     ext_cnt = 0
     for p in itertools.product(range(16), repeat=4):
@@ -202,7 +202,7 @@ def main() -> None:
     assert Z9 == [3, 0, 2, 0, 0, 0, 0, 0, 3, 0, 0]
     S9 = S8 + [X9 + Z9]
     assert rank_f4(S9) == 9 and check_f4_symp_orth(S9, 11)
-    # Pure d = 5 iff every 4-ququad submatrix (9 x 8 over F_4) has full rank 8!
+    # Pure d = 5 iff every 4-ququad submatrix (9 x 8 over F_4) has full rank 8.
     for cols in itertools.combinations(range(11), 4):
         idx = list(cols) + [11 + c for c in cols]
         assert rank_f4([[row[i] for i in idx] for row in S9]) == 8
@@ -216,20 +216,20 @@ def main() -> None:
     assert len(S12) == 9 and rank_f4(S12) == 9 and check_f4_symp_orth(S12, 12)
     # Check min logical weight d(S^perp \ S) == 5:
     # Any vector v in S12^perp has X_12 == 0 (commutes with Z_12); subtracting Z_12^c leaves v' supported on 0..10
-    # inside S8^perp with wt(v') <= wt(v). Since S8 has pure d = 5, wt(v') == 0 (so v in <Z_12> subset S12) or wt(v') >= 5!
+    # inside S8^perp with wt(v') <= wt(v). Since S8 has pure d = 5, wt(v') == 0 (so v in <Z_12> subset S12) or wt(v') >= 5.
     # Also verify directly by checking every 4-ququad subset K of {0..11}:
-    # nullspace(S12[:, K]) must lie inside S12 (i.e. dim 0 if 11 not in K, and dim 1 = <Z_12> if 11 in K)!
+    # nullspace(S12[:, K]) must lie inside S12 (i.e. dim 0 if 11 not in K, and dim 1 = <Z_12> if 11 in K).
     for cols in itertools.combinations(range(12), 4):
         idx = list(cols) + [12 + c for c in cols]
         rk = rank_f4([[row[i] for i in idx] for row in S12])
         if 11 not in cols:
             assert rk == 8  # nullity 0 on K
         else:
-            assert rk == 7  # nullity 1 on K, spanned strictly by Z_12 in S12!
+            assert rk == 7  # nullity 1 on K, spanned strictly by Z_12 in S12.
             # Confirm Z_12 itself is orthogonal to S12 and supported on K
             assert Z12[23] == 1 and sum(1 for j in range(12) if Z12[j] or Z12[12 + j]) == 1
     print("  PASS: [[12, 3, 5]]_4 degenerate F_4-linear (9 x 24, rank 9, symplectic self-orthogonal, d(S^perp \\ S) == 5).")
-    print("\nALL THREE codetables.de IMPROVEMENTS (4-5 -> 5) INDEPENDENTLY VERIFIED!")
+    print("\nNew code [[11,3,5]]_4 and its two derived codes verified (4-5 -> 5)")
 
 
 if __name__ == "__main__":

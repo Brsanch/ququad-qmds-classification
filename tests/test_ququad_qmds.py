@@ -1,28 +1,30 @@
-"""Independent Zero-Shared-Code Verification Suite for ALL ququad QMDS classification Theorems & Witnesses!
+"""Automated verification suite for the theorems and witnesses of the paper.
 
-Verifies independently from scratch:
+Verifies (GF(16) arithmetic is re-implemented here; F_4 matrix arithmetic, the CNF builders,
+coset enumerators and C libraries are imported from the code under test; the fully
+independent check of the explicit codes is verifiers/verify_q4_constructions.py):
   1. Closed-form S_3-symmetric non-GRS [[11, 3, 5]]_4 ([11, 4, 8]_16 Hermitian MDS):
      - Exact GF(16) field axioms & Hermitian self-orthogonality G * G^dagger == 0
      - Exact brute-force enumeration of ALL 16^4 - 1 = 65,535 codewords -> d(S) == 8,
        A = [1, 0^7, 2475, 6600, 24420, 32040]
      - Exact full rank 4 on ALL C(11, 4) = 330 4-column submatrices -> pure d(S^perp) == 5
      - Exact MacWilliams dual weight enumerator B_1..B_4 == 0, B_5 == 6930
-     - Exact Schur-square dim == 10 (proving strictly non-GRS!)
-     - Exact completeness in PG(3, 16) (0 of 4,369 points extend the 11-arc to a 12-arc!)
+     - Exact Schur-square dim == 10 (proving strictly non-GRS)
+     - Exact completeness in PG(3, 16) (0 of 4,369 points extend the 11-arc to a 12-arc)
      - Exact S_3 pure permutation automorphism group (order 6)
-  2. Derived optimal child codes closing 3 live codetables.de 4-5 gaps:
+  2. The two codes derived from it by the subcode and extension rules:
      - [[11, 2, 5]]_4 (pure F_4-linear 9 x 22 stabilizer S_9 = S_8 (+) <v_9>, all 330 4-ququad ranks == 8)
      - [[12, 3, 5]]_4 (degenerate/impure F_4-linear 9 x 24 stabilizer S_8 (+) <Z_12>, exact F_4-symplectic orth,
-       full rank 9, exact minimum weight of S^perp \\ S equals 5!)
+       full rank 9, exact minimum weight of S^perp \\ S equals 5)
   3. Exact GRS Hermitian [n, k, n-k+1]_16 spectrum on the 17-point normal rational curve:
      - k = 4 (d = 5): rank(H17) == 16, nullity == 1, unique support n == 17
-     - k in {5, 6, 7} (d in {6, 7, 8}): rank == 17, nullity == 0 (0 GRS codes of any length!)
-  4. Independent cross-checks of C F_4-linear & PG(3, 16) lifting solvers:
+     - k in {5, 6, 7} (d in {6, 7, 8}): rank == 17, nullity == 0 (0 GRS codes of any length)
+  4. Cross-checks of the C F_4-linear & PG(3, 16) lifting solvers:
      - Exact use_sl_sym=0 vs use_sl_sym=1 orbit-stabilizer count on Known-SAT [[9, 1, 5]]_4 d=(1,1,1,1,1)
-     - Independent verification of a strictly non-F_16-linear F_4-linear [[9, 1, 5]]_4 witness
+     - Verification of a strictly non-F_16-linear F_4-linear [[9, 1, 5]]_4 witness
      - Exact m = 17 zero-lift check on the regular hyperoval (no 18-arcs in PG(3, 16))
   5. Exact JSON artifact audit: confirms ALL LRAT-certified runs (m=6, m=7 k=5, m=8 k=4),
-     PG(2,16) -> PG(3,16) arc lifts, and all-1,808 [[11, 3, 5]]_4 uniqueness classification pass!
+     PG(2,16) -> PG(3,16) arc lifts, and all-1,808 [[11, 3, 5]]_4 uniqueness classification pass.
 """
 
 from __future__ import annotations
@@ -114,7 +116,7 @@ def test_11_3_5_witness_complete_verification() -> None:
             assert s == 0
 
     # 1b. Hermitian-Weight Uniqueness Lemma: G * diag(w_0..w_10) * G^dagger == 0 over F_4
-    #     has exact rank 10 (nullity 1), unique null vector w = (1, 1, ..., 1) up to F_4^* scalar!
+    #     has exact rank 10 (nullity 1), unique null vector w = (1, 1, ..., 1) up to F_4^* scalar.
     f16_to_f4_pair = {}
     for x in range(16):
         found = False
@@ -170,7 +172,7 @@ def test_11_3_5_witness_complete_verification() -> None:
     sq_rows = [[_mul16(G[r1][j], G[r2][j]) for j in range(11)] for r1 in range(4) for r2 in range(r1, 4)]
     assert _rank_f16(sq_rows) == 10
 
-    # 6. Complete 11-arc in PG(3, 16): 0 extensions among all 4,369 points!
+    # 6. Complete 11-arc in PG(3, 16): 0 extensions among all 4,369 points.
     cols_G = [tuple(G[r][j] for r in range(4)) for j in range(11)]
     planes = set()
     for c1, c2, c3 in itertools.combinations(cols_G, 3):
@@ -213,7 +215,7 @@ def test_11_3_5_witness_complete_verification() -> None:
 def test_derived_11_2_5_and_12_3_5_children() -> None:
     G = build_11_3_5_generator()
     # Map GF(16) -> GF(4)^2 via F_4 = {0, 1, 6, 7} (mapping 0->0, 1->1, 6->2=w, 7->3=w^2) with basis {1, 2=a}:
-    # u = x + z*a, v = x' + z'*a => u*v^4 + v*u^4 = (x*z' + z*x')*(a^4 + a) = x*z' + z*x' (in F_4!) IDENTICALLY!
+    # u = x + z*a, v = x' + z'*a => u*v^4 + v*u^4 = (x*z' + z*x')*(a^4 + a) = x*z' + z*x' (in F_4) IDENTICALLY.
     f4_to_idx = {0: 0, 1: 1, 6: 2, 7: 3}
     f16_to_xz = {}
     for a in (0, 1, 6, 7):
@@ -227,9 +229,9 @@ def test_derived_11_2_5_and_12_3_5_children() -> None:
             herm_tr = _mul16(u, _conj16(v)) ^ _mul16(v, _conj16(u))
             assert f4_to_idx[herm_tr] == symp_f4
 
-    # 1. Pure F_4-linear [[11, 2, 5]]_4 (9 x 22 stabilizer S_9 = S_8 (+) <v_9>)!
+    # 1. Pure F_4-linear [[11, 2, 5]]_4 (9 x 22 stabilizer S_9 = S_8 (+) <v_9>).
     # Note: Over F_16, adjoining BOTH v_9 and alpha*v_9 gives a [11, 5]_16 code -> [[11, 1, 5]]_4 (k = 11 - 2*5 = 1);
-    # adjoining ONLY the single F_4-row v_9 yields rank 9 over F_4 -> k = 11 - 9 = 2, i.e., pure [[11, 2, 5]]_4!
+    # adjoining ONLY the single F_4-row v_9 yields rank 9 over F_4 -> k = 11 - 9 = 2, i.e., pure [[11, 2, 5]]_4.
     extra = [9, 0, 11, 1, 0, 1, 0, 0, 8, 0, 0]
     # Verify extra is Hermitian-orthogonal to G and self-orthogonal
     for r1 in range(4):
@@ -253,11 +255,11 @@ def test_derived_11_2_5_and_12_3_5_children() -> None:
     for j in range(11):
         xe, ze = f16_to_xz[extra[j]]
         G11_2_f4[8, j] = xe; G11_2_f4[8, 11 + j] = ze
-    # Exact rank 9 over F_4 (hence k = 11 - 9 = 2!), exact F_4-symplectic orthogonality, and pure d = 5!
+    # Exact rank 9 over F_4 (hence k = 11 - 9 = 2), exact F_4-symplectic orthogonality, and pure d = 5.
     assert f4_rref(G11_2_f4)[0].shape[0] == 9
     X11, Z11 = G11_2_f4[:, :11], G11_2_f4[:, 11:]
     assert not np.any(f4_matmul(X11, Z11.T) ^ f4_matmul(Z11, X11.T))
-    # Every 4-ququad submatrix (9 x 8 over F_4) has full column rank 8 -> NO nonzero vector of S_9^perp has wt <= 4!
+    # Every 4-ququad submatrix (9 x 8 over F_4) has full column rank 8 -> NO nonzero vector of S_9^perp has wt <= 4.
     for sub in itertools.combinations(range(11), 4):
         cols = list(sub) + [11 + q for q in sub]
         assert f4_rref(G11_2_f4[:, cols])[0].shape[0] == 8
@@ -270,7 +272,7 @@ def test_derived_11_2_5_and_12_3_5_children() -> None:
             x1, z1 = f16_to_xz[_mul16(2, G[r][j])]
             G12[2 * r, j] = x0; G12[2 * r, 12 + j] = z0
             G12[2 * r + 1, j] = x1; G12[2 * r + 1, 12 + j] = z1
-    G12[8, 12 + 11] = 1  # Z_12 stabilizer (weight 1 -> degenerate/impure [[12, 3, 5]]_4!)
+    G12[8, 12 + 11] = 1  # Z_12 stabilizer (weight 1 -> degenerate/impure [[12, 3, 5]]_4)
     assert f4_rref(G12)[0].shape[0] == 9
     X, Z = G12[:, :12], G12[:, 12:]
     assert not np.any(f4_matmul(X, Z.T) ^ f4_matmul(Z, X.T))
@@ -321,7 +323,7 @@ def test_grs_h17_spectrum() -> None:
 
 
 def test_non_f16_f4_linear_9_1_5_witness_and_artifacts() -> None:
-    # Verify a strictly non-F_16-linear F_4-linear [[9, 1, 5]]_4 witness found by verify_f4_rigidity.py!
+    # Verify a strictly non-F_16-linear F_4-linear [[9, 1, 5]]_4 witness found by verify_f4_rigidity.py.
     rig = json.loads(Path("results/f4_rigidity_theorem.json").read_text())
     wit = rig["m5_(1, 1, 1, 1, 1)"]["non_f16_wit"]
     assert wit is not None
@@ -332,10 +334,10 @@ def test_non_f16_f4_linear_9_1_5_witness_and_artifacts() -> None:
     U = [unpack2(wit[j]) for j in range(5)]
     V = [unpack2(wit[5 + j]) for j in range(5)]
     W = [unpack2(wit[10 + j]) for j in range(5)]
-    # 1. Confirm strictly NON-COMMUTATIVE (hence strictly non-F_16-linear!)
+    # 1. Confirm strictly NON-COMMUTATIVE (hence strictly non-F_16-linear)
     mats = U + V + W
     assert any(not np.array_equal(f4_matmul(A, B), f4_matmul(B, A)) for A in mats for B in mats)
-    # 2. Build full 8 x 18 F_4-linear stabilizer G_S and verify exact F_4-symplectic orth + ALL C(9,4)=126 ranks == 8!
+    # 2. Build full 8 x 18 F_4-linear stabilizer G_S and verify exact F_4-symplectic orth + ALL C(9,4)=126 ranks == 8.
     G = np.zeros((8, 18), dtype=np.uint8)
     for i in range(4):
         G[2 * i, i] = 1
@@ -404,43 +406,47 @@ def test_non_f16_f4_linear_9_1_5_witness_and_artifacts() -> None:
 
 def test_sl_symmetry_orbit_stabilizer_and_m17_zero_lift() -> None:
     import ctypes
-    # 1. Exact use_sl_sym=0 vs use_sl_sym=1 orbit-stabilizer check on Known-SAT [[9,1,5]]_4 d=(1,1,1,1,1):
-    #    Total unbroken unordered triples = 32,544 == (4536 * 12 + 720 * 60) / 3 = 4536*4 + 720*20!
-    f4_so = Path("src/ququad_qmds/_f4_mds.dylib")
-    if f4_so.exists():
-        lib = ctypes.CDLL(str(f4_so))
-        lib.solve_f4_mds_case.argtypes = [
-            ctypes.c_int, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.c_int, ctypes.c_int,
-            ctypes.POINTER(ctypes.c_int64), ctypes.POINTER(ctypes.c_uint8),
-        ]
-        lib.solve_f4_mds_case.restype = ctypes.c_int
-        d5 = np.array([1, 1, 1, 1, 1], dtype=np.uint8)
-        st1 = np.zeros(5, dtype=np.int64); wit = np.zeros(15, dtype=np.uint8)
-        lib.solve_f4_mds_case(5, d5.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), 1, 0, 0,
-                              st1.ctypes.data_as(ctypes.POINTER(ctypes.c_int64)), wit.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)))
-        assert int(st1[4]) == 5256
-        # Verify exact orbit-stabilizer identity against unbroken run:
-        st0 = np.zeros(5, dtype=np.int64)
-        lib.solve_f4_mds_case(5, d5.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), 0, 0, 0,
-                              st0.ctypes.data_as(ctypes.POINTER(ctypes.c_int64)), wit.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)))
-        assert int(st0[4]) == 4536 * 4 + 720 * 20
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts.probe_f4_10_2_5 import build_f4_mds_lib
+    from scripts.probe_pg3_16_lifts import build_pg3_lift_lib
 
-    # 2. Exact m = 17 zero-lift check on Regular hyperoval (proving no 18-arc exists in PG(3, 16)!)
-    lift_so = Path("src/ququad_qmds/_pg3_lift.dylib")
-    if lift_so.exists():
-        lib_l = ctypes.CDLL(str(lift_so))
-        lib_l.count_lifts_pg3.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.POINTER(ctypes.c_uint8)]
-        lib_l.count_lifts_pg3.restype = ctypes.c_int64
-        reg_ho = [(1, t, _pow16(t, 2)) for t in range(16)] + [(0, 1, 0), (0, 0, 1)]
-        for skip in range(18):
-            sub17 = [reg_ho[i] for i in range(18) if i != skip]
-            arr = np.array(sub17, dtype=np.uint8).ravel()
-            assert int(lib_l.count_lifts_pg3(17, arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), 0, None)) == 0
+    # Both libraries are built here from their embedded C sources. A missing compiler or a
+    # failed build raises, so this test cannot pass without running the checks below.
+    # 1. Orbit-stabilizer check on the satisfiable [[9,1,5]]_4 case d = (1,1,1,1,1):
+    #    unbroken unordered triples = 32,544 = (4536 * 12 + 720 * 60) / 3 = 4536 * 4 + 720 * 20.
+    f4_so = build_f4_mds_lib()
+    lib = ctypes.CDLL(str(f4_so))
+    lib.solve_f4_mds_case.argtypes = [
+        ctypes.c_int, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ctypes.POINTER(ctypes.c_int64), ctypes.POINTER(ctypes.c_uint8),
+    ]
+    lib.solve_f4_mds_case.restype = ctypes.c_int
+    d5 = np.array([1, 1, 1, 1, 1], dtype=np.uint8)
+    st1 = np.zeros(5, dtype=np.int64); wit = np.zeros(15, dtype=np.uint8)
+    lib.solve_f4_mds_case(5, d5.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), 1, 0, 0,
+                          st1.ctypes.data_as(ctypes.POINTER(ctypes.c_int64)), wit.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)))
+    assert int(st1[4]) == 5256
+    st0 = np.zeros(5, dtype=np.int64)
+    lib.solve_f4_mds_case(5, d5.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), 0, 0, 0,
+                          st0.ctypes.data_as(ctypes.POINTER(ctypes.c_int64)), wit.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)))
+    assert int(st0[4]) == 4536 * 4 + 720 * 20
+
+    # 2. m = 17 zero-lift check on the regular hyperoval (no 18-arc in PG(3, 16)).
+    lift_so = build_pg3_lift_lib()
+    lib_l = ctypes.CDLL(str(lift_so))
+    lib_l.count_lifts_pg3.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.POINTER(ctypes.c_uint8)]
+    lib_l.count_lifts_pg3.restype = ctypes.c_int64
+    reg_ho = [(1, t, _pow16(t, 2)) for t in range(16)] + [(0, 1, 0), (0, 0, 1)]
+    for skip in range(18):
+        sub17 = [reg_ho[i] for i in range(18) if i != skip]
+        arr = np.array(sub17, dtype=np.uint8).ravel()
+        assert int(lib_l.count_lifts_pg3(17, arr.ctypes.data_as(ctypes.POINTER(ctypes.c_uint8)), 0, None)) == 0
 
 
 def test_direct_algebraic_lrat_and_companion_artifacts() -> None:
-    """Audit direct algebraic direct algebraic Cube-and-Conquer LRAT certificates, LNS/Knuth hunts,
-    and actively re-run standalone CaDiCaL --lrat + lrat-check on G_{11,3,5} and one F_cover!"""
+    """Audit direct algebraic Cube-and-Conquer LRAT certificates, LNS/Knuth hunts,
+    and actively re-run standalone CaDiCaL --lrat + lrat-check on G_{11,3,5} and one F_cover"""
     # 1. Full 1,972-cube direct algebraic CnC LRAT proof of F_16-linear [[10, 2, 5]]_4
     cnc = json.loads(Path("results/certify_f16_10_2_5_direct_cnc_m6_all.json").read_text())
     assert len(cnc["known_sat_9_1_5_m5_k4"]) == 4
@@ -493,7 +499,7 @@ def test_direct_algebraic_lrat_and_companion_artifacts() -> None:
     assert f2d["knuth_semifield_scan"]["knuth_10_2_5_all32_x32"]["pairs"] == 0
     assert f2d["best_z5_full_fails"] == 15
 
-    # 4. Live standalone lrat-check re-verification of direct algebraic G_{11,3,5} 1-row UNSAT + m=6 F_cover!
+    # 4. Live standalone lrat-check re-verification of direct algebraic G_{11,3,5} 1-row UNSAT + m=6 F_cover.
     import sys
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scripts.certify_f16_10_2_5_direct_cnc_lrat import certify_cover, enum_row1_cubes, order_r0_opt
@@ -542,7 +548,7 @@ def test_pg5_4_f4_m7_closure_and_exotic_10_4_4_witness() -> None:
     assert bgl["n10_bgl_classes"] == 203 and bgl["n10_non_f16_symp_classes"] == 20
     assert bgl["n11_bgl_classes"] == 1 and bgl["n11_raw_non_f16_symp"] == 0
 
-    # 2. Independently verify an exotic strictly non-F_16-linear F_4-linear [[10, 4, 4]]_4 witness!
+    # 2. Independently verify an exotic strictly non-F_16-linear F_4-linear [[10, 4, 4]]_4 witness.
     _, f16_mask = build_f16_subalgebras()
     valid_A = [a for a in GL2 if DET_T[a ^ I2] != 0]
     lines = [(a, b) for a in valid_A for b in valid_A if DET_T[a ^ b] != 0]
@@ -556,7 +562,7 @@ def test_pg5_4_f4_m7_closure_and_exotic_10_4_4_witness() -> None:
     assert len(ws) >= 1
     verify_reconstructed_symplectic_code(arc_lines, ws[0])
 
-    # 3. Independently verify shortened G_11 has |P| == 5 and the exotic [[10,4,4]]_4 witness has |P| == 0 in NumPy!
+    # 3. Independently verify shortened G_11 has |P| == 5 and the exotic [[10,4,4]]_4 witness has |P| == 0 in NumPy.
     def _count_good_proj_np(s3_flat: list[int]) -> int:
         S3 = np.array(s3_flat, dtype=np.uint8).reshape(6, 20)
         H = np.zeros((6, 14), dtype=np.uint8)
@@ -695,7 +701,7 @@ def test_m8_all6_two_level_direct_lrat_artifact_and_live_cube() -> None:
     cov1 = certify_cover1(r0_opt, cubes, use_conj_sym=True)
     assert cov1["status"] == "COVER1_LRAT_VERIFIED"
 
-    # Find an empty-solution cube (u1_sols == 0) via exact CNF check (sols=[]) and verify UNSAT via lrat-check!
+    # Find an empty-solution cube (u1_sols == 0) via exact CNF check (sols=[]) and verify UNSAT via lrat-check.
     # Pick cubes[0] and check if sols=[] gives UNSAT; if SAT, decode and block its solutions.
     with tempfile.TemporaryDirectory() as td:
         cp = Path(td) / "f2_live.cnf"
@@ -773,3 +779,64 @@ def test_cake_lpr_m6_and_companion_artifacts_and_live_check() -> None:
     assert rec["lrat_check"] == "VERIFIED" and rec["cake_lpr"] == "s VERIFIED UNSAT"
     assert rec["cnf_sha256"] == g11["cnf_sha256"]
 
+
+
+def test_c11_arc_is_keri_second_complete_11_arc() -> None:
+    """The arc of C_11 is the second of Keri's three complete 11-arcs in PG(3, 16).
+
+    Re-checks, from the transcribed representatives, that all three are MDS, their Schur-square
+    dimensions (8, 10, 8) and Hermitian-weight dimensions (0, 1, 0), and that the collineation
+    recorded in results/verify_keri_11arcs.json really maps arc #2 onto the arc of C_11.
+    """
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts import verify_keri_11arcs as vk
+
+    gens = [vk.keri_generator(b) for b in vk.KERI_COMPLETE_11_ARCS]
+    assert all(vk.is_mds(g) for g in gens)
+    assert [vk.schur_dim(g) for g in gens] == [8, 10, 8]
+    assert [vk.hermitian_weight_dim_f4(g) for g in gens] == [0, 1, 0]
+
+    art = json.loads(Path("results/verify_keri_11arcs.json").read_text())
+    assert art["c11_is_keri_arc"] == [2]
+    assert [a["stabilizer_order_pgammal"] for a in art["arcs"]] == [4, 6, 2]
+    rec = art["arcs"][1]["first_collineation_onto_c11"]
+    g11 = vk.systematic(vk.A11)
+    dst = vk.columns(g11)
+    mat = vk.frame_map(dst, tuple(rec["frame_image"]))
+    assert mat is not None
+    images = {vk.apply_collineation(mat, rec["frobenius_power"], c) for c in vk.columns(gens[1])}
+    assert images == {vk.normalize(c) for c in dst}
+
+
+def test_f16_direct_nullspace_and_orbit_counting() -> None:
+    """Verify the standalone pure-Python F_16 direct verifier: G_11 3-dim Hermitian nullspace,
+    AME(10, 4) positive control, orbit-counting uniqueness identity, and m = 6 brute-force UNSAT."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from scripts import verify_f16_direct as vf
+
+    # 1. Positive control: m = 5, k = 4 and 5th-row extension to AME(10, 4)
+    _, _, ns5, wit5 = vf.solve_f16_k4_case((1, 1, 1, 1, 1), stop_first=True)
+    assert ns5 >= 1 and wit5 is not None
+    c5 = vf.verify_nullspace_5th_row(wit5)
+    assert c5["n_full_mds_norm1"] == 5
+
+    # 2. Target: G_11 3-dim Hermitian nullspace (4,096 -> 2,625 -> 695 -> 0 order-2 survivors)
+    g5 = vf.verify_nullspace_5th_row(vf.A11)
+    assert g5 == {
+        "nullspace_dim": 3,
+        "n_orth": 4096,
+        "n_full_weight": 2625,
+        "n_norm1": 695,
+        "n_pass_order2": 0,
+        "n_full_mds_norm1": 0,
+    }
+
+    # 3. Target: Orbit-counting identity sum(mult * N') == 11! * 4 / 36 == 4,435,200
+    assert vf.verify_orbit_counting_uniqueness() == 4435200
+
+    # 4. Target: Direct pure-Python brute-force UNSAT on all 4 canonical m = 6 cases
+    for r0 in vf.canonical_r0_cases(6):
+        _, _, ns6, _ = vf.solve_f16_k4_case(r0, stop_first=False)
+        assert ns6 == 0

@@ -141,7 +141,7 @@ def find_farkas_certificate(
     """Check primal LP feasibility and extract an exact integer Farkas certificate if infeasible.
 
     Note: row_scale=True scales float rows for HiGHS numerical conditioning while ALWAYS
-    verifying the final unscaled certificate against the original exact Fraction system!
+    verifying the final unscaled certificate against the original exact Fraction system.
     """
     m_eq = len(A_eq)
     m_ub = len(A_ub)

@@ -190,7 +190,7 @@ def check_f4_extendability(name: str, S_sys: np.ndarray, k: int, m: int) -> dict
                         break
                 if ok2:
                     n_lifts += 1
-                    # On first lift, independently verify all C(k+m+1, k+1) full ranks!
+                    # On first lift, independently verify all C(k+m+1, k+1) full ranks.
                     if n_lifts == 1:
                         n1 = k + m + 1
                         G = np.zeros((2 * (k + 1), 2 * n1), dtype=np.uint8)

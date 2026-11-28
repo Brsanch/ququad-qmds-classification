@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tarfile
 import tempfile
 from pathlib import Path
@@ -19,7 +20,10 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as td:
         with tarfile.open(bundle, "r:xz") as tf:
-            tf.extractall(td, filter="data")
+            if sys.version_info >= (3, 12):
+                tf.extractall(td, filter="data")
+            else:
+                tf.extractall(td)
         root = Path(td) / "compact_lrat_proofs"
         cnfs = sorted(root.glob("*.cnf"))
         assert len(cnfs) == 11, f"Expected 11 archived CNF proofs, found {len(cnfs)}"

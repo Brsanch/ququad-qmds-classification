@@ -1,4 +1,4 @@
-"""Ultra-fast C Construction Hunt for Unrestricted F_2-additive [[10, 2, 5]]_4 Quantum MDS Codes!
+"""Ultra-fast C Construction Hunt for Unrestricted F_2-additive [[10, 2, 5]]_4 Quantum MDS Codes.
 
 Exact Parametrization of ALL F_2-additive [[n, k, d]]_4 stabilizer codes (n <= 12):
   Every 2(n-k)-dim isotropic subspace S subset F_2^{4n} extends to a 2n-dim maximal isotropic
@@ -6,15 +6,15 @@ Exact Parametrization of ALL F_2-additive [[n, k, d]]_4 stabilizer codes (n <= 1
   with S = rowspace(C * [I_{2n} | A]) for a 2(n-k) x 2n binary matrix C = [I_{2(n-k)} | B] (up to
   qubit permutation within/across ququads; allowing full arbitrary-rank-2(n-k) C = P * [I | B] or
   simply pivoting any 2k columns — in fact, since C has rank 2(n-k), we let SA also swap pivot
-  columns of C so ALL 16-dim subspaces of L are reachable!).
+  columns of C so ALL 16-dim subspaces of L are reachable).
 
   For [[10, 2, 5]]_4: 2(n-k) = 16, 2n = 20, C is 16 x 20 ([I_16 | B] with 16x4 B + column swaps),
   A is 20 x 20 symmetric zero-diag binary matrix.
-  Symplectic self-orthogonality of G_S = C * [I_{20} | A] holds IDENTICALLY for EVERY (A, B)!
-  Code is [[10, 2, 5]]_4 IFF for ALL C(10, 4) = 210 4-ququad subsets K, rank_{F_2}(G_S[:, K]) == 16!
+  Symplectic self-orthogonality of G_S = C * [I_{20} | A] holds IDENTICALLY for EVERY (A, B).
+  Code is [[10, 2, 5]]_4 IFF for ALL C(10, 4) = 210 4-ququad subsets K, rank_{F_2}(G_S[:, K]) == 16.
 
-Validated FIRST on Known-SAT [[9, 1, 5]]_4 (C(9,4)=126) and [[10, 2, 4]]_4 (C(10,3)=120)!
-Also runs an exhaustive Z_5-circulant F_2-additive scan for [[10, 2, 5]]_4!
+Validated FIRST on Known-SAT [[9, 1, 5]]_4 (C(9,4)=126) and [[10, 2, 4]]_4 (C(10,3)=120).
+Also runs an exhaustive Z_5-circulant F_2-additive scan for [[10, 2, 5]]_4.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ static uint64_t rng_next(uint64_t *st) {
     return x * 0x2545F4914F6CDD1DULL;
 }
 
-/* Check if r_s x (4*m) binary matrix (stored as r_s uint32_t rows, each <= 20 bits) has full rank r_s! */
+/* Check if r_s x (4*m) binary matrix (stored as r_s uint32_t rows, each <= 20 bits) has full rank r_s. */
 static inline int full_rank_rs(uint32_t *rows, int r_s) {
     for (int i = 0; i < r_s; i++) {
         uint32_t r = rows[i];
@@ -57,7 +57,7 @@ static inline int full_rank_rs(uint32_t *rows, int r_s) {
 }
 
 /* Given G_X[r_s] and G_Z[r_s] (each 2n bits, 2 qubits per ququad: 2q, 2q+1),
- * extract the 4*m columns corresponding to ququad subset S[0..m-1] and check full rank r_s! */
+ * extract the 4*m columns corresponding to ququad subset S[0..m-1] and check full rank r_s. */
 static inline int check_sub_qs(int n, int r_s, int m, const uint32_t *GX, const uint32_t *GZ, const int *S) {
     uint32_t mat[20];
     for (int i = 0; i < r_s; i++) {
@@ -90,8 +90,8 @@ static inline void build_gx_gz(int two_n, int r_s, const uint32_t *C, const uint
     }
 }
 
-/* Compute rank deficiency sum (weighted cost: smoother landscape than 0/1 fail count!)
- * AND exact fail count! */
+/* Compute rank deficiency sum (weighted cost: smoother landscape than 0/1 fail count)
+ * AND exact fail count. */
 static inline int eval_all_subs(
     int n, int r_s, int m,
     const uint32_t *GX, const uint32_t *GZ,
@@ -131,24 +131,24 @@ static inline int eval_all_subs(
     return def_sum;
 }
 
-/* Simulated Annealing over ALL F_2-additive [[n, k, d]]_4 stabilizer codes via (A, C) graph-subcode!
+/* Simulated Annealing over ALL F_2-additive [[n, k, d]]_4 stabilizer codes via (A, C) graph-subcode.
  * Moves:
  *   - 65%: flip one symmetric edge (u, v) in 2n x 2n graph A (u < v)
  *   - 30%: flip one non-pivot bit in C (i.e. C[row] ^= (1 << non_piv_col))
- *   -  5%: swap a pivot column with a non-pivot column in C (keeps rank(C) == r_s ALWAYS!)
- * Returns best_fails (0 == EXACT VERIFIED [[n, k, d]]_4 CODE!), writing best GX and GZ to out arrays.
+ *   -  5%: swap a pivot column with a non-pivot column in C (keeps rank(C) == r_s ALWAYS)
+ * Returns best_fails (0 == EXACT VERIFIED [[n, k, d]]_4 CODE), writing best GX and GZ to out arrays.
  */
 int sa_f2_q4_code(
     int n,
     int r_s,         /* 2*(n - k) */
-    int m,           /* d - 1 (subset size to have full rank r_s; wait: for d(S^perp) >= d, EVERY (d-1)-subset must have rank < ... NO! */
-                     /* CAREFUL!! Check rank condition for d(S^perp) >= d on [[n, k, d]]_4:
-                      * A codeword w in S^perp has support inside K (|K| = d - 1) iff w is orthogonal to ALL rows of G_S restricted to K!
+    int m,           /* d - 1 (subset size to have full rank r_s; wait: for d(S^perp) >= d, EVERY (d-1)-subset must have rank < ... NO. */
+                     /* CAREFUL. Check rank condition for d(S^perp) >= d on [[n, k, d]]_4:
+                      * A codeword w in S^perp has support inside K (|K| = d - 1) iff w is orthogonal to ALL rows of G_S restricted to K.
                       * The space of vectors supported on K has dim 4*(d-1).
-                      * Number of independent parity checks from G_S on K is rank(G_S[:, K]) <= min(r_s, 4*(d-1))!
-                      * For [[10, 2, 5]]_4: r_s = 16, 4*(d-1) = 4*4 = 16 -> NO nonzero w in S^perp on K IFF rank(G_S[:, K]) == 16 == 4*(d-1)!
-                      * For [[9, 1, 5]]_4: r_s = 16, 4*(d-1) = 16 -> rank(G_S[:, K]) == 16 == 4*(d-1)!
-                      * For [[10, 2, 4]]_4: r_s = 16, 4*(d-1) = 12 -> rank(G_S[:, K]) == 12 == 4*(d-1)! (Check req_rank = 4*m <= r_s!) */
+                      * Number of independent parity checks from G_S on K is rank(G_S[:, K]) <= min(r_s, 4*(d-1)).
+                      * For [[10, 2, 5]]_4: r_s = 16, 4*(d-1) = 4*4 = 16 -> NO nonzero w in S^perp on K IFF rank(G_S[:, K]) == 16 == 4*(d-1).
+                      * For [[9, 1, 5]]_4: r_s = 16, 4*(d-1) = 16 -> rank(G_S[:, K]) == 16 == 4*(d-1).
+                      * For [[10, 2, 4]]_4: r_s = 16, 4*(d-1) = 12 -> rank(G_S[:, K]) == 12 == 4*(d-1). (Check req_rank = 4*m <= r_s) */
     int req_rank,    /* = 4 * m (must be <= r_s) */
     const int *subs,
     int n_subs,
@@ -188,7 +188,7 @@ int sa_f2_q4_code(
     build_gx_gz(two_n, r_s, C, A, GX, GZ);
 
     int cur_fails = 0;
-    /* Evaluate rank deficiency relative to req_rank! */
+    /* Evaluate rank deficiency relative to req_rank. */
     uint32_t mat[24];
     int cur_def = 0;
     for (int si = 0; si < n_subs; si++) {
@@ -234,7 +234,7 @@ int sa_f2_q4_code(
             if (v >= u) v++;
             A[u] ^= (1U << v);
             A[v] ^= (1U << u);
-            /* Fast incremental update of GZ (GX unchanged!) */
+            /* Fast incremental update of GZ (GX unchanged) */
             memcpy(new_GX, GX, (size_t)r_s * sizeof(uint32_t));
             for (int i = 0; i < r_s; i++) {
                 uint32_t gz = GZ[i];
@@ -253,7 +253,7 @@ int sa_f2_q4_code(
             new_GX[row_i] ^= (1U << bit);
             new_GZ[row_i] ^= A[bit];
         } else {
-            /* Swap a pivot col and a non-pivot col (changes basis of subspace!) */
+            /* Swap a pivot col and a non-pivot col (changes basis of subspace) */
             sp_i = (int)((rv >> 10) % (uint64_t)r_s);
             sp_j = (int)((rv >> 20) % (uint64_t)n_nonpiv);
             memcpy(saved_C, C, (size_t)r_s * sizeof(uint32_t));
@@ -357,7 +357,7 @@ def verify_f2_q4_code(n: int, k: int, d: int, GX_u32: list[int], GZ_u32: list[in
     """Independently verify F_2-additive [[n, k, d]]_4 stabilizer code:
       1. Exact rank r_s = 2*(n - k) over F_2.
       2. Exact binary symplectic self-orthogonality GX * GZ^T + GZ * GX^T == 0 (mod 2).
-      3. Exact rank 4*(d-1) on ALL C(n, d-1) (d-1)-ququad subsets (proving pure distance >= d!).
+      3. Exact rank 4*(d-1) on ALL C(n, d-1) (d-1)-ququad subsets (proving pure distance >= d).
     """
     r_s = 2 * (n - k)
     two_n = 2 * n
@@ -438,7 +438,7 @@ def main() -> None:
     print("\n=== 2. 4-Core Unrestricted F_2-additive SA Hunt: TARGET [[10, 2, 5]]_4 ===", flush=True)
     subs10 = np.array(list(itertools.combinations(range(10), 4)), dtype=np.int32)
     ts = time.time()
-    # 8 restarts x 250k steps across 4 workers (~30s total!)
+    # 8 restarts x 250k steps across 4 workers (~30s total)
     tasks = [
         (10, 2, 5, subs10, 20261127 + w * 137, 250_000, [3.0, 5.0, 4.0, 6.0][w % 4], 0.03)
         for w in range(8)
@@ -450,7 +450,7 @@ def main() -> None:
     best_i = fails10.index(min(fails10))
     print(f"  TARGET [[10, 2, 5]]_4 (8x250k steps, {time.time()-ts:.2f}s): best_fails/210={fails10} (min={min(fails10)}) verified={any(vers10)}", flush=True)
     if any(vers10):
-        print("  *** HISTORIC BREAKTHROUGH: FOUND VERIFIED STRICTLY F_2-ADDITIVE [[10, 2, 5]]_4!! ***", flush=True)
+        print("  *** FOUND VERIFIED STRICTLY F_2-ADDITIVE [[10, 2, 5]]_4. ***", flush=True)
     out["target_10_2_5_f2_sa"] = {
         "fails": fails10,
         "min_fails": min(fails10),

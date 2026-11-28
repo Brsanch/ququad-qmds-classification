@@ -18,9 +18,9 @@ Exact Lifting Criterion:
     3. Every nonzero v in span_{F_4}(v_1, v_2) satisfies dist_ququad(v, S_3) >= n - 3
        (equivalently every nonzero codeword of S_4 has ququad weight >= n - 2).
 
-  Note: For n = 10, dim_{F_4}(Q) = 8, so |PG(Q)| = (4^8 - 1) / 3 = 21,845 projective points!
+  Note: For n = 10, dim_{F_4}(Q) = 8, so |PG(Q)| = (4^8 - 1) / 3 = 21,845 projective points.
   Testing every point of PG(Q) against all 4,096 codewords of S_3 and checking all symplectic
-  pairs in the surviving set P takes ~1 ms per (code, w) in C!
+  pairs in the surviving set P takes ~1 ms per (code, w) in C.
 
 Controls (verified before target):
   1. Shortened non-F_16-linear [[9, 1, 5]]_4 witness (n = 8, dim Q = 4): MUST recover verified
@@ -194,7 +194,7 @@ void find_symplectic_lifts(
         q_basis[k] = packed;
     }
 
-    /* 2. Generate all 4,095 nonzero codewords of S_3, bucketed by weight on coords 0..2 (w123 in {1,2,3})!
+    /* 2. Generate all 4,095 nonzero codewords of S_3, bucketed by weight on coords 0..2 (w123 in {1,2,3}).
      * Store only the tail (coords 3..n-1) as uint64_t.
      */
     uint64_t row_tail[6];
@@ -227,7 +227,7 @@ void find_symplectic_lifts(
         else cw_w3[n_w3++] = tail;
     }
 
-    /* 3. Enumerate all projective points of PG(Q): leading nonzero coeff == 1! */
+    /* 3. Enumerate all projective points of PG(Q): leading nonzero coeff == 1. */
     int max_proj = (1 << (2 * dim_q)) / 3 + 4;
     uint64_t *good_proj = (uint64_t *)malloc((size_t)max_proj * sizeof(uint64_t));
     int n_good = 0;
@@ -248,14 +248,14 @@ void find_symplectic_lifts(
                 uint8_t ck = (uint8_t)((lo >> (2 * k)) & 3);
                 if (ck) v ^= qb_mul[k][ck];
             }
-            /* Quick filter 0: full ququad weight m on tail (required since w123=0 for u=0 => wt >= min_wt = m!) */
+            /* Quick filter 0: full ququad weight m on tail (required since w123=0 for u=0 => wt >= min_wt = m) */
             int ok = 1;
             for (int j = 0; j < m; j++) {
                 if (((v >> (4 * j)) & 15ULL) == 0) { ok = 0; break; }
             }
             if (!ok) continue;
 
-            /* Filter 1: w123 == 1 => need wt(v ^ u) >= min_wt - 1 (i.e. at most 1 matching ququad!) */
+            /* Filter 1: w123 == 1 => need wt(v ^ u) >= min_wt - 1 (i.e. at most 1 matching ququad) */
             int req1 = min_wt - 1;
             for (int i = 0; i < n_w1; i++) {
                 if (ququad_wt(v ^ cw_w1[i], m) < req1) { ok = 0; break; }
@@ -283,8 +283,8 @@ void find_symplectic_lifts(
     *out_n_good_proj = n_good;
     int n_lifts = 0;
 
-    /* 4. Sort good_proj for O(log |P|) membership check and test all symplectic pairs (v1, v2)! */
-    /* Insertion/quicksort on n_good (expected small!) */
+    /* 4. Sort good_proj for O(log |P|) membership check and test all symplectic pairs (v1, v2). */
+    /* Insertion/quicksort on n_good (expected small) */
     for (int i = 1; i < n_good; i++) {
         uint64_t key = good_proj[i];
         int j = i - 1;
@@ -344,10 +344,10 @@ def build_sys_s3_matrix(arc_lines: list[tuple[int, int]], w: list[int]) -> list[
     Original L_1..L_n scaled on the right by diag(w_j, 1) has on coords 0..2:
       diag(w_1, 1), diag(w_2, 1), diag(w_3, 1).
     To restore I_6 on coords 0..2 while PRESERVING symplectic self-orthogonality,
-    left-multiply Row-block r by diag(w_{r+1}^{-1}, 1) — WAIT: scaling a row does NOT change
-    the rowspace or symplectic self-orthogonality! And then cols 0..2 ARE I_6!
-    Wait: check! Multiplying row 2r by w_{r+1}^{-1} preserves rowspace(S_3) identically,
-    and transforms block (r, r) on coord r from diag(w_{r+1}, 1) to I_2!
+    left-multiply Row-block r by diag(w_{r+1}^{-1}, 1) — Scaling a row does NOT change
+    the rowspace or symplectic self-orthogonality. And then cols 0..2 ARE I_6.
+    Check. Multiplying row 2r by w_{r+1}^{-1} preserves rowspace(S_3) identically,
+    and transforms block (r, r) on coord r from diag(w_{r+1}, 1) to I_2.
     """
     n = 4 + len(arc_lines)
     ab_all = [(I2, I2)] + list(arc_lines)
@@ -375,7 +375,7 @@ def unpack_tail_vec(packed: int, m: int) -> list[int]:
 
 
 def verify_lifted_qmds(n: int, s3_flat: list[int], v1_packed: int, v2_packed: int) -> list[list[int]]:
-    """Independently verify lifted (n+1, 16^4, n-2)_16 F_4-linear symplectic MDS code!"""
+    """Independently verify lifted (n+1, 16^4, n-2)_16 F_4-linear symplectic MDS code"""
     m = n - 3
     n1 = n + 1
     G = []
@@ -393,7 +393,7 @@ def verify_lifted_qmds(n: int, s3_flat: list[int], v1_packed: int, v2_packed: in
                 acc ^= MUL4[G[a][2 * j]][G[b][2 * j + 1]] ^ MUL4[G[a][2 * j + 1]][G[b][2 * j]]
             assert acc == 0, f"Lifted symplectic check failed at ({a},{b})"
 
-    # 2. All C(n+1, 4) 8x8 submatrices have full rank 8!
+    # 2. All C(n+1, 4) 8x8 submatrices have full rank 8.
     for comb in itertools.combinations(range(n1), 4):
         sub = []
         for r in range(8):
@@ -515,7 +515,7 @@ def _worker_collect_and_lift(task: tuple) -> dict:
     c_omin = (ctypes.c_int32 * n_nbrs)(*nbr_omin)
     c_l6 = (ctypes.c_int32 * len(l6_list))(*l6_list)
 
-    max_save = 5000  # larger than total 4,253 across ALL orbits!
+    max_save = 5000  # larger than total 4,253 across ALL orbits.
     out_nf16 = (ctypes.c_int32 * (max_save * 6))()
     out_f16 = (ctypes.c_int32 * (max_save * 6))()
     stats = SearchStats()
@@ -537,7 +537,7 @@ def _worker_collect_and_lift(task: tuple) -> dict:
         gidx5,
         ctypes.byref(stats),
     )
-    assert stats.saved_non_f16_symp == stats.non_f16_symp, "Overflowed max_save!"
+    assert stats.saved_non_f16_symp == stats.non_f16_symp, "Overflowed max_save"
 
     lift_lib = ctypes.CDLL(lift_so)
     lift_lib.find_symplectic_lifts.argtypes = [
@@ -560,7 +560,7 @@ def _worker_collect_and_lift(task: tuple) -> dict:
         arc_gidxs = [int(out_nf16[idx * 6 + j]) for j in range(6)]
         arc_lines = [lines[g] for g in arc_gidxs]
         ws = full_symplectic_weight_check_py(arc_lines)
-        assert len(ws) >= 1, "C found symplectic arc but Python found 0 weights!"
+        assert len(ws) >= 1, "C found symplectic arc but Python found 0 weights"
         for w in ws:
             total_w_tested += 1
             s3_flat = build_sys_s3_matrix(arc_lines, w)
@@ -620,13 +620,13 @@ def main() -> None:
         verify_lifted_qmds(10, s3_g11, lifts[0][0], lifts[0][1])
         print(
             f"[CONTROL 1: Shortened G_11 -> [[11,3,5]]_4] dim_Q={dim_q}, |P|={n_good}, "
-            f"lifts={n_lifts} — VERIFIED ALL 330 8x8 RANKS == 8!"
+            f"lifts={n_lifts} — VERIFIED ALL 330 8x8 RANKS == 8"
         )
 
         # === CONTROL 2: Shortened non-F_16 [[9, 1, 5]]_4 witness (n=8 -> [[9, 1, 5]]_4) ===
         rig = json.loads(Path("results/f4_rigidity_theorem.json").read_text())
         wit = rig["m5_(1, 1, 1, 1, 1)"]["non_f16_wit"]
-        # Shorten at coordinate 3 (drop row-block 3 and col 3), keeping row-blocks 0, 1, 2 on 8 coords!
+        # Shorten at coordinate 3 (drop row-block 3 and col 3), keeping row-blocks 0, 1, 2 on 8 coords.
         S3_9 = [[0] * 16 for _ in range(6)]
         for r in range(6):
             S3_9[r][r] = 1
@@ -646,10 +646,10 @@ def main() -> None:
         n8_lifts_found = nl8
         print(
             f"[CONTROL 2: Shortened non-F_16 [[9,1,5]]_4 -> [[9,1,5]]_4] dim_Q={dq8}, |P|={ng8}, "
-            f"lifts={nl8} — VERIFIED ALL 126 8x8 RANKS == 8!"
+            f"lifts={nl8} — VERIFIED ALL 126 8x8 RANKS == 8"
         )
 
-        # === TARGET: ALL 4,253 strictly non-F_16-linear symplectic (10, 16^3, 8)_16 codes! ===
+        # === TARGET: ALL 4,253 strictly non-F_16-linear symplectic (10, 16^3, 8)_16 codes. ===
         tasks = []
         for oidx, rep, sz, stab_sz, nbr_a, nbr_b, nbr_gidx, nbr_omin, l6_list in orbit_data:
             a5, b5 = lines[rep]
@@ -692,7 +692,7 @@ def main() -> None:
             arc_lines = [lines[g] for g in wit["arc_gidxs"]]
             s3_flat = build_sys_s3_matrix(arc_lines, wit["w"])
             verify_lifted_qmds(10, s3_flat, wit["sample_lift"][0], wit["sample_lift"][1])
-            print("  VERIFIED NON-F_16 [[11, 3, 5]]_4 LIFT WITNESS!")
+            print("  VERIFIED NON-F_16 [[11, 3, 5]]_4 LIFT WITNESS")
 
         out = {
             "control_g11": {"dim_q": dim_q, "n_good_proj": n_good, "n_lifts": n_lifts},

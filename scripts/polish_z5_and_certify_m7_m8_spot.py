@@ -1,13 +1,13 @@
-"""Two High-Leverage Companion Verifications for Option 3 Deep Push:
+"""Two companion verifications:
   1. Direct Algebraic 1-Row LRAT Certificate on the Unique Sporadic [[11, 3, 5]]_4 (G_{11, 3, 5}):
        Encodes a 5th row u4[0..6] in F_16* orthogonal to all 4 rows of G_{11, 3, 5} with Norm(A4) == 1
-       and all 2x2, 3x3 minors with rows 0..3 nonzero -> CaDiCaL --lrat + lrat-check UNSAT in < 0.1s!
+       and all 2x2, 3x3 minors with rows 0..3 nonzero -> CaDiCaL --lrat + lrat-check UNSAT in < 0.1s.
        (Eliminates any C-filter gap on extending G_{11, 3, 5} to [[12, 2, 6]]_4 / AME(14, 4),
-        validated FIRST on Known-SAT m=5, k=4 -> k=5 AME(10, 4)!)
+        validated FIRST on Known-SAT m=5, k=4 -> k=5 AME(10, 4))
   2. Direct Algebraic CnC LRAT Spot-Certification of m = 8, k = 4 (relax=True) on r0 = (4,2,2,2,2,2,2,2)
-       (ALL 160 Row-1 cubes + F_cover completeness proof, 100% lrat-check verified!).
-  3. Unconstrained 20-Qubit (A, C) Tabu / Block-SA Polish seeded directly from our 15/210 (3/42 Z_5)
-       strictly F_2-additive [[10, 2, 5]]_4 near-miss (checking if symmetry breaking drops < 15/210 or 0/210)!
+       (ALL 160 Row-1 cubes + F_cover completeness proof, lrat-check verified).
+  3. Unconstrained 20-Qubit (A, C) Tabu / Block-SA Polish seeded directly from the 15/210 (3/42 Z_5)
+       strictly F_2-additive [[10, 2, 5]]_4 near-miss (checking if symmetry breaking drops < 15/210 or 0/210).
 """
 
 from __future__ import annotations
@@ -46,8 +46,8 @@ for _x in range(1, 16):
 def build_direct_extend_row_cnf(A_base: np.ndarray) -> tuple[DirectF16CNF, list]:
     """Direct algebraic CNF for extending a k x m Hermitian self-orthogonal MDS matrix A_base
     by one additional Hermitian-orthogonal MDS row A_new[0..m-1] (checks Norm=1, <A_i, A_new>=0,
-    2x2 minors with every base row, and 3x3 minors with every pair of base rows!).
-    Note: if even this relaxation (orders 1..3) is UNSAT, NO 5th MDS row can exist!
+    2x2 minors with every base row, and 3x3 minors with every pair of base rows).
+    Note: if even this relaxation (orders 1..3) is UNSAT, NO 5th MDS row can exist.
     """
     k, m = A_base.shape
     cnf = DirectF16CNF()
@@ -74,7 +74,7 @@ def build_direct_extend_row_cnf(A_base: np.ndarray) -> tuple[DirectF16CNF, list]
         for bt in range(4):
             cnf.add_xor_parity(tb[bt], 0)
 
-    # 3. 2x2 minors with every base row r: A_new[j] / A_base[r, j] all distinct!
+    # 3. 2x2 minors with every base row r: A_new[j] / A_base[r, j] all distinct.
     for r in range(k):
         for j1 in range(m):
             for j2 in range(j1 + 1, m):
@@ -84,9 +84,9 @@ def build_direct_extend_row_cnf(A_base: np.ndarray) -> tuple[DirectF16CNF, list]
                     cnf.add([-a_new[j1].oh[v1], -a_new[j2].oh[v2]])
 
     # 4. 3x3 minors with every pair of base rows (r1 < r2):
-    #    det [A_r1; A_r2; A_new] on cols (j1, j2, j3) != 0!
+    #    det [A_r1; A_r2; A_new] on cols (j1, j2, j3) != 0.
     #    Expand along row A_new: c1 * A_new[j1] ^ c2 * A_new[j2] ^ c3 * A_new[j3] != 0
-    #    where c1, c2, c3 are CONSTANT nonzero 2x2 minors of (A_r1, A_r2)!!
+    #    where c1, c2, c3 are CONSTANT nonzero 2x2 minors of (A_r1, A_r2).
     for r1 in range(k):
         for r2 in range(r1 + 1, k):
             for j1 in range(m):
@@ -96,8 +96,8 @@ def build_direct_extend_row_cnf(A_base: np.ndarray) -> tuple[DirectF16CNF, list]
                         c2 = int(MUL16[A_base[r1, j1], A_base[r2, j3]]) ^ int(MUL16[A_base[r1, j3], A_base[r2, j1]])
                         c3 = int(MUL16[A_base[r1, j1], A_base[r2, j2]]) ^ int(MUL16[A_base[r1, j2], A_base[r2, j1]])
                         assert c1 and c2 and c3
-                        # Forbid every triple (v1, v2, v3) where c1*v1 ^ c2*v2 ^ c3*v3 == 0!
-                        # Only 15*15 = 225 triples -> tiny 3-clauses (in fact, v3 = (c1*v1 ^ c2*v2) / c3)!
+                        # Forbid every triple (v1, v2, v3) where c1*v1 ^ c2*v2 ^ c3*v3 == 0.
+                        # Only 15*15 = 225 triples -> tiny 3-clauses (in fact, v3 = (c1*v1 ^ c2*v2) / c3).
                         inv_c3 = INV16[c3]
                         for v1 in range(1, 16):
                             t1 = int(MUL16[c1, v1])
@@ -190,23 +190,23 @@ static inline int eval_full_def(
 }
 
 /* Direct symplectic-preserving polish directly on a 16x40 stabilizer matrix (GX, GZ)
- * starting from the 15/210 Z_5 near-miss!
- * Wait: every valid move that preserves symplectic self-orthogonality of [GX | GZ] (with GX = C, GZ = C*A):
- *   1. Add any symmetric 20x20 binary perturbation delta_A = E_{u,v} + E_{v,u} -> GZ[i] ^= ((GX[i]>>u)&1)<<v ^ ((GX[i]>>v)&1)<<u!
- *      (Wait: ONLY valid if GZ = GX * A! And we CAN extract A directly from our Z_5 seed since GX = C, GZ = C*A!!)
+ * starting from the 15/210 Z_5 near-miss.
+ * Every valid move that preserves symplectic self-orthogonality of [GX | GZ] (with GX = C, GZ = C*A):
+ *   1. Add any symmetric 20x20 binary perturbation delta_A = E_{u,v} + E_{v,u} -> GZ[i] ^= ((GX[i]>>u)&1)<<v ^ ((GX[i]>>v)&1)<<u.
+ *      (Only valid if GZ = GX * A. A can be extracted directly from the Z_5 seed since GX = C, GZ = C*A)
  *   2. Add any symmetric perturbation to X (dual gauge: GX[i] ^= ((GZ[i]>>u)&1)<<v ^ ((GZ[i]>>v)&1)<<u) —
- *      WAIT A SECOND!! STOP AND CHECK THAT!!
+ *      A SECOND. STOP AND CHECK THAT.
  *      For ANY isotropic subspace [GX | GZ] (GX * GZ^T == GZ * GX^T):
  *        - Applying CNOT/CZ/Hadamard local/global symplectic transvection `v -> v + <v, w> * w` for ANY
- *          arbitrary vector w in F_2^{40} ALWAYS preserves symplectic orthogonality!!
+ *          arbitrary vector w in F_2^{40} ALWAYS preserves symplectic orthogonality.
  *        - Even simpler: applying a 2-qubit transvection (changing 1 symmetric bit of A: GZ += GX * E_{uv})
- *          OR its dual (GX += GZ * E_{uv}) ALWAYS preserves symplectic self-orthogonality!!
- *          Proof: (GX)(GZ + GX*S)^T + (GZ + GX*S)(GX)^T = (GX GZ^T + GZ GX^T) + GX (S^T + S) GX^T = 0 for ANY symmetric S!!
- *          AND symmetrically for GX -> GX + GZ * S!!
- *        - PLUS we can apply a local single-row modification that stays in S^perp (wait: changing row i of [GX|GZ]
- *          by adding any vector in S^perp \ S — wait: dim(S^perp) = 24, dim(S) = 16, so 8 dimensions of S^perp/S!!).
+ *          OR its dual (GX += GZ * E_{uv}) ALWAYS preserves symplectic self-orthogonality.
+ *          Proof: (GX)(GZ + GX*S)^T + (GZ + GX*S)(GX)^T = (GX GZ^T + GZ GX^T) + GX (S^T + S) GX^T = 0 for ANY symmetric S.
+ *          AND symmetrically for GX -> GX + GZ * S.
+ *        - PLUS we can apply a local single-row modification that stays in S^perp (changing row i of [GX|GZ]
+ *          by adding any vector in S^perp \ S — wait: dim(S^perp) = 24, dim(S) = 16, so 8 dimensions of S^perp/S).
  *      Combining BOTH `GZ += GX * E_{uv}` (CZ edge flip) AND `GX += GZ * E_{uv}` (dual X-edge flip) AND
- *      explicit C-subspace perturbation (when initialized with (A, C)) explores ALL of Sp(40, 2) smoothly!
+ *      explicit C-subspace perturbation (when initialized with (A, C)) explores ALL of Sp(40, 2) smoothly.
  */
 int polish_seeded_f2_code(
     int two_n, int r_s, int m, int req_rank,
@@ -232,7 +232,7 @@ int polish_seeded_f2_code(
         int u = (int)((rv >> 4) % (uint64_t)two_n);
         int v = (int)((rv >> 12) % (uint64_t)(two_n - 1));
         if (v >= u) v++;
-        /* Ensure u and v are in DIFFERENT ququads (intra-ququad transvection is local Sp(4,2), can't change rank!) */
+        /* Ensure u and v are in DIFFERENT ququads (intra-ququad transvection is local Sp(4,2), can't change rank) */
         if ((u >> 1) == (v >> 1)) continue;
 
         memcpy(nGX, GX, (size_t)r_s * sizeof(uint32_t));
@@ -250,7 +250,7 @@ int polish_seeded_f2_code(
                 if ((GZ[i] >> v) & 1U) nGX[i] ^= (1U << u);
             }
         } else {
-            /* CNOT(u -> v): GX_v ^= GX_u, GZ_u ^= GZ_v (exact symplectic non-local entangler!) */
+            /* CNOT(u -> v): GX_v ^= GX_u, GZ_u ^= GZ_v (exact symplectic non-local entangler) */
             for (int i = 0; i < r_s; i++) {
                 if ((GX[i] >> u) & 1U) nGX[i] ^= (1U << v);
                 if ((GZ[i] >> v) & 1U) nGZ[i] ^= (1U << u);
@@ -323,17 +323,17 @@ def main() -> None:
     out: dict = {}
 
     print("=== 1. Direct Algebraic 1-Row LRAT Certificate on Unique Sporadic [[11, 3, 5]]_4 (G_{11, 3, 5}) ===", flush=True)
-    # 1a. Known-SAT positive control: take a [[9, 1, 5]]_4 matrix from results/certify_f16_direct_sanity.json and extend to AME(10, 4)!
+    # 1a. Known-SAT positive control: take a [[9, 1, 5]]_4 matrix from results/certify_f16_direct_sanity.json and extend to AME(10, 4).
     sanity = json.loads(Path("results/certify_f16_direct_sanity.json").read_text())
     A_9_1_5 = np.array(sanity["known_sat_9_1_5_m5_k4"][0]["witness_A"], dtype=np.uint8)
     r_ctrl = certify_extend_row("known_sat_extend_9_1_5_to_ame10", A_9_1_5)
     print(f"  Known-SAT control (extend [[9,1,5]]_4 -> [[10,0,6]]_4): {r_ctrl['status']} vars={r_ctrl['n_vars']} cls={r_ctrl['n_clauses']} ({r_ctrl['elapsed_s']}s)", flush=True)
     assert r_ctrl["status"] == "SAT"
-    # Verify full 5x5 MDS + Hermitian on the returned extension!
+    # Verify full 5x5 MDS + Hermitian on the returned extension.
     A_10 = np.vstack([A_9_1_5, np.array(r_ctrl["row"], dtype=np.uint8)])
     verify_f16_witness(tuple(int(x) for x in A_10[0]), A_10)
 
-    # 1b. Target: Unique sporadic [[11, 3, 5]]_4 matrix A_{11,3,5} (S_3-symmetric closed form!)
+    # 1b. Target: Unique sporadic [[11, 3, 5]]_4 matrix A_{11,3,5} (S_3-symmetric closed form)
     u = [2, 8, 15]; v = [3, 14, 9]
     A_11_3_5 = np.array([
         [1, 1, 1, 1, 1, 1, 1],
@@ -375,7 +375,7 @@ def main() -> None:
     best_i = pfails.index(min(pfails))
     print(f"  Seeded Sp(40,2) Polish from 15/210 (4x250k steps, {time.time()-ts:.2f}s): fails/210={pfails} (min={min(pfails)}) verified={any(pvers)}", flush=True)
     if any(pvers):
-        print("  *** HISTORIC BREAKTHROUGH: FOUND VERIFIED STRICTLY F_2-ADDITIVE [[10, 2, 5]]_4!! ***", flush=True)
+        print("  *** FOUND VERIFIED STRICTLY F_2-ADDITIVE [[10, 2, 5]]_4. ***", flush=True)
     out["polish_from_z5_15_210"] = {
         "fails": pfails, "min_fails": min(pfails), "verified": pvers[best_i],
         "best_GX": res_p[best_i][2], "best_GZ": res_p[best_i][3],

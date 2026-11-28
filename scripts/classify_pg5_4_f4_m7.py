@@ -346,7 +346,7 @@ def full_symplectic_weight_check_py(arc_lines: list[tuple[int, int]]) -> list[li
 
 
 def verify_reconstructed_symplectic_code(arc_lines: list[tuple[int, int]], w: list[int]) -> None:
-    """Independently build the 6 x 2n F_4 generator matrix and verify symplectic self-orthogonality + MDS!"""
+    """Independently build the 6 x 2n F_4 generator matrix and verify symplectic self-orthogonality + MDS"""
     n = 4 + len(arc_lines)
     assert len(w) == n and all(x in (1, 2, 3) for x in w)
     # Build columns L_1..L_n, scaling col-pair j on the right by diag(w_j, 1) (det = w_j)
@@ -374,7 +374,7 @@ def verify_reconstructed_symplectic_code(arc_lines: list[tuple[int, int]], w: li
                 acc ^= MUL4[G_X[a][j]][G_Z[b][j]] ^ MUL4[G_Z[a][j]][G_X[b][j]]
             assert acc == 0, f"Symplectic check failed at ({a},{b}): {acc}"
 
-    # Check ALL C(n, 3) 6x6 submatrices have full rank 6!
+    # Check ALL C(n, 3) 6x6 submatrices have full rank 6.
     for comb in itertools.combinations(range(n), 3):
         sub = []
         for r in range(6):
@@ -548,8 +548,8 @@ typedef struct {
 } SearchStats;
 
 /* Exhaustively search all n-arcs (n = 4 + target_tail, target_tail in {4, 5, 6}) for one fixed L_5
- * and a list of canonical L_6 candidates, plus orbit_min_H pruning!
- * For target_tail == 6 (n = 10), also tests 1-line extensions to n = 11 (target_tail = 7)!
+ * and a list of canonical L_6 candidates, plus orbit_min_H pruning.
+ * For target_tail == 6 (n = 10), also tests 1-line extensions to n = 11 (target_tail = 7).
  */
 void search_orbit(
     int target_tail,            /* 4 for n=8, 5 for n=9, 6 for n=10 */
@@ -585,7 +585,7 @@ void search_orbit(
     }
     uint64_t mask5 = F16_MASK[a5] & F16_MASK[b5];
 
-    /* Build full pairwise compatibility bitset among n_nbrs (compatibility with L_1..L_5!) */
+    /* Build full pairwise compatibility bitset among n_nbrs (compatibility with L_1..L_5) */
     int nwords = (n_nbrs + 63) / 64;
     uint64_t *adj = (uint64_t *)calloc((size_t)n_nbrs * (size_t)nwords, sizeof(uint64_t));
     for (int i = 0; i < n_nbrs; i++) {
@@ -654,7 +654,7 @@ void search_orbit(
             if (p7_cnt < target_tail - 3) continue;
 
             if (target_tail == 4) {
-                /* n = 8: every j in pool7 gives a valid 8-arc! */
+                /* n = 8: every j in pool7 gives a valid 8-arc. */
                 for (int k8 = 0; k8 < p7_cnt; k8++) {
                     int i8 = pool7[k8];
                     uint64_t mask8 = mask7 & lmask[i8];
@@ -707,14 +707,14 @@ void search_orbit(
                     if (!((adj8[j >> 6] >> (j & 63)) & 1ULL)) continue;
                     if (!DET_T[s7_8 ^ s7_arr[k]]) continue;
                     /* Also check triple (L_6, i8, j) -- note L_5 already checked in adj, L_6 checked?
-                     * WAIT: pool7 guaranteed triple(L_6, i7, i8) and triple(L_6, i7, j), NOT triple(L_6, i8, j)! */
+                     * Pool7 guaranteed triple(L_6, i7, i8) and triple(L_6, i7, j), NOT triple(L_6, i8, j). */
                     if (!triple_ok_ab(a6, b6, a8, b8, nbr_a[j], nbr_b[j])) continue;
                     pool8[p8_cnt++] = j;
                 }
                 if (p8_cnt < target_tail - 4) continue;
 
                 if (target_tail == 5) {
-                    /* n = 9: every j in pool8 gives a valid 9-arc! */
+                    /* n = 9: every j in pool8 gives a valid 9-arc. */
                     for (int k9 = 0; k9 < p8_cnt; k9++) {
                         int i9 = pool8[k9];
                         uint64_t mask9 = mask8 & lmask[i9];
@@ -751,7 +751,7 @@ void search_orbit(
                     continue;
                 }
 
-                /* target_tail == 6 (n = 10, plus optional n = 11!) */
+                /* target_tail == 6 (n = 10, plus optional n = 11) */
                 for (int k9 = 0; k9 < p8_cnt; k9++) {
                     int i9 = pool8[k9];
                     uint8_t a9 = nbr_a[i9], b9 = nbr_b[i9];
@@ -1045,7 +1045,7 @@ def prepare_orbits(lines: list[tuple[int, int]], s4_maps, pf_maps):
 
     assert len(orbits) == 18 and sum(o[1] for o in orbits) == n_lines
 
-    # For each orbit, build Nbr(L_5), H-orbit mins, and canonical L_6 list!
+    # For each orbit, build Nbr(L_5), H-orbit mins, and canonical L_6 list.
     orbit_data = []
     for oidx, (rep, sz, stab_rep) in enumerate(orbits):
         ab5 = lines[rep]
@@ -1143,22 +1143,22 @@ def run_level(
             f"non-f16={tot['arcs_plus1_non_f16']:,}, NON-F16 SYMP={tot['arcs_plus1_non_f16_symp']:,}"
         )
 
-    # Independently verify first saved f16_symp and non_f16_symp witnesses via full 6x2n F_4 checks!
+    # Independently verify first saved f16_symp and non_f16_symp witnesses via full 6x2n F_4 checks.
     if tot["saved_f16_symp_samples"]:
         sample = [lines[i] for i in tot["saved_f16_symp_samples"][0]]
         ws = full_symplectic_weight_check_py(sample)
-        assert ws, "Saved f16_symp sample failed Python symplectic weight check!"
+        assert ws, "Saved f16_symp sample failed Python symplectic weight check"
         verify_reconstructed_symplectic_code(sample, ws[0])
         print(f"  Verified F_16 symplectic witness (n={4+target_tail}, |w_sols|={len(ws)}): OK")
     if tot["saved_non_f16_symp_samples"]:
         sample = [lines[i] for i in tot["saved_non_f16_symp_samples"][0]]
         ws = full_symplectic_weight_check_py(sample)
-        assert ws, "Saved non_f16_symp sample failed Python symplectic weight check!"
+        assert ws, "Saved non_f16_symp sample failed Python symplectic weight check"
         # Confirm strictly non-F_16
         mask = (1 << 64) - 1
         for a, b in sample:
             mask &= f16_mask[a] & f16_mask[b]
-        assert mask == 0, "Sample claimed non-F_16 but lies in an F_16 subalgebra!"
+        assert mask == 0, "Sample claimed non-F_16 but lies in an F_16 subalgebra"
         verify_reconstructed_symplectic_code(sample, ws[0])
         print(f"  Verified NON-F_16 symplectic witness (n={4+target_tail}, |w_sols|={len(ws)}): OK")
     return tot
@@ -1180,18 +1180,18 @@ def main() -> None:
         so_path = Path(tmpdir) / "pg5_4_arcs.so"
         compile_c_lib(so_path)
 
-        # Control 1: n = 8 (k = 3) — MUST recover non-F16 symplectic codes (from [[9,1,5]]_4)!
+        # Control 1: n = 8 (k = 3) — MUST recover non-F16 symplectic codes (from [[9,1,5]]_4).
         res_n8 = run_level(so_path, f16_mask, lines, orbit_data, target_tail=4, check_plus1=0, workers=workers, label="CONTROL_n8")
-        assert res_n8["non_f16_symp"] > 0, "Control n=8 MUST find non-F_16 symplectic codes!"
+        assert res_n8["non_f16_symp"] > 0, "Control n=8 MUST find non-F_16 symplectic codes"
 
-        # Control 2: n = 9 (k = 3) — Independent cross-check of Theorem 2 rigidity (MUST be 0 non-F16 symp, >0 F16 symp)!
+        # Control 2: n = 9 (k = 3) — Independent cross-check of Theorem 2 rigidity (MUST be 0 non-F16 symp, >0 F16 symp).
         res_n9 = run_level(so_path, f16_mask, lines, orbit_data, target_tail=5, check_plus1=0, workers=workers, label="CONTROL_n9")
-        assert res_n9["f16_symp"] > 0, "Control n=9 MUST find F_16 symplectic codes!"
-        assert res_n9["non_f16_symp"] == 0, f"Control n=9 expected 0 non-F_16 symp (Theorem 2), got {res_n9['non_f16_symp']}!"
+        assert res_n9["f16_symp"] > 0, "Control n=9 MUST find F_16 symplectic codes"
+        assert res_n9["non_f16_symp"] == 0, f"Control n=9 expected 0 non-F_16 symp (Theorem 2), got {res_n9['non_f16_symp']}"
 
-        # Target: n = 10 (k = 3) AND n = 11 (k = 3) extensions!
+        # Target: n = 10 (k = 3) AND n = 11 (k = 3) extensions.
         res_n10 = run_level(so_path, f16_mask, lines, orbit_data, target_tail=6, check_plus1=1, workers=workers, label="TARGET_n10_and_n11")
-        assert res_n10["f16_symp"] > 0, "Target n=10 MUST recover F_16 symplectic codes (shortened G_11)!"
+        assert res_n10["f16_symp"] > 0, "Target n=10 MUST recover F_16 symplectic codes (shortened G_11)"
 
     out = {
         "n_lines": len(lines),

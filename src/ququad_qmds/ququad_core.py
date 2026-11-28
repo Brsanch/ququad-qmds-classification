@@ -122,7 +122,7 @@ def verify_ququad_gadgets() -> dict[str, dict]:
     for i, u in enumerate(NZ_VECS_4):
         nbrs = list(SP42_ADJ[i])
         wi = VEC4_TO_IDX[mul_omega(u)]
-        assert wi not in nbrs  # F_4-line is isotropic!
+        assert wi not in nbrs  # F_4-line is isotropic.
         nbrs.append(wi)
         adj3[i] = nbrs
     g3 = pynauty.Graph(number_of_vertices=15, directed=True, adjacency_dict=adj3)
@@ -355,14 +355,14 @@ def symplectic_mass_f2_additive(t: int, r2: int) -> int:
 # ---------------------------------------------------------------------------
 # Exact q = 4 H x R_X(u) (with single F_2-stabilizer g = e_1^{\otimes u})
 # ---------------------------------------------------------------------------
-# Wait: for a SINGLE weight-u binary stabilizer g = (0_T | e_1^{\otimes u}) in an F_2-additive
+# For a SINGLE weight-u binary stabilizer g = (0_T | e_1^{\otimes u}) in an F_2-additive
 # q = 4 code S:
 # On each ququad j in U, the 16 elements of F_2^4 split into 4 exact classes w.r.t. g_j = (1,0,0,0):
 #   c0: 0          (1 element: wt=0, commutes with e_1, e_1-shift -> c1)
 #   c1: e_1        (1 element: wt=1, commutes with e_1, e_1-shift -> c0)
-#   c2: {v != 0, e_1 : omega(v, e_1) == 0}  (6 elements: wt=1, commutes with e_1, closed under +e_1!)
-#   c3: {v : omega(v, e_1) == 1}            (8 elements: wt=1, anti-commutes with e_1, closed under +e_1!)
-# Let's compute the EXACT single-ququad symplectic Fourier transform on (y0, y1, y2, y3):
+#   c2: {v != 0, e_1 : omega(v, e_1) == 0}  (6 elements: wt=1, commutes with e_1, closed under +e_1)
+#   c3: {v : omega(v, e_1) == 1}            (8 elements: wt=1, anti-commutes with e_1, closed under +e_1)
+# Exact single-ququad symplectic Fourier transform on (y0, y1, y2, y3):
 #   character chi(u, v) = (-1)^{omega_1(u, v)}:
 #   - u = 0:    1*y0 + 1*y1 + 6*y2 + 8*y3
 #   - u = e_1:  1*y0 + 1*y1 + 6*y2 - 8*y3
@@ -370,35 +370,30 @@ def symplectic_mass_f2_additive(t: int, r2: int) -> int:
 #               among the 6 elements of c2 = <e_1, x2, z2> \ {0, e_1}:
 #                 elements with z2=0 (i.e. x2, x2+e_1) commute with u (2 elements: +1)
 #                 elements with z2=1 (4 elements: z2, z2+e_1, x2+z2, x2+z2+e_1) anti-commute with u (4 elements: -1)
-#               sum over c2 = 2 - 4 = -2!
-#               among the 8 elements of c3 (z1 = 1): 4 have z2=0 (+1) and 4 have z2=1 (-1) -> sum = 0!
-#               => u in c2: 1*y0 + 1*y1 - 2*y2 + 0*y3!
+#               sum over c2 = 2 - 4 = -2.
+#               among the 8 elements of c3 (z1 = 1): 4 have z2=0 (+1) and 4 have z2=1 (-1) -> sum = 0.
+#               => u in c2: 1*y0 + 1*y1 - 2*y2 + 0*y3.
 #   - u in c3:  for fixed u in c3 (say z1=(0,0,1,0)), omega(u,0)=0 (+1), omega(u,e_1)=1 (-1);
-#               among c2 (z1=0): 3... wait: omega((0,0,1,0), (x1,x2,0,z2)) = x1!
-#               in c2 = {(x1,x2,0,z2) : (x2,z2)!=(0,0)}: 3 have x1=0 (+1) and 3 have x1=1 (-1) -> sum = 0!
-#               among c3 (z1=1): 4 have x1=0 (+1) and 4 have x1=1 (-1) -> sum = 0!
-#               => u in c3: 1*y0 - 1*y1 + 0*y2 + 0*y3!
+#               among c2 (z1=0): 3... wait: omega((0,0,1,0), (x1,x2,0,z2)) = x1.
+#               in c2 = {(x1,x2,0,z2) : (x2,z2)!=(0,0)}: 3 have x1=0 (+1) and 3 have x1=1 (-1) -> sum = 0.
+#               among c3 (z1=1): 4 have x1=0 (+1) and 4 have x1=1 (-1) -> sum = 0.
+#               => u in c3: 1*y0 - 1*y1 + 0*y2 + 0*y3.
 # CHECK INVOLUTION M^2 = 16 * I:
-#   f0(f0,f1,f2,f3) = (1+1+6+8) y0 + (1+1+6-8) y1 + (6+6-12+0) y2 + (8-8+0+0) y3 = 16 y0!
-#   f1(f0,f1,f2,f3) = (1+1+6-8) y0 + (1+1+6+8) y1 + (6+6-12+0) y2 + (8-8+0+0) y3 = 16 y1!
-#   f2(f0,f1,f2,f3) = (1+1-2) y0 + (1+1-2) y1 + (6+6+4) y2 + (8-8) y3 = 16 y2!
-#   f3(f0,f1,f2,f3) = (1-1) y0 + (1-1) y1 + (6-6) y2 + (8+8) y3 = 16 y3!
-# PERFECT!! EXACT RATIONAL TRANSFORM WITH ZERO IRRATIONALS!!
-# AND Shadow factor for q=4: (-1/(q-1))^wt = (-1/3)^wt!
-#   Wait: verify shadow transform on Hamming level!
+#   f0(f0,f1,f2,f3) = (1+1+6+8) y0 + (1+1+6-8) y1 + (6+6-12+0) y2 + (8-8+0+0) y3 = 16 y0.
+#   f1(f0,f1,f2,f3) = (1+1+6-8) y0 + (1+1+6+8) y1 + (6+6-12+0) y2 + (8-8+0+0) y3 = 16 y1.
+#   f2(f0,f1,f2,f3) = (1+1-2) y0 + (1+1-2) y1 + (6+6+4) y2 + (8-8) y3 = 16 y2.
+#   f3(f0,f1,f2,f3) = (1-1) y0 + (1-1) y1 + (6-6) y2 + (8+8) y3 = 16 y3.
+# PERFECT. EXACT RATIONAL TRANSFORM WITH ZERO IRRATIONALS.
+# AND Shadow factor for q=4: (-1/(q-1))^wt = (-1/3)^wt.
+#   Verify shadow transform on Hamming level.
 #   For u = 0:   y0 + 15*y_nz  (in 4-tuple: y0 + y1 + 6 y2 + 8 y3 -> shadow factor 1)
-#   For u != 0:  (-1/3) * (y0 - y_nz) ... WAIT: let's check if qudit shadow holds at refined level!
-#   For q=4, the Rains/qudit shadow operator on a single ququad is:
-#     S_1(v) = (1/4) sum_w ... wait: for ANY quantum code (even non-additive!), the shadow
-#     enumerator S(x,y) comes from the unitary shadow operator (Rains 1999 / Huber-Eltschka-Siewert-Guhne 2018):
+#   For u != 0:  (-1/3) * (y0 - y_nz). Check whether the qudit shadow holds at the refined level.
+#   For q=4, the Rains/qudit shadow operator on a single ququad comes from the unitary shadow operator
+#   (Rains 1999 / Huber-Eltschka-Siewert-Guhne 2018):
 #     for a single qudit of dim q, the shadow functional weights each Pauli E by Tr(rho^T ...),
-#     Wait: for q = 4 = 2^2, is the single-ququad shadow operator (-1/3)^wt OR (-1)^{...} (qubit-level)?
-#     HOLD ON!! For q = 4, there are TWO shadow inequalities:
-#       1) Ququad-level Rains/qudit shadow (q=4): (x + 15y)^{n-r} ((y - x)/3)^r -> factor (-1/3)^wt on the MW transform!
-#          Wait: check! ((y - x)/3) = (-1/3)*(x - y)! Since MW transforms nonzero to (x - y), multiplying
-#          each nonzero coordinate by (-1/3) turns MW into the exact qudit shadow!
-#          Wait: does that hold in the refined basis (y0, y1, y2, y3)?
-#          Let's verify on a Known-SAT q=4 code (like [[5,1,3]]_4 and [[6,0,4]]_4) before trusting it!
+#     giving the ququad-level Rains/qudit shadow (q=4): (x + 15y)^{n-r} ((y - x)/3)^r -> factor (-1/3)^wt
+#     on the MacWilliams transform, since ((y - x)/3) = (-1/3)*(x - y).
+#     Validated on known q=4 codes ([[5,1,3]]_4 and [[6,0,4]]_4) before use.
 
 
 def _poly4_mul(p: dict[tuple[int, int, int, int], Fraction], q: dict[tuple[int, int, int, int], Fraction]) -> dict[tuple[int, int, int, int], Fraction]:

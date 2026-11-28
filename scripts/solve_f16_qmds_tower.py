@@ -1,12 +1,12 @@
 """EXHAUSTIVE 4-Core C Solver for ALL F_16-linear Hermitian Self-Orthogonal [n, 4, n-3]_16 MDS Codes
-(GRS AND non-GRS!) across the q = 4 Quantum MDS Frontier:
+(GRS AND non-GRS) across the q = 4 Quantum MDS Frontier:
   - m = 5: [[9, 1, 5]]_4  (Known-SAT control)
   - m = 6: [[10, 2, 5]]_4 (cross-check against lrat-check UNSAT)
-  - m = 7: [[11, 3, 5]]_4 -> PUNCTURING ROOT OF [[12, 2, 6]]_4, [[13, 1, 7]]_4, AND AME(14, 4) = [[14, 0, 8]]_4!
-  - (and if SAT at m = 7, checks 5-row, 6-row, and 7-row extensions directly!)
+  - m = 7: [[11, 3, 5]]_4 -> PUNCTURING ROOT OF [[12, 2, 6]]_4, [[13, 1, 7]]_4, AND AME(14, 4) = [[14, 0, 8]]_4.
+  - (and if SAT at m = 7, checks 5-row, 6-row, and 7-row extensions directly)
 
 Uses exact Stab_{S_m}(r0) column-permutation + U_5 row-1 canonicalization (validated against
-unbroken m = 5 and m = 6 exact solution counts!) to solve m = 7 exhaustively in seconds!
+unbroken m = 5 and m = 6 exact solution counts) to solve m = 7 exhaustively in seconds.
 """
 
 from __future__ import annotations
@@ -144,7 +144,7 @@ static void enum_f16_rec(
     }
 }
 
-/* Check if row r is the lexicographic minimum of its Stab_{S_m}(r0) orbit (with U_5 re-normalization at col 0)!
+/* Check if row r is the lexicographic minimum of its Stab_{S_m}(r0) orbit (with U_5 re-normalization at col 0).
  * `perms` is n_perms * m array of all permutations preserving r0. */
 static int is_r0_perm_canon(int m, const Row16 *r, const uint8_t *perms, int n_perms) {
     for (int pi = 0; pi < n_perms; pi++) {
@@ -163,7 +163,7 @@ static inline int pair_ok_f16(int m, const uint8_t *r0, const uint8_t *va, const
     uint8_t ip = 0;
     for (int j = 0; j < m; j++) ip ^= MUL[va[j]][CONJ[vb[j]]];
     if (ip) return 0;
-    /* 2x2 minors (va, vb): va[j] * vb[j]^{-1} all distinct! */
+    /* 2x2 minors (va, vb): va[j] * vb[j]^{-1} all distinct. */
     uint16_t seen = 0;
     for (int j = 0; j < m; j++) {
         uint8_t q = MUL[va[j]][INV[vb[j]]];
@@ -201,7 +201,7 @@ static inline int triple_ok_f16(int m, const uint8_t *r0, const uint8_t *va, con
     return 1;
 }
 
-/* Solve one canonical r0 case for F_16-linear [4+m, 4, m+1]_16 Hermitian MDS!
+/* Solve one canonical r0 case for F_16-linear [4+m, 4, m+1]_16 Hermitian MDS.
  * stats_out: [n_rows, n_canon, deg_sum, n_tri, n_sols] */
 int solve_f16_tower_r0(
     int m,
@@ -317,9 +317,9 @@ def _load_lib(compile_lib: bool = True) -> ctypes.CDLL:
 
 
 def canonical_r0_cases(m: int) -> list[tuple[int, ...]]:
-    """Return canonical r0 tuples in {1, 2, 4}^m with XOR(norm) == 1 modulo S_m AND F_2-Frobenius x -> x^2!"""
+    """Return canonical r0 tuples in {1, 2, 4}^m with XOR(norm) == 1 modulo S_m AND F_2-Frobenius x -> x^2"""
     # Over F_16, F_2-Frobenius x -> x^2 swaps norms norm(2)=6 <-> norm(4)=7 and fixes norm(1)=1
-    # (and maps coset 2 -> coset 4, coset 4 -> coset 16=2*U_5 -> coset 2 mod U_5)!
+    # (and maps coset 2 -> coset 4, coset 4 -> coset 16=2*U_5 -> coset 2 mod U_5).
     frob = {1: 1, 2: 4, 4: 2}
     seen = set()
     out = []

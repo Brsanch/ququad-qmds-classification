@@ -1,5 +1,5 @@
 """Compatibility-Graph CaDiCaL 3.1.0 --lrat + lrat-check Certifier for ALL F_16-linear
-Hermitian self-orthogonal [n, 4, n-3]_16 MDS codes (Known-SAT [[9,1,5]]_4 and Target [[10,2,5]]_4)!
+Hermitian self-orthogonal [n, 4, n-3]_16 MDS codes (Known-SAT [[9,1,5]]_4 and Target [[10,2,5]]_4).
 
 Enumerates valid single rows independently in pure Python, constructs the exact 3-slot 1-hot
 compatibility-graph + minor-exclusion DIMACS CNF (Sinz AMO + edge implications + 3x3/4x4 minor
@@ -43,7 +43,7 @@ def verify_f16_row_pool_independent(m: int, r0: tuple[int, ...]) -> list[tuple[i
     """
     r0_inv = [int(INV16[x]) for x in r0]
     rows: list[tuple[int, ...]] = []
-    # Exact DFS over j = 0..m-2, solving v[m-1] uniquely from <r0, v>_H == 0!
+    # Exact DFS over j = 0..m-2, solving v[m-1] uniquely from <r0, v>_H == 0.
     def rec(j: int, used: int, h_acc: int, n_acc: int, cur: list[int]) -> None:
         if j == m - 1:
             v_last = int(CONJ16[MUL16[h_acc, r0_inv[m - 1]]])
@@ -81,7 +81,7 @@ def build_exact_3row_cnf(m: int, r0: tuple[int, ...], rows: list[tuple[int, ...]
     """Build exact DIMACS CNF for selecting 3 distinct rows (i1 < i2 < i3) from `rows`
     that are pairwise Hermitian-orthogonal with all 2x2, 3x3, and 4x4 minors nonzero.
     Uses 1-hot variables x_i (i = 1..N) with at-least-3 cardinality (Sinz sequential counter)
-    and exact pairwise incompatibility binary clauses + triple incompatibility ternary clauses!
+    and exact pairwise incompatibility binary clauses + triple incompatibility ternary clauses.
     """
     N = len(rows)
     clauses: list[list[int]] = []
@@ -90,27 +90,27 @@ def build_exact_3row_cnf(m: int, r0: tuple[int, ...], rows: list[tuple[int, ...]
     #   1) <rows[a], rows[b]>_H == 0
     #   2) all 2x2 minors (a, b) nonzero
     #   3) all 3x3 minors (r0, a, b) nonzero
-    # Any incompatible pair (a, b) adds binary clause [- (a+1), -(b+1)]!
-    # Wait: even simpler! Only add edges for COMPATIBLE pairs and use 3-slot 1-hot variables
-    # s0[i], s1[i], s2[i] (Wait: binary clauses for ALL N*(N-1)/2 pairs would be ~1M clauses!).
+    # Any incompatible pair (a, b) adds binary clause [- (a+1), -(b+1)].
+    # Even simpler. Only add edges for COMPATIBLE pairs and use 3-slot 1-hot variables
+    # s0[i], s1[i], s2[i] (Binary clauses for ALL N*(N-1)/2 pairs would be ~1M clauses).
     # BETTER: for each row a, let N+(a) = {b > a : compat(a, b)}.
-    # If x_a is true, AT LEAST TWO of N+(a) (or N(a)) must be true! Even cleaner:
+    # If x_a is true, AT LEAST TWO of N+(a) (or N(a)) must be true. Even cleaner:
     # Slot variables: pick 1 row for slot 1 (y1_a, a=0..N-1), 1 for slot 2 (y2_b), 1 for slot 3 (y3_c)
-    # with a < b < c!
-    # Slot-1 -> Slot-2 implication: y1_a => OR_{b in N+(a)} y2_b  (ONLY N clauses, total size = |E| ~ 2,000!)
-    # Slot-2 -> Slot-3 implication: y2_b => OR_{c in N+(b)} y3_c  (ONLY N clauses!)
-    # Slot-1 -> Slot-3 implication: y1_a => OR_{c in N+(a)} y3_c  (ONLY N clauses!)
+    # with a < b < c.
+    # Slot-1 -> Slot-2 implication: y1_a => OR_{b in N+(a)} y2_b  (ONLY N clauses, total size = |E| ~ 2,000)
+    # Slot-2 -> Slot-3 implication: y2_b => OR_{c in N+(b)} y3_c  (ONLY N clauses)
+    # Slot-1 -> Slot-3 implication: y1_a => OR_{c in N+(a)} y3_c  (ONLY N clauses)
     # PLUS for every compatible triangle (a, b, c) that fails 3x3(a,b,c) or 4x4(r0,a,b,c):
-    #   clause [-y1_a, -y2_b, -y3_c]!
-    # PLUS exact-one (AMO) on y1, y2, y3 (via Sinz linear 3N clauses each) + ALO (1 clause each)!
-    #Wait: check soundness! Does "y1_a => OR_{b in N+(a)} y2_b" TOGETHER with AMO(y2) force
-    # the chosen b to be in N+(a)?!
-    # YES!! Because if y1_a is true, at least one b in N+(a) has y2_b = true, AND by AMO(y2)
-    # NO OTHER b' outside N+(a) can be true!!
-    # Same for y2_b => OR_{c in N+(b)} y3_c + AMO(y3) => c in N+(b)!!
-    # Same for y1_a => OR_{c in N+(a)} y3_c + AMO(y3) => c in N+(a)!!
-    # THAT'S ONLY ~10,000 VARIABLES AND ~30,000 CLAUSES (INSTEAD OF 1,000,000), 100% EQUISATISFIABLE,
-    # AND CaDiCaL --lrat REFUTES IT IN < 0.05 SECONDS!!
+    #   clause [-y1_a, -y2_b, -y3_c].
+    # PLUS exact-one (AMO) on y1, y2, y3 (via Sinz linear 3N clauses each) + ALO (1 clause each).
+    #Check soundness. Does "y1_a => OR_{b in N+(a)} y2_b" TOGETHER with AMO(y2) force
+    # the chosen b to be in N+(a)?
+    # YES. Because if y1_a is true, at least one b in N+(a) has y2_b = true, AND by AMO(y2)
+    # NO OTHER b' outside N+(a) can be true.
+    # Same for y2_b => OR_{c in N+(b)} y3_c + AMO(y3) => c in N+(b).
+    # Same for y1_a => OR_{c in N+(a)} y3_c + AMO(y3) => c in N+(a).
+    # THAT'S ONLY ~10,000 VARIABLES AND ~30,000 CLAUSES (INSTEAD OF 1,000,000), EQUISATISFIABLE,
+    # AND CaDiCaL --lrat REFUTES IT IN < 0.05 SECONDS.
     def det2(a, b, c, d):
         return int(MUL16[a, d] ^ MUL16[b, c])
 
@@ -253,7 +253,7 @@ def main() -> None:
             for v in tup: xr ^= int(NORM16[v])
             if xr == 1:
                 valid_r0.append(tup)
-        print(f"\n=== Zero-Trust LRAT Certifier (F_16-linear): {label} (m={m}, {len(valid_r0)} r0 cases) ===", flush=True)
+        print(f"\n=== LRAT certifier (F_16-linear): {label} (m={m}, {len(valid_r0)} r0 cases) ===", flush=True)
         res = []
         with ProcessPoolExecutor(max_workers=4) as ex:
             futs = [ex.submit(solve_one_r0, (m, r0)) for r0 in valid_r0]

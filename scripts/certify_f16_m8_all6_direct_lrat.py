@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 r"""
-100% End-to-End Two-Level Direct Algebraic Cube-and-Conquer LRAT Certifier for ALL 6/6
-Canonical Cases of F_16-linear [[12, 4, 5]]_4 (m = 8, k = 4) QMDS Codes!
+End-to-End Two-Level Direct Algebraic Cube-and-Conquer LRAT Certifier for ALL 6/6
+Canonical Cases of F_16-linear [[12, 4, 5]]_4 (m = 8, k = 4) QMDS Codes.
 
-Zero-Trust Architecture (ZERO C pre-filter trusted!):
+Architecture (no C pre-filter is trusted):
   For each of the 6 canonical Row-0 orbits r0 (permuted to r0_opt with smallest equal block first):
     1. Level-1 Completeness (F_cover1(r0_opt), CaDiCaL 3.1.0 --lrat + lrat-check):
          Certifies that {C_1, ..., C_T} contains EVERY valid Row-1 vector u0 in (F_16*)^8
@@ -28,18 +28,18 @@ Zero-Trust Architecture (ZERO C pre-filter trusted!):
            - ALL C(m, 3) order-3 MDS minors of (r0, A1, A2) as direct ternary clauses.
          An untrusted fast helper enumerates all valid solutions {D_1, ..., D_s} (avg s ~ 0.6),
          blocking clauses NOT(u1 == D_t) are conjoined, and CaDiCaL --lrat + lrat-check formally
-         certifies F_cover2(r0_opt, C_i) UNSAT (proving ZERO valid Row-2/Row-3 vectors were missed!).
+         certifies F_cover2(r0_opt, C_i) UNSAT (proving ZERO valid Row-2/Row-3 vectors were missed).
     3. Exact Pure-Python Pair Compatibility Check on {D_1, ..., D_s}:
          Since BOTH Row 2 (u1) and Row 3 (u2) must belong to {D_1, ..., D_s} and be distinct,
          checking every pair (D_a, D_b) (1 <= a < b <= s) against <A2, A3>_H == 0 and order-2/3
-         MDS minors in exact pure-Python F_16 arithmetic certifies ZERO valid 4-row extensions!
+         MDS minors in exact pure-Python F_16 arithmetic certifies ZERO valid 4-row extensions.
 
 Validated FIRST on satisfiable controls:
   - m = 5, k = 4 ([[9, 1, 5]]_4, all 4 canonical cases, including conjugation-broken (1,1,1,2,2)
     permuted to (2,2,1,1,1)): passes F_cover1 & all F_cover2 lrat-check proofs AND recovers
-    verified 4-row witnesses!
+    verified 4-row witnesses.
   - m = 7, k = 4 ([[11, 3, 5]]_4, r0 = (1^7)):
-    passes F_cover1 & all F_cover2 lrat-check proofs AND recovers verified G_11 witnesses!
+    passes F_cover1 & all F_cover2 lrat-check proofs AND recovers verified G_11 witnesses.
 """
 
 from __future__ import annotations
@@ -71,7 +71,7 @@ from scripts.certify_f16_direct_algebraic_lrat import (
 from scripts.solve_f16_qmds_tower import CONJ16, MUL16, NORM16
 
 # Fast UNTRUSTED C enumerator to pre-list {D_1..D_s} for a given (r0, u0) in ~0.05 ms.
-# Completely outside the TCB: if it ever missed a valid u1, F_cover2 would be SAT and abort!
+# Completely outside the TCB: if it ever missed a valid u1, F_cover2 would be SAT and abort.
 UNTRUSTED_ENUM_C = r"""
 #include <stdint.h>
 
@@ -122,7 +122,7 @@ int enum_u1_for_cube(int m, const uint8_t *r0, const uint8_t *u0, int max_sols, 
     int n_sols = 0;
     int req_e5 = (5 - E5_OF[r0[0]]) % 5;
 
-    /* Recursive DFS over j = 0..m-3, then directly compute u1[m-2] and u1[m-1] from exact RREF! */
+    /* Recursive DFS over j = 0..m-3, then directly compute u1[m-2] and u1[m-1] from exact RREF. */
     uint16_t used_u[8] = {0}, used_q[8] = {0};
     uint8_t s6[8] = {0}, s7[8] = {0}, nf[8] = {0};
 
@@ -208,7 +208,7 @@ def has_col1_conj_symmetry(r0_opt: tuple[int, ...]) -> bool:
     r"""True iff column 1 sits alone after fixing column 0 (so F_4-conjugation x->x^4 + U_5 col scaling
     + U_5 Row-1 scaling lambda (e5(lambda) = -2*e5(r0[0]) mod 5) + within-block re-sorting fixes r0_opt,
     u0[0], and all e3(u0[*]), and maps e5(u0[1]) -> tau(e5(u0[1])) = (-e5(u0[1]) - 2*e5(r0[0])) mod 5
-    without interacting with the equal-block strict sorting!).
+    without interacting with the equal-block strict sorting).
     Specifically, either |B0| == 2 (so B0 \ {0} = {1} is a singleton) OR (|B0| == 1 and |B1| == 1).
     """
     blocks = equal_blocks(r0_opt)
@@ -240,7 +240,7 @@ def verify_conj_involution_exact(r0_opt: tuple[int, ...], full_cubes: list[tuple
         u_t = tuple(u_img)
         assert u_t in cset, f"Conjugation image missing from cubes: r0={r0_opt}, u0={u0} -> {u_t}"
         assert u_t[0] == u0[0], f"u0[0] not fixed under conjugation: {u0[0]} -> {u_t[0]}"
-        assert E5_OF[u_t[1]] == ((-E5_OF[u0[1]] + shift) % 5), "e5(u0[1]) involution mismatch!"
+        assert E5_OF[u_t[1]] == ((-E5_OF[u0[1]] + shift) % 5), "e5(u0[1]) involution mismatch"
 
 
 def enum_row1_cubes_sym(r0_opt: tuple[int, ...], use_conj_sym: bool = True) -> list[tuple[int, ...]]:
@@ -314,7 +314,7 @@ def certify_cover1(r0_opt: tuple[int, ...], cubes: list[tuple[int, ...]], use_co
         lp = Path(td) / "cover1.lrat"
         cnf.write_dimacs(cp)
         r = subprocess.run([str(CADICAL_BIN), str(cp), "--lrat=true", "--binary=false", str(lp)], capture_output=True, text=True)
-        assert r.returncode == 20, f"F_cover1 NOT UNSAT (rc={r.returncode}) for r0={r0_opt}!"
+        assert r.returncode == 20, f"F_cover1 NOT UNSAT (rc={r.returncode}) for r0={r0_opt}"
         chk = subprocess.run([str(LRAT_CHECK_BIN), str(cp), str(lp)], capture_output=True, text=True)
         assert chk.returncode == 0 and "c VERIFIED" in chk.stdout, f"lrat-check failed on F_cover1: {chk.stdout}"
         return {
@@ -516,9 +516,9 @@ def _worker_batch(args: tuple) -> dict:
                 capture_output=True,
                 text=True,
             )
-            assert r.returncode == 20, f"F_cover2 NOT UNSAT (rc={r.returncode}) for r0={r0_opt}, u0={u0}!"
+            assert r.returncode == 20, f"F_cover2 NOT UNSAT (rc={r.returncode}) for r0={r0_opt}, u0={u0}"
             chk = subprocess.run([str(LRAT_CHECK_BIN), str(cp), str(lp)], capture_output=True, text=True)
-            assert chk.returncode == 0 and "c VERIFIED" in chk.stdout, f"lrat-check FAILED on F_cover2!"
+            assert chk.returncode == 0 and "c VERIFIED" in chk.stdout, f"lrat-check FAILED on F_cover2"
 
             dt = time.time() - t0
             lrat_bytes_tot += lp.stat().st_size
@@ -621,10 +621,10 @@ def certify_case(
 
     assert agg["cubes_lrat_verified"] == len(cubes)
     if expect_unsat:
-        assert agg["n_4row_sat_verified"] == 0, f"UNEXPECTED SAT on r0={r0_opt}!"
+        assert agg["n_4row_sat_verified"] == 0, f"UNEXPECTED SAT on r0={r0_opt}"
         agg["status"] = "UNSAT_TWO_LEVEL_DIRECT_LRAT_VERIFIED"
     else:
-        assert agg["n_4row_sat_verified"] > 0 and sample_A is not None, f"Control FAILED to find SAT on r0={r0_opt}!"
+        assert agg["n_4row_sat_verified"] > 0 and sample_A is not None, f"Control FAILED to find SAT on r0={r0_opt}"
         verify_f16_witness(r0_opt, np.array(sample_A, dtype=np.uint8))
         agg["status"] = "SAT_CONTROL_VERIFIED"
 
@@ -664,7 +664,7 @@ def main() -> None:
         ctrl_m7 = certify_case(sp, (1, 1, 1, 1, 1, 1, 1), workers=min(4, args.workers), use_conj_sym=True, expect_unsat=False)
 
         if args.controls_only:
-            print(f"Controls passed in {time.time() - t_start:.2f}s!")
+            print(f"Controls passed in {time.time() - t_start:.2f}s")
             return
 
         print("\n=== 2. Target: ALL 6/6 Canonical Cases of F_16-linear [[12, 4, 5]]_4 (m = 8, k = 4) ===", flush=True)
@@ -680,7 +680,7 @@ def main() -> None:
         for r0 in m8_cases:
             res = certify_case(sp, r0, workers=args.workers, use_conj_sym=True, expect_unsat=True)
             m8_results.append(res)
-            # Save incremental checkpoint after every case!
+            # Save incremental checkpoint after every case.
             partial = {
                 "controls_m5_k4": ctrl_m5,
                 "control_m7_k4_all1": ctrl_m7,
@@ -695,7 +695,7 @@ def main() -> None:
         assert len(m8_results) == 6
         assert all(x["status"] == "UNSAT_TWO_LEVEL_DIRECT_LRAT_VERIFIED" for x in m8_results)
         print(
-            f"\nALL 6/6 m=8, k=4 CASES 100% CERTIFIED UNSAT BY TWO-LEVEL DIRECT ALGEBRAIC LRAT!\n"
+            f"\nALL 6/6 m=8, k=4 CASES CERTIFIED UNSAT BY TWO-LEVEL DIRECT ALGEBRAIC LRAT.\n"
             f"  Total cubes: {partial['total_cubes_verified']:,} | Total transient LRAT: {partial['total_lrat_bytes']/1e9:.2f} GB | "
             f"Wall time: {partial['elapsed_s']}s\n"
             f"  Saved to {out_path}",

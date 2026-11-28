@@ -1,20 +1,20 @@
 """Exact C Lifter from PG(2, 16) Hyperovals (Regular + Lunelli-Sce) to n-arcs in PG(3, 16)
-(n = 13, 14, 15, 16), testing Hermitian self-orthogonality for [[n, n-8, 5]]_4!
+(n = 13, 14, 15, 16), testing Hermitian self-orthogonality for [[n, n-8, 5]]_4.
 
 Recall: Every n-arc in PG(3, 16) with n >= 15 projects from any point to an (n-1)-arc in PG(2, 16)
 of size >= 14. Since the second-largest complete arc in PG(2, 16) has size 13 (Hall / O'Keefe-Penttila /
 Storme-Thas), EVERY 15-arc in PG(3, 16) projects to a 14-subset of either:
   (1) the Regular hyperoval (conic + nucleus), or
-  (2) the Lunelli-Sce hyperoval (the unique non-regular hyperoval in PG(2, 16))!
+  (2) the Lunelli-Sce hyperoval (the unique non-regular hyperoval in PG(2, 16)).
 
 This script:
   1. Constructs and verifies BOTH hyperovals in PG(2, 16) (all C(18, 3) = 816 triples non-collinear;
-     verifies Lunelli-Sce is strictly non-regular, i.e., no conic contains 17 of its points!).
+     verifies Lunelli-Sce is strictly non-regular, i.e., no conic contains 17 of its points).
   2. Exhaustively tests whether ANY 14-subset of the Lunelli-Sce hyperoval lifts to a 15-arc in PG(3, 16)
      (and checks 13-subsets -> 14-arcs, 12-subsets -> 13-arcs, plus ALL lifts of 14-subsets of the
-     regular hyperoval -> verifying whether ANY non-GRS 15-arc exists in PG(3, 16)!).
-  3. For any lifted arc found (non-GRS!), tests exact Hermitian self-orthogonality over F_4!
-  4. Also explicitly constructs and independently verifies our 3 record-breaking codes on codetables.de:
+     regular hyperoval -> verifying whether ANY non-GRS 15-arc exists in PG(3, 16)).
+  3. For any lifted arc found (non-GRS), tests exact Hermitian self-orthogonality over F_4.
+  4. Also explicitly constructs and verifies the new code and its two derived codes:
        - [[11, 3, 5]]_4  (pure F_16-linear, non-GRS unique complete 11-arc, Aut = S_3)
        - [[11, 2, 5]]_4  (pure F_4-linear, 9 x 22 stabilizer S_8 (+) <v_9>)
        - [[12, 3, 5]]_4  (F_4-linear, 9 x 24 stabilizer via ancilla lengthening)
@@ -62,7 +62,7 @@ def build_lunelli_sce_hyperoval() -> list[tuple[int, int, int]]:
     """Construct and verify the unique Lunelli-Sce (= Subiaco at q=16) hyperoval in PG(2, 16)
     using the exact Cherowitzo-Penttila-Pinneri-Royle (1996) Subiaco o-polynomial:
       f_d(t) = (d^2 (t^4 + t) + d^2 (1 + d + d^2) (t^3 + t^2)) / (t^2 + d*t + 1)^2 + t^{1/2}
-    for d in F_16 with Tr_{16/2}(1/d) == 1 (and verifies non-regularity + all C(18,3)=816 triples!).
+    for d in F_16 with Tr_{16/2}(1/d) == 1 (and verifies non-regularity + all C(18,3)=816 triples).
     """
     def is_oval_poly(vals):
         if len(set(vals)) != 16:
@@ -119,16 +119,16 @@ def build_lunelli_sce_hyperoval() -> list[tuple[int, int, int]]:
             t4 = pow16(t, 4)
             num = int(MUL16[d2, t4 ^ t]) ^ int(MUL16[c_mid, t3 ^ t2])
             den = pow16(t2 ^ int(MUL16[d, t]) ^ 1, 2)
-            thalf = pow16(t, 8)  # t^{1/2} = t^8 in F_16!
+            thalf = pow16(t, 8)  # t^{1/2} = t^8 in F_16.
             vals.append(int(MUL16[num, INV16[den]]) ^ thalf)
         if is_oval_poly(vals):
             pts = [(1, t, vals[t]) for t in range(16)] + [(0, 1, 0), (0, 0, 1)]
             if is_non_regular(pts):
                 for a, b, c in itertools.combinations(pts, 3):
                     assert det3_f16(a, b, c) != 0
-                print(f"Constructed & verified Lunelli-Sce (=Subiaco) hyperoval! d={d} (all 816 triples + non-regular verified!)", flush=True)
+                print(f"Constructed & verified Lunelli-Sce (=Subiaco) hyperoval. d={d} (all 816 triples + non-regular verified)", flush=True)
                 return pts
-    raise RuntimeError("Failed to construct Lunelli-Sce hyperoval!")
+    raise RuntimeError("Failed to construct Lunelli-Sce hyperoval")
 
 
 C_LIFT = r"""
@@ -155,10 +155,10 @@ static inline uint8_t det3(const uint8_t a[3], const uint8_t b[3], const uint8_t
 }
 
 /* Given m points P[0..m-1] in PG(2, 16) (an m-arc), count ALL lifts w[0..m-1] in F_16^m with
- * w[0]=w[1]=w[2]=0, w[3]=1 such that {(0,0,0,1)} u {(P[i], w[i])} is an (m+1)-arc in PG(3, 16)!
+ * w[0]=w[1]=w[2]=0, w[3]=1 such that {(0,0,0,1)} u {(P[i], w[i])} is an (m+1)-arc in PG(3, 16).
  * Note: det4([[P[a], w[a]], [P[b], w[b]], [P[c], w[c]], [P[d], w[d]]]) == 0
  *   <=> w[d] * det3(a,b,c) == w[a]*det3(b,c,d) ^ w[b]*det3(a,c,d) ^ w[c]*det3(a,b,d)
- * So EVERY triple (a < b < c < d) forbids ONE UNIQUE value of w[d] in 0..15!
+ * So EVERY triple (a < b < c < d) forbids ONE UNIQUE value of w[d] in 0..15.
  */
 typedef struct {
     int m;
@@ -186,7 +186,7 @@ static void dfs_lift(LiftCtx *ctx, int d, uint8_t w[18]) {
             uint8_t wb = w[b];
             for (int c = b + 1; c < d; c++) {
                 uint8_t wc = w[c];
-                /* Only triples where at least one of wa, wb, wc != 0 give nonzero rhs, else rhs == 0! */
+                /* Only triples where at least one of wa, wb, wc != 0 give nonzero rhs, else rhs == 0. */
                 uint8_t rhs = MUL[wa][ctx->D3[b][c][d]]
                             ^ MUL[wb][ctx->D3[a][c][d]]
                             ^ MUL[wc][ctx->D3[a][b][d]];
@@ -233,12 +233,22 @@ int64_t count_lifts_pg3(int m, const uint8_t *pts_flat, int max_wits, uint8_t *w
 """
 
 
-def main() -> None:
-    t0 = time.time()
+def build_pg3_lift_lib() -> Path:
+    """Write and compile the PG(3, 16) lifting library from C_LIFT and return its path.
+
+    Every script and test that needs the library calls this, so no caller depends on a
+    binary left behind by an earlier run.
+    """
     c_p = Path("src/ququad_qmds/_pg3_lift.c")
     so_p = Path("src/ququad_qmds/_pg3_lift.dylib")
     c_p.write_text(C_LIFT)
     subprocess.run(["clang", "-O3", "-shared", "-fPIC", str(c_p), "-o", str(so_p)], check=True)
+    return so_p
+
+
+def main() -> None:
+    t0 = time.time()
+    so_p = build_pg3_lift_lib()
     lib = ctypes.CDLL(str(so_p))
     lib.count_lifts_pg3.argtypes = [ctypes.c_int, ctypes.POINTER(ctypes.c_uint8), ctypes.c_int, ctypes.POINTER(ctypes.c_uint8)]
     lib.count_lifts_pg3.restype = ctypes.c_int64
@@ -251,7 +261,7 @@ def main() -> None:
         m = len(sub_pts)
         n = m + 1
         cols = [(0, 0, 0, 1)] + [(sub_pts[i][0], sub_pts[i][1], sub_pts[i][2], int(w_vec[i])) for i in range(m)]
-        # Check Schur square dim (GRS iff dim == 7!)
+        # Check Schur square dim (GRS iff dim == 7)
         rows_sq = []
         for r1 in range(4):
             for r2 in range(r1, 4):
@@ -276,8 +286,8 @@ def main() -> None:
         print(f"\n=== Exhaustive PG(3, 16) Lifts from {name} (18 pts) ===", flush=True)
         out[name] = {}
         for m in (16, 15, 14):
-            # Test ALL C(18, m) subsets of the 18-point hyperoval!
-            # C(18, 16)=153, C(18, 15)=816, C(18, 14)=3060 — takes < 1 second total!
+            # Test ALL C(18, m) subsets of the 18-point hyperoval.
+            # C(18, 16)=153, C(18, 15)=816, C(18, 14)=3060 — takes < 1 second total.
             ts = time.time()
             tot_lifts = 0
             n_sub_with_lift = 0

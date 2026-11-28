@@ -1,11 +1,11 @@
 """Verify TWO remarkable mathematical discoveries from solve_f4_10_2_5.py:
   1. Positive control (m = 5, [[9, 1, 5]]_4): Confirm that strictly NON-F_16-linear (non-commuting
-     M_2(F_4) blocks!) F_4-linear [[9, 1, 5]]_4 codes EXIST and ARE found by our solver!
+     M_2(F_4) blocks) F_4-linear [[9, 1, 5]]_4 codes EXIST and are found by the solver.
   2. Rigidity Theorem (m = 6, [[10, 2, 5]]_4): Verify whether EVERY SINGLE compatible pair (U, V)
      among ALL 77,760 + 75,168 pairs in M_2(F_4)^6 actually commutes (generates a commutative
      subalgebra isomorphic to F_16 subset M_2(F_4)), proving that 3-row-block F_4-linear symplectic
-     MDS rigidity snaps directly onto F_16-linearity at n = 10!
-  3. Also verify exact [[9, 1, 5]]_4 use_sl_sym=0 vs use_sl_sym=1 on a reduced subset / full check!
+     MDS rigidity snaps directly onto F_16-linearity at n = 10.
+  3. Also verify exact [[9, 1, 5]]_4 use_sl_sym=0 vs use_sl_sym=1 on a reduced subset / full check.
 """
 
 from __future__ import annotations
@@ -180,22 +180,22 @@ static inline int pair_compat(int m, const uint8_t *d, const RowU *U, const RowU
     return 1;
 }
 
-/* Test whether ALL matrices {U_j, V_j} lie in a SINGLE commutative F_16-subfield of M_2(F_4)!
- * Note: Remember M_{0,j} = D(d_j) = diag(d_j, 1), M_{1,j} = U_j D(d_j), M_{2,j} = V_j D(d_j)!
- * Wait: U_j = M_{1,j} M_{0,j}^{-1} and V_j = M_{2,j} M_{0,j}^{-1} are invariant under right-multiplying
- * column j by ANY C_j in SL(2, F_4)! A code is F_16-linear (up to local Cliffords) iff there exists
+/* Test whether ALL matrices {U_j, V_j} lie in a SINGLE commutative F_16-subfield of M_2(F_4).
+ * Note: Remember M_{0,j} = D(d_j) = diag(d_j, 1), M_{1,j} = U_j D(d_j), M_{2,j} = V_j D(d_j).
+ * U_j = M_{1,j} M_{0,j}^{-1} and V_j = M_{2,j} M_{0,j}^{-1} are invariant under right-multiplying
+ * column j by ANY C_j in SL(2, F_4). A code is F_16-linear (up to local Cliffords) iff there exists
  * an F_4-algebra embedding F_16 -> M_2(F_4) (i.e. a 2-dim commutative field subalgebra K subset M_2(F_4))
  * such that ALL U_j and V_j lie in K (when c_r = 1; wait: in general U_0 = D(c_1) might NOT commute with K
- * if we normalized U_0 = D(c_1) by L_1 in SL(2,4) while K was rotated!).
+ * if we normalized U_0 = D(c_1) by L_1 in SL(2,4) while K was rotated).
  * EVEN BETTER invariant check: For F_16-linearity of the pair (Row 0, Row 1, Row 2):
- *   1) All U_j * U_0^{-1} commute with each other (since left-multiplying Row 1 by L_1 cancels in U_j^{-1} U_k!
- *      Wait: left-multiplying Row 1 by L_1 sends U_j -> L_1 U_j, so U_0^{-1} U_j is INVARIANT under L_1!!).
- *   2) All V_0^{-1} V_j commute with each other AND with all U_0^{-1} U_k!
- * Let's check! If M_{0,j} = a_j, M_{1,j} = b_j, M_{2,j} = c_j in K (commutative field F_16):
+ *   1) All U_j * U_0^{-1} commute with each other (since left-multiplying Row 1 by L_1 cancels in U_j^{-1} U_k.
+ *      Left-multiplying Row 1 by L_1 sends U_j -> L_1 U_j, so U_0^{-1} U_j is INVARIANT under L_1).
+ *   2) All V_0^{-1} V_j commute with each other AND with all U_0^{-1} U_k.
+ * Specifically, if M_{0,j} = a_j, M_{1,j} = b_j, M_{2,j} = c_j in K (commutative field F_16):
  *   After right-normalizing col j by R_j in SL(2,4) so M_{0,j} -> D(d_j):
- *     U_j = L_1 b_j a_j^{-1} = L_1 * (k_j in K), so U_0^{-1} U_j = k_0^{-1} k_j in K!
- *     V_j = L_2 c_j a_j^{-1} = L_2 * (l_j in K), so V_0^{-1} V_j = l_0^{-1} l_j in K!
- *   THEREFORE {U_0^{-1} U_j, V_0^{-1} V_j : j = 0..m-1} ALL MUTUALLY COMMUTE (and generate a field <= F_16)!
+ *     U_j = L_1 b_j a_j^{-1} = L_1 * (k_j in K), so U_0^{-1} U_j = k_0^{-1} k_j in K.
+ *     V_j = L_2 c_j a_j^{-1} = L_2 * (l_j in K), so V_0^{-1} V_j = l_0^{-1} l_j in K.
+ *   THEREFORE {U_0^{-1} U_j, V_0^{-1} V_j : j = 0..m-1} ALL MUTUALLY COMMUTE (and generate a field <= F_16).
  */
 static int pair_is_f16_comm(int m, const RowU *U, const RowU *V) {
     uint8_t seq[12];
@@ -250,7 +250,7 @@ static int triple_compat(int m, const RowU *U, const RowU *V, const RowU *W) {
     return 1;
 }
 
-/* Classify pairs (and for m=5, triples!) into F_16-commutative vs STRICTLY NON-F_16-linear! */
+/* Classify pairs (and for m=5, triples) into F_16-commutative vs STRICTLY NON-F_16-linear. */
 void check_rigidity(int m, const uint8_t *d, int64_t *out_stats, uint8_t *non_f16_wit) {
     init_tables();
     RowPool pool = {NULL, 0, 0};

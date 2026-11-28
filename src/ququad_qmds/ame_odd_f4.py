@@ -237,7 +237,7 @@ def f4_cert_and_aut(G: np.ndarray) -> tuple[bytes, int]:
 
 def f4_quotient_aut_generators(G0: np.ndarray) -> tuple[list[np.ndarray], list[int], int]:
     """Return ONLY the generators of Aut_{Sp(2,4)}(G0) x F_4^* acting on F_4^{2t} / G0,
-    plus free_cols and exact |Aut_{Sp(2,4)}(G0)| from pynauty (no exponential group BFS!).
+    plus free_cols and exact |Aut_{Sp(2,4)}(G0)| from pynauty (no exponential group BFS).
     """
     G0_rref, pivs = f4_rref(G0)
     r_T, two_t = G0_rref.shape
@@ -266,10 +266,10 @@ def f4_quotient_aut_generators(G0: np.ndarray) -> tuple[list[np.ndarray], list[i
             ix = perm[15 * q_in + idx_X]
             iz = perm[15 * q_in + idx_Z]
             q_out = ix // 15
-            assert iz // 15 == q_out, "BUG: Sp(2,4) gadget broken across ququads!"
+            assert iz // 15 == q_out, "BUG: Sp(2,4) gadget broken across ququads"
             xx, xz = NZ_F4_2[ix % 15]
             zx, zz = NZ_F4_2[iz % 15]
-            assert (MUL4[xx, zz] ^ MUL4[xz, zx]) == 1, "BUG: non-Sp(2,4) automorphism!"
+            assert (MUL4[xx, zz] ^ MUL4[xz, zx]) == 1, "BUG: non-Sp(2,4) automorphism"
             M[q_out, q_in] = xx
             M[t + q_out, q_in] = xz
             M[q_out, t + q_in] = zx
@@ -282,7 +282,7 @@ def f4_quotient_aut_generators(G0: np.ndarray) -> tuple[list[np.ndarray], list[i
         M_full = perm_to_full_mat(perm)
         for row in G0_rref:
             img = f4_matmul(M_full, row[:, None])[:, 0]
-            assert not reduce_mod_G0(img).any(), "BUG: Aut(G0) generator does not preserve G0!"
+            assert not reduce_mod_G0(img).any(), "BUG: Aut(G0) generator does not preserve G0"
         Mq = np.zeros((dim_v, dim_v), dtype=np.uint8)
         for j, fc in enumerate(free_cols):
             e_fc = np.zeros(two_t, dtype=np.uint8)
@@ -306,16 +306,16 @@ def f4_line_stabilizer_row_gens(
     mul2: np.ndarray,
     mul3: np.ndarray,
 ) -> list[np.ndarray]:
-    """Return exact F_4 row-action generators of Stab_{Aut(G0) x F_4^*}(target_cw_id) via pynauty!
+    """Return exact F_4 row-action generators of Stab_{Aut(G0) x F_4^*}(target_cw_id) via pynauty.
 
     Colors the 3-vertex F_4-line {w, omega*w, omega^2*w} with its own unique color in the
-    Sp(2, F_4)^t rtimes S_t graph (built in exact packed-id order 1..4^t-1!), so every
+    Sp(2, F_4)^t rtimes S_t graph (built in exact packed-id order 1..4^t-1), so every
     returned automorphism perm maps w -> beta*w; scaling its induced row matrix by beta^{-1}
-    gives an exact element of Stab_H(w) without enumerating |Aut(G0)|!
+    gives an exact element of Stab_H(w) without enumerating |Aut(G0)|.
     """
     t = G0_rref.shape[0]
     two_t = 2 * t
-    cws = f4_matmul(coords, G0_rref)  # row id corresponds EXACTLY to packed id 0..4^t-1!
+    cws = f4_matmul(coords, G0_rref)  # row id corresponds EXACTLY to packed id 0..4^t-1.
     n_p = 15 * t
     n_cw = cws.shape[0] - 1
     n_verts = n_p + n_cw
@@ -372,7 +372,7 @@ def f4_line_stabilizer_row_gens(
             e_fc[fc] = 1
             Mq[:, j] = reduce_mod_G0(f4_matmul(M_full, e_fc[:, None])[:, 0])
         Mg = f4_matmul(f4_matmul(W_om, f4_inv(Mq)), W_om_inv)
-        # Check image of target_cw_id under Mg: must be beta * target_cw_id for beta in {1,2,3}!
+        # Check image of target_cw_id under Mg: must be beta * target_cw_id for beta in {1,2,3}.
         img_t = int((f4_matmul(target_coords[None, :], Mg)[0].astype(np.int32) << shifts).sum())
         if img_t == target_cw_id:
             beta_inv = 1
@@ -384,7 +384,7 @@ def f4_line_stabilizer_row_gens(
             raise AssertionError(f"BUG: line stabilizer mapped {target_cw_id} -> {img_t} outside line {line_ids}")
         if beta_inv != 1:
             Mg = MUL4[beta_inv, Mg]
-        # Verify Mg ACTUALLY fixes target_cw_id!
+        # Verify Mg ACTUALLY fixes target_cw_id.
         chk = int((f4_matmul(target_coords[None, :], Mg)[0].astype(np.int32) << shifts).sum())
         assert chk == target_cw_id
         stab_mgs.append(Mg)
@@ -393,24 +393,22 @@ def f4_line_stabilizer_row_gens(
 
 def enumerate_f4_self_dual_g0_classes(t: int, min_dist: int = 2) -> list[tuple[np.ndarray, int]]:
     """Enumerate ALL mass-verified Sp(2, F_4)^t rtimes S_t LC classes of F_4-linear self-dual
-    [[t, 0, >= min_dist]]_4 codes (t in {4, 5, 6}), using fast graph-state / gluing enumeration!
+    [[t, 0, >= min_dist]]_4 codes (t in {4, 5, 6}), using fast graph-state / gluing enumeration.
     """
     # Use exact r=0..t-1 iterative classification on t_base = t (for t<=4) or t_base = 5 + gluing (for t=6).
     # Even faster: every F_4-linear self-dual code [[t, 0]]_4 is LC-equivalent to a loopless symmetric F_4
-    # graph state [I_t | A] where A = A^T in F_4^{t x t} with diag(A) == 0!
-    # Wait: let's verify that AND still check the EXACT F_4 symplectic mass formula prod_{i=1}^t (4^i + 1)!!
-    # For t <= 4: 4^6 = 4,096 graphs (< 0.1s)!
-    # For t == 5: gluing from (t=4, r=3) has ONLY 17 classes -> < 0.05s!!
-    # WAIT A SECOND!! CHECK THAT!!
-    # For t == 5:
-    #   - Every d >= 2 [[5, 0]]_4 code glues UNIQUELY from one of the 17 (t=4, r=3) classes!! (Takes 0.05s instead of 163s!!)
+    # graph state [I_t | A] where A = A^T in F_4^{t x t} with diag(A) == 0.
+    # Verified against the exact F_4 symplectic mass formula prod_{i=1}^t (4^i + 1).
+    # For t <= 4: 4^6 = 4,096 graphs (< 0.1s).
+    # For t == 5: gluing from (t=4, r=3) has 17 classes (< 0.05s); every d >= 2 [[5, 0]]_4 code
+    # extends from one of those 17 (t=4, r=3) classes.
     # For t == 6:
     #   - Every d >= 2 [[6, 0]]_4 code glues UNIQUELY from one of the 66 (t=5, r=4) classes,
     #     OR we get ALL 66 (t=5, r=4) classes by deleting 1 row from the 14 (t=5, r=5) classes?
-    #     YES!! Every (t=5, r=4) code is contained in at least one (t=5, r=5) self-dual code (in fact 5 of them)!
+    #     YES. Every (t=5, r=4) code is contained in at least one (t=5, r=5) self-dual code (in fact 5 of them).
     #     So ALL 66 (t=5, r=4) classes are simply the (4^5-1)/3 = 341 codim-1 subspaces of the 14 (t=5, r=5) classes —
-    #     AND verifying the EXACT t=6 mass formula prod_{i=1}^6 (4^i + 1) PROVES 100% completeness mathematically!
-    # THAT CUTS t=5 + t=6 FROM 230 SECONDS TO ~5 SECONDS WITH 100% MASS-FORMULA PROOF!!
+    #     AND verifying the EXACT t=6 mass formula prod_{i=1}^6 (4^i + 1) PROVES completeness mathematically.
+    # THAT CUTS t=5 + t=6 FROM 230 SECONDS TO ~5 SECONDS WITH MASS-FORMULA PROOF.
 
     def _r_step(t_n: int, max_r: int) -> dict[int, list[np.ndarray]]:
         cls: dict[int, list[np.ndarray]] = {0: [np.zeros((0, 2 * t_n), dtype=np.uint8)]}
@@ -483,7 +481,7 @@ def enumerate_f4_self_dual_g0_classes(t: int, min_dist: int = 2) -> list[tuple[n
             cert, aut = f4_cert_and_aut(Gn)
             if cert not in seen:
                 seen[cert] = (Gn, 1, aut)
-        # Verify EXACT F_4 symplectic mass formula!
+        # Verify EXACT F_4 symplectic mass formula.
         G_ord = factorial(t_new) * (60 ** t_new)
         m_sum = sum(G_ord // aut for _, _, aut in seen.values())
         m_exact = 1
@@ -540,7 +538,7 @@ def enumerate_f4_self_dual_g0_classes(t: int, min_dist: int = 2) -> list[tuple[n
                 out.append((G, d_min))
         return out
 
-    # t == 5 or 6: bootstrap cleanly from t=4 (4.8s -> 17 (4,3) classes -> 14 (5,5) -> 66 (5,4) -> 44 (6,6)!)
+    # t == 5 or 6: bootstrap cleanly from t=4 (4.8s -> 17 (4,3) classes -> 14 (5,5) -> 66 (5,4) -> 44 (6,6))
     cls4 = _r_step(4, 4)
     sd5_all = _glue_to_sd(cls4[3], cls4[4], 5)
     if t == 5:
@@ -566,7 +564,7 @@ def verify_unique_odd_ame_f4_enumerator(d: int) -> dict[str, Any]:
     S = [sum(S_mat[j][r] * A[r] for r in range(n + 1)) * scale for j in range(n + 1)]
     assert all(v >= 0 for v in S), f"Shadow negative for [[{n},0,{d}]]_4"
 
-    # Exact Farkas certificate proving A_d == 0 (u >= d + 1) is impossible!
+    # Exact Farkas certificate proving A_d == 0 (u >= d + 1) is impossible.
     A_eq: list[list[Fraction]] = []
     b_eq: list[Fraction] = []
     A_ub: list[list[Fraction]] = []
@@ -699,12 +697,12 @@ class F4CNFBuilder:
             lit1 = -hi if b1 else hi
             # Check constant simplification
             if lit0 == self.c1 or lit1 == self.c1 or lit0 == -self.c0 or lit1 == -self.c0:
-                return  # clause tautologically satisfied!
+                return  # clause tautologically satisfied.
             if lit0 != self.c0 and lit0 != -self.c1:
                 cl.append(lit0)
             if lit1 != self.c0 and lit1 != -self.c1:
                 cl.append(lit1)
-        self.clauses.append(cl)  # empty clause if contradiction!
+        self.clauses.append(cl)  # empty clause if contradiction.
 
     def write_dimacs(self, path: Path) -> None:
         with path.open("w") as f:
@@ -758,7 +756,7 @@ def verify_f4_ame_witness(G_full: np.ndarray, d: int) -> bool:
       1. Full F_4-rank n = 2d - 1.
       2. Exact F_4 symplectic self-orthogonality X Z^T ^ Z X^T == 0.
       3. Exact minimum ququad weight == d via the exact dual rank theorem over ALL C(n, d-1) subsets
-         (for d <= 7, C(13, 6) = 1,716 subsets; for d <= 5 also double-checks all 4^9 codewords!).
+         (for d <= 7, C(13, 6) = 1,716 subsets; for d <= 5 also double-checks all 4^9 codewords).
     """
     n = 2 * d - 1
     assert G_full.shape == (n, 2 * n)
@@ -771,10 +769,10 @@ def verify_f4_ame_witness(G_full: np.ndarray, d: int) -> bool:
     if np.any(om != 0):
         return False
     # A codeword c*G is supported in subset S (|S| = d - 1) iff c * G[:, S^c] == 0,
-    # i.e. G[:, S^c] (shape n x 2*(n - (d-1)) = n x 2d) has rank < n!
-    # Wait: even simpler! Every nonzero codeword in S = S^perp has weight >= d IFF
+    # i.e. G[:, S^c] (shape n x 2*(n - (d-1)) = n x 2d) has rank < n.
+    # Even simpler. Every nonzero codeword in S = S^perp has weight >= d IFF
     # for EVERY (d-1)-subset S_sub of {0..n-1}, restricting G to the complement columns (2d cols)
-    # has full row rank n over F_4!
+    # has full row rank n over F_4.
     m = d - 1
     for sub in itertools.combinations(range(n), m):
         comp = [j for j in range(n) if j not in sub]
@@ -782,7 +780,7 @@ def verify_f4_ame_witness(G_full: np.ndarray, d: int) -> bool:
         sub_rr, _ = f4_rref(G_full[:, cols])
         if sub_rr.shape[0] < n:
             return False
-    # For small n <= 9, also brute-force verify all 4^n codewords!
+    # For small n <= 9, also brute-force verify all 4^n codewords.
     if n <= 9:
         cws = f4_all_codewords(G_full)[1:]
         min_w = int(np.count_nonzero(cws[:, :n] | cws[:, n:], axis=1).min())
@@ -835,7 +833,7 @@ def solve_ame_odd_f4_class(
 
     if use_aut and N > 0:
         gen_q, _, _ = f4_quotient_aut_generators(G0)
-        # Compute exact orbits on w_ids (size N <= 4096) via union-find on ONLY the generators (O(N * |gens|))!
+        # Compute exact orbits on w_ids (size N <= 4096) via union-find on ONLY the generators (O(N * |gens|)).
         w_coords = coords[w_ids]
         parent = list(range(N))
 
@@ -849,7 +847,7 @@ def solve_ame_odd_f4_class(
             Mg = f4_matmul(f4_matmul(W_om, f4_inv(Mq)), W_om_inv)
             img_coords_all = f4_matmul(coords, Mg)
             img_ids_all = (img_coords_all.astype(np.int32) << shifts[None, :]).sum(axis=1)
-            assert np.array_equal(wt_tab[img_ids_all], wt_tab), "Aut(G0) generator failed weight-preservation check!"
+            assert np.array_equal(wt_tab[img_ids_all], wt_tab), "Aut(G0) generator failed weight-preservation check"
             imgs = id_to_w[img_ids_all[w_ids]]
             assert np.all(imgs >= 0)
             for i_w, j_w in enumerate(imgs.tolist()):
@@ -862,7 +860,7 @@ def solve_ame_odd_f4_class(
         orbit_min = np.array([find(i) for i in range(N)], dtype=np.int32)
         reps = np.flatnonzero(orbit_min == np.arange(N)).astype(np.int32)
 
-        # Compute exact Stab_H(i0) orbit_min on 0..N-1 for EVERY rep i0 (depth-1 symmetry break!)
+        # Compute exact Stab_H(i0) orbit_min on 0..N-1 for EVERY rep i0 (depth-1 symmetry break)
         stab_orbit_min = np.zeros((len(reps), N), dtype=np.int32)
         for ri, i0 in enumerate(reps.tolist()):
             stab_mgs = f4_line_stabilizer_row_gens(
@@ -898,7 +896,7 @@ def solve_ame_odd_f4_class(
     sols = np.zeros(max_sols * d, dtype=np.int32)
     # Exact PG(1, 4) line index (0..4) for each (x, z) != (0, 0) on each ququad q = 0..t-1:
     # Projective normalization: divide (x, z) by first nonzero entry -> 5 canonical representatives:
-    #   (0, 1) -> 0, (1, 0) -> 1, (1, 1) -> 2, (1, 2) -> 3, (1, 3) -> 4!
+    #   (0, 1) -> 0, (1, 0) -> 1, (1, 1) -> 2, (1, 2) -> 3, (1, 3) -> 4.
     proj_map = {}
     for x in range(4):
         for z in range(4):
@@ -914,7 +912,7 @@ def solve_ame_odd_f4_class(
         row = cws[cid]
         for q in range(t):
             w_line[i_w, q] = proj_map[(int(row[q]), int(row[t + q]))]
-    # Activate exact z_w = 2 line-collinearity bound (at most d - 3 = 4 on same line) iff d - (3*d + 2)//4 >= 2!
+    # Activate exact z_w = 2 line-collinearity bound (at most d - 3 = 4 on same line) iff d - (3*d + 2)//4 >= 2.
     max_line_cap = (d - 3) if (d - (3 * d + 2) // 4 >= 2) else 0
     if N > 0:
         stab_flat = np.ascontiguousarray(stab_orbit_min, dtype=np.int32)
@@ -1002,7 +1000,7 @@ def solve_ame_odd_f4_class(
                 continue
         n_pass_coset += 1
 
-        # Exact BX SAT on t*(t-1)/2 (- 1 if use_bx_shear) F_4 variables!
+        # Exact BX SAT on t*(t-1)/2 (- 1 if use_bx_shear) F_4 variables.
         Y_full = np.zeros((t, 2 * t), dtype=np.uint8)
         for b in range(t):
             for ic, col in enumerate(free_cols):
@@ -1093,7 +1091,7 @@ def solve_ame_odd_f4_class(
                         mset = set(slv.get_model())
                         bx_mat = np.array([[_read_f4_val(mset, BX[a][b]) for b in range(u)] for a in range(t)], dtype=np.uint8)
                     G_full = _build_full_f4_stabilizer(G0_rref, free_cols, Y_free, bx_mat, d)
-                    assert verify_f4_ame_witness(G_full, d), "SAT witness failed independent verification!"
+                    assert verify_f4_ame_witness(G_full, d), "SAT witness failed independent verification"
                     sat_witnesses.append(G_full)
                     if stop_on_sat:
                         break
@@ -1105,7 +1103,7 @@ def solve_ame_odd_f4_class(
                     mset = set(slv.get_model())
                     bx_mat = np.array([[_read_f4_val(mset, BX[a][b]) for b in range(u)] for a in range(t)], dtype=np.uint8)
                     G_full = _build_full_f4_stabilizer(G0_rref, free_cols, Y_free, bx_mat, d)
-                    assert verify_f4_ame_witness(G_full, d), "SAT witness failed independent verification!"
+                    assert verify_f4_ame_witness(G_full, d), "SAT witness failed independent verification"
                     sat_witnesses.append(G_full)
                     if stop_on_sat:
                         break
