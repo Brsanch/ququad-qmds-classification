@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Existence and Sporadic Non-GRS Construction of F16- and F4-Linear Ququart Quantum MDS Codes: companion code and certificates"
+abstract: "Preprint. Not peer reviewed. Companion code, archived SAT/LRAT proof certificates, standalone code verifiers, and machine-readable data."
+authors:
+  - family-names: Sanchez
+    given-names: Bryan
+    orcid: "https://orcid.org/0009-0000-6080-5407"
+    affiliation: "Independent Researcher"
+version: "1.0.3"
+doi: 10.5281/zenodo.24613225
+license: MIT
+repository-code: "https://github.com/Brsanch/ququad-qmds-classification"
+keywords:
+  - quantum MDS codes
+  - ququart
+  - SAT proof certificates
+  - LRAT

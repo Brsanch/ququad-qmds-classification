@@ -7,6 +7,8 @@ Companion code, archived SAT/LRAT proof certificates, standalone code verifiers,
 > Bryan Sanchez, *Existence and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququart Quantum MDS Codes* (2026).  
 > Permanent archival snapshot (`v1.0.3`): [https://doi.org/10.5281/zenodo.24615741](https://doi.org/10.5281/zenodo.24615741) (concept DOI `10.5281/zenodo.24613225`).
 
+**Preprint. Not peer reviewed.**
+
 ## Main Results
 
 1. **Sporadic Non-GRS `[[11, 3, 5]]_4` Code and Two Derived Table Entries (Theorem 1 & Corollary 1):**
