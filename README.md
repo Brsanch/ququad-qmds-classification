@@ -1,11 +1,11 @@
 # Exact Classification and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququad Quantum MDS Codes
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24613225.svg)](https://doi.org/10.5281/zenodo.24613225)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24615638.svg)](https://doi.org/10.5281/zenodo.24615638)
 
 Companion code, archived SAT/LRAT proof certificates, standalone code verifiers, and machine-readable data for:
 
 > Bryan Sanchez, *Exact Classification and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququad Quantum MDS Codes* (2026).  
-> Permanent archival concept DOI: [https://doi.org/10.5281/zenodo.24613225](https://doi.org/10.5281/zenodo.24613225) (release `v1.0.2`).
+> Permanent archival snapshot (`v1.0.2`): [https://doi.org/10.5281/zenodo.24615638](https://doi.org/10.5281/zenodo.24615638) (concept DOI `10.5281/zenodo.24613225`).
 
 ## Main Results
 
