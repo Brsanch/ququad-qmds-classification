@@ -1,0 +1,757 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.0in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Existence and Sporadic Non-GRS Construction of F16- and F4-Linear Ququart Quantum MDS Codes},
+  pdfauthor={Bryan Sanchez},
+  pdfsubject={Ququart quantum MDS codes, Hermitian self-orthogonal arcs in PG(3,16), symplectic rigidity, LRAT proofs, stabilizer AME states},
+  pdfkeywords={quantum MDS codes, ququart stabilizer codes, non-GRS codes, projective arcs, symplectic rigidity, absolutely maximally entangled states}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PGammaL}{\mathrm{P}\Gamma\mathrm{L}}
+\newcommand{\GammaL}{\Gamma\mathrm{L}}
+\newcommand{\GammaSp}{\Gamma\mathrm{Sp}}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\AME}{\operatorname{AME}}
+\newcommand{\Sym}{\operatorname{Sym}}
+
+\title{Existence and Sporadic Non-GRS Construction of \texorpdfstring{$\F_{16}$}{F\_16}- and \texorpdfstring{$\F_4$}{F\_4}-Linear Ququart Quantum MDS Codes\thanks{Preprint. Not peer reviewed.}}
+
+\author{%
+  Bryan Sanchez\thanks{%
+    Independent Researcher.
+    E-mail: \texttt{bryansanchez.bas@gmail.com}.
+    ORCID: \href{https://orcid.org/0009-0000-6080-5407}{0009-0000-6080-5407}.}
+}
+
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every quantum Singleton-admissible parameter set with distance $d \ge 5$ and length $9 \le n \le 17$, I determine whether an $\F_{16}$-linear or $\F_4$-linear ququart ($q = 4$) quantum maximum distance separable (MDS) stabilizer code exists. First, a Hermitian self-orthogonal $[11, 4, 8]_{16}$ MDS code exists, giving a pure $[[11, 3, 5]]_4$ code and raising the corresponding entry of Grassl's table from $4$ to the optimal value $5$. Its columns form one of the three complete $11$-arcs of $\PG(3, 16)$ in K\'eri's classification, the only one admitting a Hermitian scaling, and the code is unique up to Hermitian isometry over $\F_{16}$ and up to local-Clifford equivalence among $\F_4$-linear codes. Second, no $[[10, 2, 5]]_4$ code exists that is $\F_{16}$-linear, $\F_4$-linear, or block-semilinear over $\F_4$ in systematic form; moreover, every $\F_4$-linear $[[9, 3, 4]]_4$ code is equivalent to an $\F_{16}$-linear code, whereas this fails at lengths $8$ and $10$. Third, combining classifications of arcs in $\PG(3, 16)$ and of arcs of lines in $\PG(5, 4)$, exhaustive enumeration, machine-checked propositional refutations, and a linearity theorem of Ball, Gamboa, and Lavrauw, I show that none of the nineteen remaining parameter sets allowed by the shadow bounds admits an $\F_{16}$-linear or $\F_4$-linear code, including $[[12, 2, 6]]_4$, $[[13, 1, 7]]_4$, and the absolutely maximally entangled state on fourteen ququarts. Strictly $\F_2$-additive codes remain open.
+\medskip
+
+\noindent\textbf{MSC 2020:} 81P70, 94B05, 94B65, 51E21, 68V15.
+
+\noindent\textbf{Keywords:} quantum MDS codes; ququart stabilizer codes; non-GRS codes; projective arcs; symplectic rigidity; absolutely maximally entangled states.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A quantum stabilizer code $[[n, k, d]]_q$ over local dimension $q = p^r$ attains the quantum Singleton bound $n - k \ge 2d - 2$ if and only if $n - k = 2(d - 1)$, in which case it is a quantum maximum distance separable (QMDS) code~\cite{rains1999nonbinary,ketkar2006,huber_grassl2020}. Every QMDS code is pure~\cite{rains1999nonbinary}, so its stabilizer group $S$ corresponds to an additive self-orthogonal MDS code of length $n$ and size $q^{2(d-1)}$ over $\F_{q^2}$ under the trace-symplectic inner product. In the self-dual limit $k = 0$, a QMDS code $[[2m, 0, m+1]]_q$ is a stabilizer absolutely maximally entangled state $\AME(2m, q)$~\cite{scott2004,helwig2012,huber_ame_table}.
+
+In the classical setting, although non-GRS linear $[n, k, n-k+1]_{q^2}$ MDS codes exist at intermediate lengths (for instance via the Roth--Lempel construction~\cite{roth1989}, twisted Reed--Solomon codes~\cite{beelen2022}, and generic $n$-arcs in $\PG(k - 1, q^2)$), most literature on QMDS constructions restricts to Hermitian self-orthogonal generalized Reed--Solomon (GRS) codes~\cite{grassl2004,grassl2015,ball2021,ball2022}. For ququarts ($q = 4$, $q^2 = 16$), the situation at distance $d \ge 5$ is unusually subtle. Ball~\cite{ball2021} and Ball and Vilar~\cite{ball2022} proved that no Hermitian self-orthogonal GRS code of length $n \le 17$ exists for $d = 5$ except at $n = 17$, and none exists at any length $n \le 17$ for $d \in \{6, 7, 8\}$. At the same time, Grassl and R\"otteler~\cite{grassl2015} obtained $[[10, 0, 6]]_4$ and $[[9, 1, 5]]_4$ codes from a Hermitian self-dual MDS code of length $10$ due to Grassl and Gulliver~\cite{grassl2008} (by the two results just quoted, these cannot arise from GRS codes), and Huber and Grassl~\cite{huber_grassl2020} showed that generalized shadow bounds leave numerous $q = 4$ QMDS parameters feasible for $10 \le n \le 17$. Consequently, in Grassl's canonical online table~\cite{grassl_codetables}, twenty QMDS cells with $d \ge 5$ and $10 \le n \le 17$ remained open as of November 2026: $[[11, 3, 5]]_4$ and the nineteen cells of Theorem~\ref{thm:classification}(2), among them the $k = 0$ stabilizer state $\AME(14, 4) = [[14, 0, 8]]_4$, which is also open in Huber and Wyderka's table~\cite{huber_ame_table}. The non-MDS neighboring entries $[[11, 2]]_4$ and $[[12, 3]]_4$ were open as well.
+
+For composite prime-power local dimension $q = 4$, stabilizer codes also stratify into four nested algebraic tiers: $\F_{16}$-linear (Hermitian self-orthogonal), $\F_4$-linear (trace-symplectic over $\F_4$), per-coordinate $\F_4$-semilinear ($\GammaL(2, \F_4)$-block systematic), and unrestricted $\F_2$-additive (binary symplectic on $2n$ qubits). Here and throughout, \emph{$\F_4$-linear} means an $\F_4$-subspace of $\F_4^{2n}$ that is isotropic for the $\F_4$-bilinear symplectic form, equivalently an $\F_4$-linear additive code over $\F_{16}$; stabilizers that are linear only for the other natural $\F_4$-structure, in which $\omega$ acts on each ququart as a symplectic map (quaternary-linear qubit codes on pairs of qubits), are not covered, and the third tier is defined relative to a choice of information set. Determining whether non-GRS codes or strictly additive (non-$\F_{16}$-linear) codes exist at the MDS boundary $d \ge q + 1 = 5$ requires both projective-geometric arc classifications and exact combinatorial verification.
+
+In this paper I determine which $\F_{16}$-linear and $\F_4$-linear ququart QMDS codes with $d \ge 5$ and $9 \le n \le 17$ exist, and classify the codes at the one new parameter set, across three main results, accompanied by a frontier diagnostic study of strictly $\F_2$-additive $[[10, 2, 5]]_4$ and stabilizer $\AME(13, 4)$.
+
+First, in Section~\ref{sec:11_3_5}, I construct an explicit $\Sym_3$-symmetric Hermitian self-orthogonal $[11, 4, 8]_{16}$ MDS code giving a pure $[[11, 3, 5]]_4$ QMDS code (Theorem~\ref{thm:11_3_5}). Its Schur-square dimension is $10$ (maximal, versus $7$ for GRS codes), its columns form a complete $11$-arc in $\PG(3, 16)$ with exact automorphism group $\Sym_3$ (the second of the three complete $11$-arcs in K\'eri's classification~\cite{keri2006}, and the only one of the three that admits a Hermitian scaling), and exhaustive search proves that it is the unique $\F_{16}$-linear $[[11, 3, 5]]_4$ code up to $\PGammaL(4, 16)$ equivalence---and, via an exact orbit-counting identity and an $\F_4$-linear Hermitian-weight uniqueness lemma of rank $10$, up to full Hermitian isometry (upgraded in Section~\ref{sec:pg5} to local-Clifford uniqueness among all $\F_4$-linear $[[11, 3, 5]]_4$ codes). This raises the $[[11, 3]]_4$ entry of Grassl's table~\cite{grassl_codetables} from $4$ to the optimal value $5$, and the $D = 4$, $n + k = 14$ QMDS lower bound in~\cite[Table~3]{huber_grassl2020} from $[[10, 4, 4]]_4$ to $[[11, 3, 5]]_4$; the neighbouring entries $[[11, 2]]_4$ and $[[12, 3]]_4$ then follow by the standard subcode and one-qudit extension rules (Corollary~\ref{cor:children}).
+
+Second, in Section~\ref{sec:10_2_5}, I prove that no $[[10, 2, 5]]_4$ code exists in any of the first three algebraic tiers: $\F_{16}$-linear, $\F_4$-linear, or $\GammaL(2, \F_4)$-block systematic (Theorem~\ref{thm:10_2_5}, Figure~\ref{fig:rigidity}, and Table~\ref{tab:f4_rigidity}). For $\F_{16}$-linear codes (both GRS and non-GRS), I eliminate any pre-filtering trust gap by encoding the full Hermitian and MDS minor conditions directly into a propositional formula using the cyclic decomposition $\F_{16}^* \cong \Z_3 \times \Z_5$ and recursive Schur-complement \texttt{AllDifferent} constraints, and refuting all $1{,}972$ Row-1 cubes together with four completeness formulas via Cube-and-Conquer~\cite{heule2012} in \texttt{CaDiCaL}~\cite{pollitt2026,biere2024} checked independently by both \texttt{lrat-check}~\cite{cruzfilipe2017} and the formally verified CakeML checker \texttt{cake\_lpr}~\cite{tan2021}. For $\F_4$-linear codes, exhaustive enumeration reveals a sharp symplectic rigidity phenomenon: whereas $[[9, 1, 5]]_4$ ($m = 5$) admits strictly non-$\F_{16}$-linear $\F_4$-linear codes ($1{,}536$ of the normalized solutions and $29{,}646$ of the normalized compatible $3$-row-block pairs counted in Table~\ref{tab:f4_rigidity} are not $\F_{16}$-linear; these count normal forms, not equivalence classes), at $[[10, 2, 5]]_4$ ($m = 6$) exactly zero non-$\F_{16}$-linear (and zero antilinear) compatible $3$-row-block pairs survive across all four canonical determinant tuples. Compared with the classical $k = 3$ threshold $n \ge 12$ of Ball, Gamboa, and Lavrauw~\cite[Table~5]{ball2023}, symplectic self-orthogonality lowers the onset of $\F_{16}$-linearity for $k = 3$ to $n = 9$ (non-monotonically, with $20$ non-$\F_{16}$-linear classes reappearing at $n = 10$ before all codes are $\F_{16}$-linear for $n \ge 11$; Proposition~\ref{prop:pg5}). For $k = 4$, every symplectic code of length $n \ge 10$ is $\F_{16}$-linear (vacuously at $n = 10$ and $12 \le n \le 16$, where no symplectic code exists); whether classical $k = 4$ codes of lengths $10$ and $11$ are all $\F_{16}$-linear is not determined here.
+
+Third, in Section~\ref{sec:classification}, I settle existence for all $\F_{16}$-linear and all $\F_4$-linear ququart QMDS codes with $d \ge 5$ and $9 \le n \le 17$ (Theorem~\ref{thm:classification}, summarized in Figure~\ref{fig:qmds_map} and Table~\ref{tab:classification}). An independent, self-contained enumeration of complete $k$-arcs in $\PG(2, 16)$ ($12 \le k \le 18$) and their exhaustive lifts to $\PG(3, 16)$ corroborates classical arc classifications~\cite{casse1969,casse1982,storme1993,hirschfeld1998,keri2006} by proving directly that every $n$-arc in $\PG(3, 16)$ with $n \ge 13$ lies on a twisted cubic (GRS) and that no $18$-arc exists. To close the $\F_4$-linear $m = 7$ tower ($d \ge 6$), I perform an independent exhaustive $\PG(5, 4)$ line-arc classification for $n \in \{8, 9, 10, 11\}$ (Proposition~\ref{prop:pg5}), reproducing the non-linear $\PGammaL$-class counts of~\cite{ball2023} ($203$ classes at $n = 10$, of which $20$ admit symplectic weights, revealing non-monotonic symplectic rigidity at $k = 3$; and $1$ unique class at $n = 11$, with zero symplectic weights). Exhaustive symplectic lifting across all $4{,}253$ raw non-$\F_{16}$-linear symplectic $(10, 16^3, 8)_{16}$ arcs ($4{,}657$ weight vectors; $4{,}657 \times 21{,}845 = 101{,}732{,}165$ projective cosets) yields zero lifts to $[[11, 3, 5]]_4$. Combined with the exact Hermitian nullspace spectrum on the $17$-point normal rational curve, a direct $1$-row \texttt{lrat-check}/\texttt{cake\_lpr} proof (and direct $\F_4$-linear coset proof on $S_8$) that no fifth row extends $G_{11}$, a complete two-level direct algebraic Cube-and-Conquer \texttt{lrat-check} refutation across all $6/6$ canonical cases at $(m, k) = (8, 4)$ (corroborating the exhaustive compatibility-graph \texttt{lrat-check} refutation at $(m, k) = (7, 5)$ and the exhaustive C search at $(8, 4)$), the external additive-MDS classification and linearity theorem of Ball, Gamboa, and Lavrauw~\cite[Theorems~13--14 and Table~5 (preprint-version numbering)]{ball2023}, and the symplectic-to-Hermitian bridge (Lemma~\ref{lem:bridge}), this rules out both $\F_{16}$-linear and $\F_4$-linear codes across all nineteen remaining shadow-feasible open cells with $10 \le n \le 17$---including $[[12, 2, 6]]_4$, $[[13, 1, 7]]_4$, and $\AME(14, 4) = [[14, 0, 8]]_4$ (extending Ball's Hermitian GRS nonexistence theorem~\cite{ball2021} to all $\F_{16}$-linear and $\F_4$-linear codes).
+
+Finally, Section~\ref{sec:frontier} reports diagnostic searches on the two principal remaining open ququart frontiers---strictly $\F_2$-additive $[[10, 2, 5]]_4$ (including an exact scan of the non-Desarguesian Knuth semifield spread of order $16$~\cite{knuth1965} across all $32$ symplectic-form orbits) and stabilizer $\AME(13, 4)$---while Section~\ref{sec:verification} details the trusted computing base and reproducibility manifest, and Section~\ref{sec:conclusions} collects the remaining open problems.
+
+\section{Preliminaries: Ququart Stabilizer Codes, Equivalences, and Projective Geometry}\label{sec:prelim}
+
+\subsection{Field Representations and Nested Stabilizer Tiers}\label{sec:tiers}
+
+Fix $\F_{16} := \F_2[\alpha] / (\alpha^4 + \alpha + 1)$ and its quadratic subfield $\F_4 = \{0, 1, \omega, \omega^2\} \subset \F_{16}$, where $\omega := \alpha^5 = \alpha^2 + \alpha$ satisfies $\omega^2 + \omega + 1 = 0$. Throughout the paper, elements of $\F_{16}$ are encoded as integers $\sum_{b=0}^3 c_b 2^b \in \{0, \dots, 15\}$ corresponding to $\sum_{b=0}^3 c_b \alpha^b$, so $\alpha \leftrightarrow 2$, $\omega \leftrightarrow 6$, and $\omega^2 \leftrightarrow 7$. The conjugation automorphism over $\F_4$ is $\bar{x} := x^4$, the norm map $N : \F_{16}^* \to \F_4^*$ is $N(x) := x\bar{x} = x^5$ with kernel $U_5 := \{x \in \F_{16}^* : x^5 = 1\} = \langle \alpha^3 \rangle$ of order $5$, and the $\F_2$-Frobenius automorphism is $\sigma(x) := x^2$. Because $\F_{16}^* = \langle \alpha \rangle \cong \Z_{15} \cong \Z_3 \times \Z_5$, each $x = \alpha^\ell \in \F_{16}^*$ is uniquely specified by $(e_3(x), e_5(x)) := (\ell \bmod 3,\, \ell \bmod 5)$. Under this decomposition,
+\begin{equation}\label{eq:crt}
+\begin{gathered}
+  e_3(xy) \equiv e_3(x) + e_3(y) \pmod 3, \qquad e_5(xy) \equiv e_5(x) + e_5(y) \pmod 5, \\
+  \bigl(e_3(\bar{x}),\, e_5(\bar{x})\bigr) = \bigl(e_3(x),\, -e_5(x) \bmod 5\bigr),
+\end{gathered}
+\end{equation}
+and $N(x) \in \{1, 6, 7\}$ depends solely on $e_3(x)$: $e_3(x) = 0 \iff N(x) = 1$, $e_3(x) = 1 \iff N(x) = 6$, and $e_3(x) = 2 \iff N(x) = 7$.
+
+An $n$-ququart Pauli operator (modulo global phase) corresponds to a binary symplectic vector $(x \mid z) \in (\F_2^2)^n \times (\F_2^2)^n \cong \F_2^{4n}$ with symplectic weight $\wt(x \mid z) := |\{j \in \{1, \dots, n\} : (x_j, z_j) \ne (0, 0)\}|$ and standard binary symplectic form
+\begin{equation}\label{eq:bin_symp}
+  \langle (x \mid z),\, (x' \mid z') \rangle_2 := \sum_{j=1}^n \bigl(x_{j,1} z'_{j,1} + x_{j,2} z'_{j,2} + z_{j,1} x'_{j,1} + z_{j,2} x'_{j,2}\bigr) \pmod 2.
+\end{equation}
+Under the self-dual basis $\{\omega, \omega^2\}$ of $\F_4 / \F_2$, the trace-symplectic form $\Tr_{\F_4/\F_2}\bigl(\sum_{j=1}^n (X_j Z'_j + Z_j X'_j)\bigr)$ coincides identically with~\eqref{eq:bin_symp}. Identifying $\F_{16} \cong \F_4^2$ via the basis $\{1, \alpha\}$, every $u = X + \alpha Z$ and $v = X' + \alpha Z'$ in $\F_{16}$ satisfy
+\begin{equation}\label{eq:herm_symp}
+  u\bar{v} + v\bar{u} = (\alpha + \alpha^4)(X Z' + Z X') = X Z' + Z X' \in \F_4,
+\end{equation}
+because $\alpha^4 + \alpha = 1$. Thus an $\F_{16}$-linear subspace $C \subset \F_{16}^n$ is Hermitian self-orthogonal ($u \cdot \bar{v} = \sum_j u_j v_j^4 = 0$ for all $u, v \in C$) if and only if its $\F_4$-expansion is trace-symplectic isotropic over $\F_4$~\cite{ashikhmin2001,ketkar2006,ball2025}.
+
+An $[[n, k, d]]_4$ stabilizer code is an $\F_2$-linear isotropic subspace $S \subset \F_2^{4n}$ of binary dimension $2(n - k)$ with $\min\{\wt(v) : v \in S^\perp \setminus S\} = d$ (for $k = 0$, $d := \min\{\wt(v) : v \in S \setminus \{0\}\}$). A code is \emph{pure} if $\wt(v) \ge d$ for all $v \in S \setminus \{0\}$, and \emph{impure} (degenerate) otherwise. It belongs to one of four nested algebraic tiers:
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item \emph{$\F_{16}$-linear}: $S$ is an $\F_{16}$-subspace of dimension $r = (n - k)/2$ (requiring $n - k$ even), Hermitian self-orthogonal; local-Clifford equivalence acts via $U_5^n \rtimes \Sym_n$ and global $\F_2$-Frobenius $\sigma$.
+\item \emph{$\F_4$-linear}: $S$ is an $\F_4$-subspace of dimension $n - k$, isotropic under $\sum_j (X_j Z'_j + Z_j X'_j) = 0$; its single-ququart local-Clifford group is $\Sp(2, \F_4) = \SL(2, \F_4) \cong A_5$ (order $60$), and $\GammaSp(2, \F_4) = \SL(2, \F_4) \rtimes \langle \sigma \rangle \cong \Sym_5$ (order $120$) when semilinear Frobenius is included.
+\item \emph{$\GammaL(2, \F_4)$-block systematic}: for a pure QMDS code with systematic generator $G_S = [I_{4r} \mid M]$ where $M = (M_{a,j})$ is an $r \times (n - r)$ grid of $4 \times 4$ binary blocks, every block $M_{a,j}$ lies in $\GammaL(2, \F_4) = \GL(2, \F_4) \rtimes \langle \sigma \rangle \subset \GL(4, \F_2)$ (the normalizer of $\F_4^*$ in $\GL(4, \F_2)$, of order $360$, invariant under $\GammaSp(2, \F_4)^n$).
+\item \emph{$\F_2$-additive}: arbitrary $\F_2$-linear isotropic $S \subset \F_2^{4n}$; its single-ququart local-Clifford group is $\Sp(4, \F_2) \cong \Sym_6$ of order $720$.
+\end{enumerate}
+
+\subsection{Systematic MDS Parameterization and Puncturing Towers}\label{sec:towers}
+
+Every $[[n, k, d]]_4$ QMDS code has $n - k = 2(d - 1)$ and is pure~\cite{rains1999nonbinary}. Writing $r := d - 1$ and $m := n - r = n - d + 1$, its stabilizer $S$ is an $(n, 16^r, m + 1)_{16}$ additive MDS code. Because every $r$ coordinates form an information set, $S$ admits a systematic generator matrix $G_S = [I_{4r} \mid M]$ over $\F_2$ (respectively $[I_{2r} \mid M]$ over $\F_4$, or $[I_r \mid A]$ over $\F_{16}$), where $M$ is an $r \times m$ array of $4 \times 4$ binary blocks (respectively $2 \times 2$ blocks over $\F_4$, or scalars in $\F_{16}$). The MDS condition holds if and only if every $s \times s$ block submatrix of $M$ ($1 \le s \le \min(r, m)$) has full rank ($4s$ over $\F_2$, $2s$ over $\F_4$, or $s$ over $\F_{16}$).
+
+Deleting the last row-block of $G_S = [I_{4r} \mid M]$ and its identity coordinate yields an isotropic MDS generator $[I_{4(r-1)} \mid M']$ of length $n - 1$, stabilizer dimension $r - 1$, and identical parameter $m = (n - 1) - (r - 1) = n - d + 1$, giving a $[[n - 1, k + 1, d - 1]]_4$ QMDS code~\cite{rains1998,ketkar2006}. Consequently, nonexistence of a $d = 5$ root code $[[m + 4, m - 4, 5]]_4$ ($r = 4$) inside any algebraically closed tier rules out its entire $d \ge 6$ puncturing tower $[[m + r, m - r, r + 1]]_4$ ($r \ge 4$) in that tier. In particular, the $m = 7$ tower has root $[[11, 3, 5]]_4$ ($r = 4$) and climbs through $[[12, 2, 6]]_4$ ($r = 5$), $[[13, 1, 7]]_4$ ($r = 6$), and $\AME(14, 4) = [[14, 0, 8]]_4$ ($r = 7$).
+
+For any pure $[[n, k, d]]_q$ QMDS code, its stabilizer weight enumerator $A(z) = \sum_{j=0}^n A_j z^j$ is uniquely determined by $(n, k, d, q)$, and its Rains quantum shadow enumerator $S(z) = \sum_{j=0}^n S_j z^j := \frac{1}{|S|} \sum_{j=0}^n A_j (q - 1 + z)^{n - j} (z - 1)^j$ must have nonnegative coefficients $S_j \ge 0$~\cite{rains1999shadow,huber_grassl2020}. Among the $29$ Singleton-admissible ququart parameters with $5 \le d \le 9$ and $9 \le n \le 17$, exactly six violate $S_0 \ge 0$: $[[11, 1, 6]]_4$, $[[12, 0, 7]]_4$, $[[14, 2, 7]]_4$, $[[15, 1, 8]]_4$, $[[16, 0, 9]]_4$, and $[[17, 3, 8]]_4$. The only other Singleton-admissible parameter set with $d \ge 5$ and $n \le 17$, namely $[[8, 0, 5]]_4$, was excluded for all stabilizer codes by Ball, Moreno, and Simoens~\cite{ball2025}, which is why the range considered here starts at $n = 9$.
+
+\subsection{Projective Arcs, Schur Squares, and the Symplectic-to-Hermitian Bridge}\label{sec:bridge}
+
+The columns of a generator matrix $G \in \F_{16}^{k \times n}$ of an $\F_{16}$-linear $[n, k, n-k+1]_{16}$ MDS code define an $n$-arc in $\PG(k - 1, 16)$, i.e., $n$ projective points with no $k$ in a hyperplane. A code $C$ is GRS if and only if its columns lie on a normal rational curve of degree $k - 1$ in $\PG(k - 1, 16)$; for $k = 4$ and $n \ge 8$, a necessary condition for $C$ to be GRS is that its Schur square $C * C := \langle c * c' : c, c' \in C \rangle$ (componentwise product) has dimension $2k - 1 = 7$~\cite{couvreur2014}, whereas a general $4$-dimensional code has $\dim_{\F_{16}}(C * C) \le \binom{k + 1}{2} = 10$.
+
+The following lemma transfers classical additive MDS linearity theorems directly to $\F_4$-linear symplectic stabilizer codes.
+
+\begin{lemma}[Symplectic-to-Hermitian norm-surjectivity bridge]\label{lem:bridge}
+Let $S \subset \F_4^{2n}$ be an $\F_4$-linear trace-symplectic self-orthogonal code of $\F_4$-dimension $2k$ ($k \ge 1$) that, as an $\F_4$-linear code over $\F_{16} \cong \F_4^2$, is classically equivalent under $\GL(2, \F_4)^n \rtimes \Sym_n$ to an $\F_{16}$-linear $[n, k]_{16}$ code $C$. Then $C$ is diagonally rescalable over $\F_{16}^*$ to a Hermitian self-orthogonal $\F_{16}$-linear $[n, k]_{16}$ code.
+\end{lemma}
+\begin{proof}
+After permuting coordinates, there exist matrices $A_1, \dots, A_n \in \GL(2, \F_4)$ mapping $S$ onto $C$ via $(X_j, Z_j) \mapsto (X_j, Z_j) A_j$. On each coordinate $j$, the standard alternating form $J_2 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ over $\F_4$ satisfies $A_j^{-1} J_2 A_j^{-\top} = (\det A_j)^{-1} J_2$ because $M J_2 M^\top = (\det M) J_2$ for every $M \in \GL(2, \F_4)$. Setting $w_j := (\det A_j)^{-1} \in \F_4^*$, trace-symplectic self-orthogonality of $S$ translates via~\eqref{eq:herm_symp} to
+\[
+  \Tr_{\F_4/\F_2}\!\left(\sum_{j=1}^n w_j (u_j \bar{v}_j + v_j \bar{u}_j)\right) = 0 \qquad \text{for all } u, v \in C.
+\]
+Fix $u, v \in C$ and set $H := \sum_{j=1}^n w_j u_j \bar{v}_j \in \F_{16}$. Applying the trace identity to $(u, v)$ and $(\omega u, v)$ forces $\Tr_{\F_4/\F_2}(H + \bar{H}) = \Tr_{\F_4/\F_2}(\omega(H + \bar{H})) = 0$, hence $H + \bar{H} = 0$ and $H \in \F_4$. Replacing $u$ by $\alpha u \in C$ then yields $\alpha H + \alpha^4 \bar{H} = (\alpha + \alpha^4) H = H = 0$. Because the norm $N : \F_{16}^* \to \F_4^*$ is surjective, there exist $\mu_1, \dots, \mu_n \in \F_{16}^*$ with $N(\mu_j) = w_j$. The rescaled $\F_{16}$-linear code $C' := C \cdot \diag(\mu_1, \dots, \mu_n)$ has the same parameters as $C$ and satisfies $\sum_{j=1}^n (\mu_j u_j) \overline{(\mu_j v_j)} = \sum_{j=1}^n w_j u_j \bar{v}_j = 0$.
+\end{proof}
+
+\section{The Unique Sporadic Non-GRS \texorpdfstring{$[[11, 3, 5]]_4$}{[[11, 3, 5]]\_4} Code and Derived Optimal Codes}\label{sec:11_3_5}
+
+Although Ball~\cite{ball2021} and Ball and Vilar~\cite{ball2022} proved that no Hermitian self-orthogonal GRS $[11, 4, 8]_{16}$ code exists, exhaustive search over all $\F_{16}$-linear $[11, 4, 8]_{16}$ MDS codes uncovers a unique solution, necessarily non-GRS, with exact $\Sym_3$ symmetry.
+
+\begin{theorem}[Sporadic non-GRS {$[[11, 3, 5]]_4$} code and Hermitian-isometric uniqueness]\label{thm:11_3_5}
+Over $\F_{16} = \F_2[\alpha] / (\alpha^4 + \alpha + 1)$, set $\mathbf{u} := (\alpha, \alpha^3, \alpha^{12}) \leftrightarrow (2, 8, 15)$ and $\mathbf{v} := (u_1 + 1, u_3 + 1, u_2 + 1) = (\alpha^4, \alpha^{11}, \alpha^{14}) \leftrightarrow (3, 14, 9)$. Let $G_{11} := [I_4 \mid A_{11}] \in \F_{16}^{4 \times 11}$, where
+\begin{equation}\label{eq:G11}
+  A_{11} := \begin{pmatrix}
+    1 & 1 & 1 & 1 & 1 & 1 & 1 \\
+    1 & 2 & 8 & 15 & 3 & 14 & 9 \\
+    1 & 8 & 15 & 2 & 14 & 9 & 3 \\
+    1 & 15 & 2 & 8 & 9 & 3 & 14
+  \end{pmatrix}.
+\end{equation}
+Then the following hold.
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item $G_{11}$ generates a Hermitian self-orthogonal $[11, 4, 8]_{16}$ MDS code $C_{11}$, defining a pure $[[11, 3, 5]]_4$ quantum MDS code with stabilizer and dual weight enumerators
+  \[
+    A(z) = 1 + 2{,}475\,z^8 + 6{,}600\,z^9 + 24{,}420\,z^{10} + 32{,}040\,z^{11}, \qquad
+    B(z) = 1 + 6{,}930\,z^5 + 76{,}230\,z^6 + \cdots.
+  \]
+\item $\dim_{\F_{16}}(C_{11} * C_{11}) = 10$, so $C_{11}$ is strictly non-GRS. Its columns form a complete $11$-arc in $\PG(3, 16)$ whose automorphism group is isomorphic to $\Sym_3$ (order $6$) in the pure coordinate permutation group, in $\PGL(4, 16)$, and in $\PGammaL(4, 16)$.
+\item Every Hermitian self-orthogonal $\F_{16}$-linear $[11, 4, 8]_{16}$ MDS code is Hermitian-isometrically equivalent (under $\GL(4, 16)$, $U_5^{11}$ column scaling, $\Sym_{11}$ coordinate permutation, and $\F_2$-Frobenius) to $C_{11}$. Moreover (proved in Section~\ref{sec:pg5}), every trace-symplectic $\F_4$-linear $[[11, 3, 5]]_4$ code is local-Clifford ($\Sp(2, \F_4)^{11} \rtimes \Sym_{11} \rtimes \langle \sigma \rangle$) equivalent to the $\F_4$-expansion of $C_{11}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For~(1), in $\F_{16}$ the componentwise norms are $N(\mathbf{u}) = (\omega, 1, 1)$ and $N(\mathbf{v}) = (\omega, \omega^2, \omega^2)$, while $\bar{2} = 3$, $\bar{8} = 15$, and $\bar{14} = 9$. Every row of $A_{11}$ has Hermitian norm sum $1 + (\omega + 1 + 1) + (\omega + \omega^2 + \omega^2) = 1$ (and $1^7$ has norm sum $1$), canceling the diagonal $I_4$. Because $\{v_1, v_2, v_3\} = \{u_1 + 1, u_2 + 1, u_3 + 1\}$ as multisets, the Hermitian inner product of Row~$1$ with Rows~$2\text{--}4$ equals $1 + \sum_{i=1}^3 (\bar{u}_i + \bar{v}_i) = 1 + (1 + 1 + 1) = 0$, and cyclic symmetry reduces the remaining off-diagonal Hermitian inner products to $1 + (2\cdot 15 + 8\cdot 8 + 15\cdot 3) + (3\cdot 9 + 14\cdot 14 + 9\cdot 2) = 0$. Exhaustive enumeration over all $16^4 - 1 = 65{,}535$ nonzero codewords of $C_{11}$ yields $A(z)$ with minimum weight $d(C_{11}) = 8$, and Gaussian elimination over all $\binom{11}{4} = 330$ four-column submatrices of $G_{11}$ verifies full rank $4$, establishing $d(C_{11}^{\perp_H}) = 5$ and purity; MacWilliams duality gives $B_5 = 6{,}930$.
+
+For~(2), the ten componentwise products $r_a * r_b$ ($1 \le a \le b \le 4$) of rows of $G_{11}$ have rank $10$ over $\F_{16}$, whereas every GRS $[11, 4, 8]_{16}$ code has Schur-square dimension $7$. Testing all $(16^4 - 1)/15 = 4{,}369$ projective points of $\PG(3, 16)$ against all $\binom{11}{3} = 165$ triples of columns of $G_{11}$ confirms that zero points extend the $11$-arc to a $12$-arc. On the $1$-indexed columns of $G_{11} = [I_4 \mid A_{11}]$, the order-$3$ permutation $(2, 4, 3)(6, 7, 8)(9, 10, 11)$ (simultaneously cycling Rows~$2, 4, 3$ and both $3$-blocks of $A_{11}$) together with the involution $(1, 5)(3, 4)(6, 9)(7, 11)(8, 10)$ (induced by adding Row~$1$ to Rows~$2, 3, 4$---which sends $(u_1, u_2, u_3) \leftrightarrow (v_1, v_3, v_2)$---and transposing Rows~$3 \leftrightarrow 4$) generates a $\Sym_3$ subgroup of $\Sym_{11}$ preserving $C_{11}$; exhaustive projective automorphism search confirms $|\Aut(C_{11})| = 6$ in $\Sym_{11}$, $\PGL(4, 16)$, and $\PGammaL(4, 16)$. Comparison with the representatives in K\'eri's tables~\cite{keri2006}, which use the same field polynomial, identifies this arc with the second of his three complete $11$-arcs in $\PG(3, 16)$; the other two have Schur-square dimension $8$, and the analogue of the Hermitian-weight system~\eqref{eq:herm_wt} below for each of them has only the zero solution.
+
+For~(3), up to $U_5^7$ column scaling, $\Sym_7$ column permutation, and $\F_2$-Frobenius $\sigma$ (which swaps cosets $2 U_5 \leftrightarrow 4 U_5$ and fixes $1 U_5$), the first parity row of any systematic Hermitian self-orthogonal $[11, 4, 8]_{16}$ MDS generator $[I_4 \mid A]$ lies in one of six canonical tuples $r_0 \in \{1, 2, 4\}^7$ with $\sum_{j=1}^7 N(r_{0,j}) = 1$: $(1^7)$, $(1^5, 2^2)$, $(1^3, 2^4)$, $(1^3, 2^2, 4^2)$, $(1, 2^6)$, and $(1, 2^4, 4^2)$. Exhaustive C enumeration with $\mathrm{Stab}_{\Sym_7}(r_0)$ and $U_5$ Row-1 canonicalization across all six cases produces exactly $1{,}808$ canonical solutions ($n_{\mathrm{can}}(r_0) = 16, 84, 240, 960, 28, 480$, respectively).
+
+An exact orbit-counting identity proves Hermitian-isometric uniqueness directly from these six counts. For any valid Row~$1$ vector $a$ with fixed $r_0$, the seven ratios $u_j := a_j / r_{0,j} \in \F_{16}^*$ are pairwise distinct. If $(\pi, \lambda) \in \mathrm{Stab}_{\Sym_7}(r_0) \times U_5$ satisfies $\lambda a_{\pi(j)} = a_j$ for all $j$, then $\lambda u_{\pi(j)} = u_j$, so multiplication by $\lambda$ permutes the $7$-element set $\{u_0, \dots, u_6\}$; because every nontrivial element of $U_5$ has order~$5$ and $5 \nmid 7$, this forces $\lambda = 1$ and hence $\pi = \mathrm{id}$. Thus $\mathrm{Stab}_{\Sym_7}(r_0)$ acts freely on pointed normalized solutions $(\{A_1, A_2, A_3\}, A_r)$ (with $A_{r,0} \in \{1, 2, 4\}$), so the total number $N'(r_0)$ of normalized solutions with unordered $\{A_1, A_2, A_3\}$ satisfies $N'(r_0) = \frac{1}{3}|\mathrm{Stab}_{\Sym_7}(r_0)|\, n_{\mathrm{can}}(r_0)$ ($26{,}880$, $6{,}720$, $11{,}520$, $7{,}680$, $6{,}720$, and $7{,}680$, respectively). Summing over all $\operatorname{mult}(r_0) = \frac{7!}{|\mathrm{Stab}_{\Sym_7}(r_0)|}\varepsilon(r_0)$ ordered Row-$0$ tuples ($\varepsilon = 1$ for $(1^7)$ and $(1^3, 2^2, 4^2)$, and $\varepsilon = 2$ for the other four types under $\sigma$) yields
+\[
+  \sum_{r_0} \operatorname{mult}(r_0)\, N'(r_0)
+  = \frac{7!}{3}\bigl(16 + 960 + 2(84 + 240 + 28 + 480)\bigr)
+  = 1{,}680 \times 2{,}640
+  = 4{,}435{,}200.
+\]
+On the other hand, the effective equivalence group $G_{\mathrm{eff}} := (U_5^{11} / U_5) \rtimes \Sym_{11} \rtimes \langle \sigma \rangle$ has order $5^{10} \cdot 11! \cdot 4$, and its stabilizer of $C_{11}$ injects into $\Aut_{\PGammaL}(C_{11})$ (fixing all $11$ columns of $G_{11}$ pointwise forces trivial scaling and trivial Frobenius) while containing the $\Sym_3$ subgroup of part~(2), so $|\mathrm{Stab}_{G_{\mathrm{eff}}}(C_{11})| = 6$. Passing from the $G_{\mathrm{eff}}$-orbit of $C_{11}$ to normalized systematic matrices via the free action of $U_5^7 \times U_5^3 \times \Sym_3$ (order $5^{10} \cdot 6$) accounts for exactly $(5^{10} \cdot 11! \cdot 4 / 6) / (5^{10} \cdot 6) = 11! \cdot 4 / 36 = 4{,}435{,}200$ normalized solutions, leaving room for no second Hermitian-isometry orbit.
+
+As an independent geometric corroboration---and to establish the Hermitian-weight uniqueness property needed in Section~\ref{sec:pg5}---every one of these $1{,}808$ canonical solutions has Schur-square dimension $10$, and canonicalizing all $1{,}808$ corresponding $11$-arcs in $\PG(3, 16)$ under $\PGammaL(4, 16)$ (by testing all ordered $5$-frames of the $11$ columns under $\mathrm{Gal}(\F_{16}/\F_2)$) collapses all $1{,}808$ solutions to the single $\PGammaL(4, 16)$ orbit of $G_{11}$. Any code in this projective orbit has the form $G_{11} D$ for a diagonal matrix $D = \diag(d_1, \dots, d_{11}) \in (\F_{16}^*)^{11}$ (up to $\GL(4, 16)$, $\Sym_{11}$, and $\sigma$). Hermitian self-orthogonality of $G_{11} D$ is equivalent to the $\F_4$-linear homogeneous system
+\begin{equation}\label{eq:herm_wt}
+  G_{11} \diag(w_1, \dots, w_{11}) G_{11}^\dagger = 0, \qquad w_j := N(d_j) \in \F_4^*.
+\end{equation}
+Expanding the ten equations $(G_{11})_{a,\cdot} \diag(w) (G_{11}^\dagger)_{\cdot,b} = 0$ ($1 \le a \le b \le 4$) into $\F_4$-coordinates via $\{1, \alpha\}$ produces a linear system over $\F_4$ in $11$ unknowns whose exact reduced row-echelon form has rank $10$ (nullity $1$). Because $\mathbf{w} = (1, \dots, 1)$ is a solution, every solution of~\eqref{eq:herm_wt} satisfies $w_1 = \dots = w_{11} = c \in \F_4^*$. Choosing $\lambda \in \F_{16}^*$ with $N(\lambda) = c^{-1}$ and rescaling $G_{11} D$ by $\lambda I_4$ reduces every column multiplier to $\lambda d_j \in U_5$, establishing Hermitian-isometric uniqueness.
+\end{proof}
+
+\begin{remark}\label{rem:keri}
+K\'eri's classification~\cite{keri2006} lists $356$, $10$, and $4$ $\PGammaL(4, 16)$-classes of $10$-, $11$-, and $12$-arcs in $\PG(3, 16)$. Given that classification, each of the $k = 4$ statements of this paper at lengths $10$, $11$, and $12$ (nonexistence of $\F_{16}$-linear $[[10, 2, 5]]_4$ and $[[12, 4, 5]]_4$ codes and uniqueness of $[[11, 3, 5]]_4$) is equivalent to a statement about the analogue of the weight system~\eqref{eq:herm_wt} on finitely many arcs. The proofs given here do not use the classification: they enumerate Hermitian self-orthogonal MDS codes directly and are independent of it. The identification of the arc of $C_{11}$ and the Schur-square and weight-system data of the three complete $11$-arcs are recomputed from K\'eri's published representatives by a script in the companion repository.
+\end{remark}
+
+Two neighbouring entries of Grassl's table~\cite{grassl_codetables} then follow from $C_{11}$ by standard propagation rules, which the table applies automatically.
+
+\begin{corollary}[The new optimal code and two derived table entries]\label{cor:children}
+Let $S_8 \in \F_4^{8 \times 22}$ be the $\F_4$-linear trace-symplectic stabilizer matrix obtained by expanding each row $r$ of $G_{11}$ to $\{r, \alpha r\}$ via the basis $\{1, \alpha\}$ of $\F_{16}/\F_4$. Then:
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item $C_{11}$ closes $[[11, 3]]_4$ from $4\text{--}5$ to exact optimal distance $d = 5$ (pure, $\F_{16}$-linear).
+\item (Subcode rule.) Adjoining to $S_8$ any vector of $C_{11}^{\perp_H} \setminus C_{11}$ gives a pure $[[11, 2, 5]]_4$ code, because the enlarged stabilizer and its normalizer both lie in $C_{11}^{\perp_H}$, which has minimum weight $5$. An explicit choice is the single $\F_4$-row $v_9 = (X_9 \mid Z_9)$ with
+  \[
+    X_9 = (\omega^2, 0, \omega^2, 1, 0, 1, 0, 0, \omega, 0, 0), \qquad
+    Z_9 = (\omega^2, 0, \omega, 0, 0, 0, 0, 0, \omega^2, 0, 0)
+  \]
+  which yields a $9 \times 22$ $\F_4$-linear symplectic self-orthogonal matrix $S_9$ of rank $9$ whose $\binom{11}{4} = 330$ four-ququart $9 \times 8$ submatrices all have full rank $8$, giving an optimal pure $\F_4$-linear $[[11, 2, 5]]_4$ code (note that no $\F_{16}$-linear $[[11, 2, 5]]_4$ exists because $n - k = 9$ is odd).
+\item (Extension rule.) Appending an ancilla ququart stabilized by $Z_{12}$ to $S_8$ yields a $9 \times 24$ $\F_4$-linear stabilizer $S_{12} = S_8 \oplus \langle Z_{12} \rangle$ of rank $9$ with logical minimum weight $\min\{\wt(v) : v \in S_{12}^\perp \setminus S_{12}\} = 5$, giving an optimal degenerate (impure) $\F_4$-linear $[[12, 3, 5]]_4$ code.
+\end{enumerate}
+All three codes meet the upper bound $d \le 5$ in~\cite{grassl_codetables}, which is the quantum Singleton bound in each case; only the first is a new code.
+\end{corollary}
+
+\begin{remark}
+Adjoining both $v_9$ and its $\alpha$-multiple $\alpha v_9$ to $S_8$ produces the already-known pure $\F_{16}$-linear $[[11, 1, 5]]_4$ code; adjoining only the single $\F_4$-row $v_9$ breaks $\F_{16}$-linearity cleanly while preserving $\F_4$-linearity, symplectic self-orthogonality, and pure distance $5$.
+\end{remark}
+
+\section{Nonexistence and Symplectic Rigidity at \texorpdfstring{$[[10, 2, 5]]_4$}{[[10, 2, 5]]\_4}}\label{sec:10_2_5}
+
+The smallest previously unresolved $q = 4$ entry in Grassl's table~\cite{grassl_codetables} is $[[10, 2]]_4$ ($d \in \{4, 5\}$). Because $n - k = 8 = 2(5 - 1)$, any $[[10, 2, 5]]_4$ code is QMDS with $r = 4$ and $m = 6$, so its stabilizer admits a systematic generator $G_S = [I_{16} \mid M]$ where $M$ is a $4 \times 6$ array of blocks in $\GL(4, \F_2)$.
+
+\begin{theorem}[Three-tier nonexistence and symplectic rigidity at {$[[10, 2, 5]]_4$}]\label{thm:10_2_5}
+No $[[10, 2, 5]]_4$ stabilizer code exists in any of the following three classes:
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item $\F_{16}$-linear codes (both GRS and non-GRS);
+\item $\F_4$-linear codes (arbitrary $\GL(2, \F_4)$ blocks);
+\item $\GammaL(2, \F_4)$-block systematic codes (per-coordinate $\F_4$-semilinear blocks).
+\end{enumerate}
+Moreover, symplectic self-orthogonality induces a sharp $\F_{16}$-linearity rigidity transition between $m = 5$ and $m = 6$: at $m = 5$ ($[[9, 1, 5]]_4$), strictly non-$\F_{16}$-linear $\F_4$-linear codes exist ($1{,}536$ of the normalized solutions and $29{,}646$ of the normalized compatible $3$-row-block pairs of Table~\ref{tab:f4_rigidity} are not $\F_{16}$-linear), whereas at $m = 6$ ($[[10, 2, 5]]_4$), every compatible $3$-row-block pair over $\GL(2, \F_4)$ or $\GammaL(2, \F_4)$ is rigidly $\F_{16}$-linear (zero non-$\F_{16}$-linear and zero antilinear-containing compatible pairs exist).
+\end{theorem}
+
+\subsection{Direct Algebraic Cube-and-Conquer SAT Proof for \texorpdfstring{$\F_{16}$}{F\_16}-Linear \texorpdfstring{$[[10, 2, 5]]_4$}{[[10, 2, 5]]\_4}}\label{sec:10_2_5_cnc}
+
+To establish part~(1) without trusting any C row-enumeration or compatibility-graph pre-filtering, I encode the complete algebraic conditions for a Hermitian self-orthogonal $[4 + m, 4, m + 1]_{16}$ MDS matrix $G = [I_4 \mid A]$ directly into conjunctive normal form (CNF) and apply Cube-and-Conquer~\cite{heule2012} with independent \texttt{lrat-check}~\cite{cruzfilipe2017} and formally verified \texttt{cake\_lpr}~\cite{tan2021} proof checking.
+
+Fixing Row~0 to a canonical representative $r_0 \in \{1, 2, 4\}^m$ with $\sum_{j=0}^{m-1} N(r_{0,j}) = 1$ (four canonical orbits at $m = 6$ modulo $U_5^6$, $\Sym_6$, and $\sigma$), I first permute $r_0$ so its smallest equal-value block $B_0$ sits at the left (pure $\Sym_m$ permutation, preserving exact equivalence). Introduce primary variables $u_{r,j} := A_{r,j} / r_{0,j} \in \F_{16}^*$ for $r \in \{1, 2, 3\}$ and $0 \le j < m$. Each $\F_{16}^*$-variable $x$ carries exact one-hot CRT indicators $e_{3,i}(x)$ ($i \in \{0,1,2\}$), $e_{5,j}(x)$ ($j \in \{0,\dots,4\}$), a bijective $15$-value one-hot indicator $\mathrm{oh}_x(v)$ ($v \in \F_{16}^*$), and four binary bits $b_{x,0},\dots,b_{x,3} \in \{0, 1\}$ when participating in $\F_2$-additions. By~\eqref{eq:crt}:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item Multiplication, division, and conjugation compile to $27$ ternary clauses mod~$3$ and $75$ ternary clauses mod~$5$ with single-step unit propagation in all three directions.
+\item The Hermitian norm equation $\sum_{j=0}^{m-1} N(A_{r,j}) = 1$ compiles directly via the additive $\F_2$-vector isomorphism $(1, \omega, \omega^2) \leftrightarrow ((1, 0), (0, 1), (1, 1))$ on $\F_4^*$ (where bit~$0$ is $1$ iff $e_3(A_{r,j}) \ne 1$ and bit~$1$ is $1$ iff $e_3(A_{r,j}) \ne 0$) to two balanced binary XOR parity trees on the literals $\neg e_{3,(1 - e_3(r_{0,j})) \bmod 3}(u_{r,j})$ (target~$1$) and $\neg e_{3,(-e_3(r_{0,j})) \bmod 3}(u_{r,j})$ (target~$0$).
+\item Inner products $\langle r_0, A_r \rangle_H = 0$ and $\langle A_a, A_b \rangle_H = 0$ compile to four balanced binary XOR trees over $N(r_{0,j}) u_{r,j}^4$ and $N(r_{0,j}) u_{a,j} u_{b,j}^4$.
+\item All MDS minor non-vanishing conditions of orders $1$ through $4$ compile via recursive Schur complements to pure binary pairwise-distinctness clauses: setting $q_{a,b,j} := A_{b,j}/A_{a,j}$ (so $q_{0,r,j} = u_{r,j}$ and $q_{a,b,j} = u_{b,j}/u_{a,j}$), order~$2$ enforces distinctness of $q_{a,b,\cdot}$; for order~$3$, factoring out row $a$ and subtracting column $j_1$ shows that all $\binom{m}{3}$ minors of rows $(a, b, c)$ are nonzero if and only if for every $0 \le j_1 \le m - 3$ the Schur slopes $s^{(a,b,c)}_{j_1, j} := (q_{a,c,j} \oplus q_{a,c,j_1}) / (q_{a,b,j} \oplus q_{a,b,j_1}) \in \F_{16}^*$ are pairwise distinct over $j > j_1$; iterating once more on $(s^{(0,1,2)}_{j_1,\cdot}, s^{(0,1,3)}_{j_1,\cdot})$ reduces all $\binom{m}{4}$ order-$4$ minors to pairwise-distinct slopes $t_{j_1, j_2, j} \in \F_{16}^*$.
+\end{itemize}
+
+Sound symmetry breaking inside the CNF uses four reductions, applied in the order (a)--(d): (a)~choose $j^* \in B_0$ minimizing $e_3(u_{1,j})$ and swap $j^* \leftrightarrow 0$ via $\Sym(B_0)$, enforcing $e_3(u_{1,0}) \le e_3(u_{1,j})$ for $j \in B_0 \setminus \{0\}$; (b)~scale each row $r \in \{1, 2, 3\}$ by $U_5$ to fix $e_5(A_{r,0}) = 0$, which leaves $e_3(u_{1,j})$ invariant; (c)~strictly sort $u_{1,j}$ inside $B_0 \setminus \{0\}$ and inside every other equal-$r_0$ block $B$ via $\Sym(B_0 \setminus \{0\}) \times \prod_{B \ne B_0} \Sym(B)$ (fixing column $0$); and (d)~swap Rows~$2$ and~$3$ if necessary so that $(u_{2,0}, u_{2,1}) <_{\mathrm{lex}} (u_{3,0}, u_{3,1})$ (equality is impossible by the order-$2$ minor on columns $\{0, 1\}$).
+
+For each of the four canonical $r_0$ cases of $m = 6$, I split on all admissible Row-1 assignments $u_1 \in \{C_1, \dots, C_T\}$ ($T = 1{,}972$ cubes total across the four cases). First, I refute the Row-1 completeness formula $F_{\mathrm{cover}}(r_0) := F_{\mathrm{row1}}(r_0) \wedge \bigwedge_{i=1}^T \neg(u_1 = C_i)$ with \texttt{CaDiCaL}~\cite{pollitt2026,biere2024} and check the resulting LRAT proof with both standalone \texttt{lrat-check}~\cite{cruzfilipe2017} and the formally verified CakeML checker \texttt{cake\_lpr}~\cite{tan2021}, establishing that $\{C_1, \dots, C_T\}$ omits zero algebraic Row-1 solutions. Second, for each cube $C_i$, a dedicated two-row encoder constructs the formula $F_{\mathrm{cube}}(r_0, C_i)$ ($4{,}349$ variables and $31{,}360$ clauses) encoding the necessary Hermitian and MDS conditions for Rows~$2$ and~$3$ with Row~$1$ fixed to $u_1 = C_i$ (because $F_{\mathrm{row1}}$ and $F_{\mathrm{cube}}$ are emitted by separate encoders rather than by literal substitution into one master CNF, soundness requires only that each enforces necessary algebraic conditions, which holds directly from the constraints above), and every single cube is refuted and independently proof-checked by both \texttt{lrat-check} and \texttt{cake\_lpr} ($461.5\text{ s}$ total wall time across $6$ cores for all $4 + 1{,}972$ proofs, with per-proof CNF/LRAT SHA-256 digests logged). As satisfiable controls on the exact same Cube-and-Conquer code (and underlying CNF builder), all four $m = 5, k = 4$ ($[[9, 1, 5]]_4$) cases pass completeness checking and decode $444$ independently verified $\F_{16}$ MDS witnesses, while the unsplit builder additionally recovers verified witnesses for $m = 5, k = 5$ ($\AME(10, 4)$, $4/4$), $m = 7, k = 4$ ($G_{11}$), and $m = 8, k = 3$ ($[[11, 5, 4]]_4$, $r_0 = (2^7, 4)$). As a lightweight independent check requiring neither a SAT solver nor a C compiler, a standalone zero-dependency pure-Python script (\nolinkurl{scripts/verify_f16_direct.py}) also exhausts all four $m = 6$ cases directly and confirms zero solutions. Table~\ref{tab:m6_cnc} summarizes the complete refutation.
+
+\begin{table}[t]
+\centering
+\caption{Direct algebraic Cube-and-Conquer \texttt{lrat-check} and \texttt{cake\_lpr} certification of $\F_{16}$-linear $[[10, 2, 5]]_4$ ($m = 6$, $k = 4$) and satisfiable controls ($m = 5$, $k = 4$). Every $m = 6$ completeness formula $F_{\mathrm{cover}}$ ($4/4$) and every $m = 6$ UNSAT cube ($1{,}972/1{,}972$) is verified on the fly by both \texttt{lrat-check} and \texttt{cake\_lpr}; Max cube~(s) reports the maximum per-cube \texttt{CaDiCaL}+\texttt{lrat-check} time (\texttt{cake\_lpr} adds at most $0.47\text{ s}$ per cube), and LRAT sizes are transient totals in decimal megabytes ($10^6$ bytes).}
+\label{tab:m6_cnc}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Optimal $r_0$ & $F_{\mathrm{cover}}$ & Cubes $T$ & SAT & UNSAT & Cube vars / cls & Max cube (s) & LRAT (MB) \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Satisfiable controls: $m = 5, k = 4$ ($[[9, 1, 5]]_4$)}} \\
+$(1,1,1,1,1)$ & Verified & $12$ & $12$ & $0$ & $2{,}694$ / $19{,}653$ & $0.18$ & $0.03$ \\
+$(2,2,1,1,1)$ & Verified & $122$ & $106$ & $16$ & $2{,}694$ / $19{,}653$ & $0.33$ & $40.57$ \\
+$(1,2,2,2,2)$ & Verified & $48$ & $42$ & $6$ & $2{,}694$ / $19{,}653$ & $0.32$ & $17.01$ \\
+$(1,2,2,4,4)$ & Verified & $290$ & $284$ & $6$ & $2{,}694$ / $19{,}653$ & $0.28$ & $15.86$ \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Target theorem: $m = 6, k = 4$ ($[[10, 2, 5]]_4$)}} \\
+$(2,4,1,1,1,1)$ & Verified & $475$ & $0$ & $475$ & $4{,}349$ / $31{,}360$ & $1.48$ & $4{,}451.28$ \\
+$(4,1,1,2,2,2)$ & Verified & $936$ & $0$ & $936$ & $4{,}349$ / $31{,}360$ & $1.73$ & $8{,}892.60$ \\
+$(4,2,2,2,2,2)$ & Verified & $95$ & $0$ & $95$ & $4{,}349$ / $31{,}360$ & $1.42$ & $903.74$ \\
+$(2,2,2,4,4,4)$ & Verified & $466$ & $0$ & $466$ & $4{,}349$ / $31{,}360$ & $1.60$ & $4{,}301.12$ \\
+\midrule
+Total ($m = 6$) & 4/4 & $1{,}972$ & $0$ & $1{,}972$ & $4{,}349$ / $31{,}360$ & $1.73$ & $18{,}548.74$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exhaustive \texorpdfstring{$\F_4$}{F\_4}-Linear and \texorpdfstring{$\GammaL(2, \F_4)$}{GammaL(2, F\_4)}-Block Search and Symplectic Rigidity}\label{sec:10_2_5_f4}
+
+For an $\F_4$-linear $[[4 + m, m - 4, 5]]_4$ stabilizer code $G_S = [I_8 \mid M]$ with $2 \times 2$ blocks $M_{a,j} \in \GL(2, \F_4)$, right-multiplying column-ququart $j$ by $M_{0,j}^{-1} \in \GL(2, \F_4)$ reduces Row-block~0 to $(I_2, \dots, I_2)$ and replaces the column-$j$ alternating form $J_2$ by $d_j J_2$, where $d_j := \det(M_{0,j}) \in \F_4^*$ satisfies $\sum_{j=0}^{m-1} d_j = 1$. Up to $\Sym_m$ column permutation and global Frobenius $\sigma$ (which swaps $\omega \leftrightarrow \omega^2$, encoded as $2 \leftrightarrow 3$), there are four canonical $d$-tuples at $m = 5$ and four at $m = 6$. Left-multiplying each Row-block $r \in \{1, 2, 3\}$ by $\SL(2, \F_4)$ (and compensating its identity column by the same symplectic map) normalizes its first parity block to $U_0 = D(c_r) := \diag(c_r, 1)$ with $c_r := \det(U_0) \in \F_4^*$; each normalized Row-block $r \in \{1, 2, 3\}$ is a tuple $(U_0, \dots, U_{m-1}) \in \GL(2, \F_4)^m$ with $U_0 = D(c_r)$ satisfying:
+\begin{equation}\label{eq:f4_row}
+  \sum_{j=0}^{m-1} d_j U_j = 0, \qquad
+  \sum_{j=0}^{m-1} d_j \det(U_j) = 1, \qquad
+  \det(U_i + U_j) \ne 0 \quad (0 \le i < j < m).
+\end{equation}
+Two Row-blocks $U, V$ are pairwise compatible if and only if $\sum_{j=0}^{m-1} d_j U_j J_2 V_j^\top = 0$, every $V_j U_j^{-1}$ has pairwise invertible differences (order-$2$ MDS), and every $3 \times 3$ block minor of $(I_2, U, V)$ is nonsingular (order-$3$ MDS). A residual $\SL(2, \F_4)$ symmetry acts simultaneously on all parity columns via $U_j^{(r)} \mapsto D(c_r) L^{-1} D(c_r)^{-1} U_j^{(r)} L$ ($L \in \SL(2, \F_4)$, obtained by right-multiplying every parity column by $L$ and compensating Row-block~0 by $L^{-1}$ and Row-block~$r$ by $D(c_r) L^{-1} D(c_r)^{-1}$), preserving Row-block~0 and $U_0^{(r)} = D(c_r)$ and reducing Row-block~1 to canonical $\SL(2, \F_4)$ orbits; exact orbit-stabilizer cross-checks against the unbroken enumeration on $[[9, 1, 5]]_4$ with $d = (1^5)$ verify exact equality $32{,}544 = 4{,}536 \times 4 + 720 \times 20$.
+
+Extending from $\GL(2, \F_4)$ ($180$ matrices) to $\GammaL(2, \F_4) = \GL(2, \F_4) \rtimes \langle \sigma \rangle$ ($360$ matrices in $\GL(4, \F_2)$) uses the exact direct-sum decomposition $\mathrm{M}_4(\F_2) = \mathcal{L} \oplus \mathcal{A}$ into $\F_4$-linear and $\F_4$-antilinear endomorphisms. Letting $\Omega(d) \in \F_2^{4 \times 4}$ ($d \in \F_4^*$) denote the binary alternating form corresponding to $d J_2$ under $\{\omega, \omega^2\}$ (with $\Omega(1) = J_4$), every $A \in \mathcal{L}$ satisfies $A \Omega(d) A^\top = \Omega(d \det_{\F_4}(A))$, whereas every antilinear $A \in \mathcal{A}$ satisfies $A J_4 A^\top = \Omega(\det_{\F_4}(A\sigma))$ and $A \Omega(d) A^\top = \Omega(d^2 \det_{\F_4}(A\sigma))$ (since $\sigma J_4 \sigma^\top = J_4$ and $\sigma \Omega(d) \sigma^\top = \Omega(d^2)$). Moreover, Row-block-0 orthogonality $\sum_{j=0}^{m-1} \Omega(d_j) U_j^\top = 0$ maps $\mathcal{L}$ and $\mathcal{A}$ into two complementary $8$-dimensional subspaces independent of $d_j \in \F_4^*$, splitting cleanly into independent linear and antilinear sums across all $360$ blocks.
+
+\begin{table}[t]
+\centering
+\caption{Exhaustive $\F_4$-linear ($\GL(2, \F_4)$) and $\GammaL(2, \F_4)$-block enumerations at $m = 5$ ($[[9, 1, 5]]_4$, satisfiable control) and $m = 6$ ($[[10, 2, 5]]_4$). The final column reports antilinear-containing Row-1 candidates and strictly antilinear-containing $4$-row solutions; at $m = 6$, zero strictly non-$\F_{16}$-linear and zero antilinear-containing compatible $3$-row-block pairs survive.}
+\label{tab:f4_rigidity}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+$m$ & Canonical $d$ & $\F_4$ rows & $\SL_2$ orbits & Pairs & Non-$\F_{16}$ & Sols (non-$\F_{16}$) & $\GammaL_2$ anti / a-sols \\
+\midrule
+$5$ & $(1,1,1,1,1)$ & $57{,}984$ & $1{,}312$ & $24{,}456$ & $13{,}440$ & $5{,}256$ ($720$) & $0$ / $0$ \\
+$5$ & $(1,1,1,2,2)$ & $64{,}512$ & $1{,}536$ & $16{,}680$ & $5{,}328$ & $5{,}736$ ($336$) & $0$ / $0$ \\
+$5$ & $(1,2,2,2,2)$ & $64{,}512$ & $1{,}536$ & $16{,}680$ & $5{,}328$ & $5{,}736$ ($336$) & $1{,}920$ / $0$ \\
+$5$ & $(1,2,2,3,3)$ & $68{,}400$ & $1{,}604$ & $17{,}922$ & $5{,}550$ & $6{,}840$ ($144$) & $640$ / $0$ \\
+\midrule
+$6$ & $(1,1,1,1,2,3)$ & $1{,}633{,}800$ & $31{,}790$ & $77{,}760$ & $0$ & $0$ ($0$) & $43{,}440$ / $0$ \\
+$6$ & $(1,1,2,2,2,3)$ & $1{,}531{,}272$ & $30{,}014$ & $75{,}168$ & $0$ & $0$ ($0$) & $40{,}320$ / $0$ \\
+$6$ & $(2,2,2,2,2,3)$ & $1{,}633{,}800$ & $31{,}790$ & $77{,}760$ & $0$ & $0$ ($0$) & $70{,}800$ / $0$ \\
+$6$ & $(2,2,2,3,3,3)$ & $1{,}531{,}272$ & $30{,}014$ & $75{,}168$ & $0$ & $0$ ($0$) & $45{,}360$ / $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig1_rigidity_transition.pdf}
+  \caption{(a)~Percentage and count of strictly non-$\F_{16}$-linear compatible $3$-row-block pairs in $\GL(2, \F_4)$ across all four canonical $d$-tuples at $m = 5$ ($[[9, 1, 5]]_4$) and all four directly enumerated canonical $d$-tuples at $m = 6$ ($[[10, 2, 5]]_4$), showing complete collapse to $0.0\%$ across all $305{,}856$ compatible $m = 6$ pairs (and $0$ antilinear pairs in $\GammaL(2, \F_4)$). (b)~Per-length comparison of $\F_{16}$-linearity rigidity between classical $\F_4$-linear MDS codes~\cite{ball2023} and trace-symplectic self-orthogonal $\F_4$-linear MDS codes (Theorem~\ref{thm:10_2_5} and Proposition~\ref{prop:pg5}), highlighting the non-monotonic $k = 3$ pattern ($n = 8$ non-$\F_{16}$, $n = 9$ rigid, $n = 10$ twenty non-$\F_{16}$ classes, $n \ge 11$ rigid) and $k = 4$ symplectic rigidity for all $n \ge 10$ (vacuous at $n = 10$ and $12 \le n \le 16$, where no symplectic code exists). For classical $k = 4$ codes the squares at $n \ge 12$ are deduced from Theorem~14, Table~5, and the reported non-lifting computation of~\cite{ball2023}, the marker at $n = 9$ comes from the non-$\F_{16}$-linear $[[9, 1, 5]]_4$ stabilizers of this paper, and $n \in \{8, 10, 11\}$ are open.}
+  \label{fig:rigidity}
+\end{figure}
+
+As summarized in Table~\ref{tab:f4_rigidity} and Figure~\ref{fig:rigidity}, every surviving pair $(U, V)$ across all four $m = 5$ and all four $m = 6$ canonical $d$-tuples is tested for pairwise commutativity of the left-normalization-invariant matrix set $\{U_0^{-1} U_j,\, V_0^{-1} V_j : 0 \le j < m\} \subset \GL(2, \F_4)$. Because any non-field commutative $\F_4$-subalgebra of $\mathrm{M}_2(\F_4)$ (isomorphic to $\F_4 \times \F_4$ or $\F_4[\epsilon]/(\epsilon^2)$) contains at most $3$ matrices with pairwise invertible differences, whereas each row has $m \ge 5$ pairwise-invertible-difference blocks, pairwise commutativity of $\{U_0^{-1} U_j, V_0^{-1} V_j\}$ holds if and only if all $U_0^{-1} U_j$ and $V_0^{-1} V_j$ lie inside a common $\F_{16}$-subfield of $\mathrm{M}_2(\F_4)$ (making the $3$-row-block code $\GL(2, \F_4)^n$-equivalent to an $\F_{16}$-linear code). This test reveals a sharp discontinuity: at $m = 5$, between $31.0\%$ and $55.0\%$ of compatible pairs are strictly non-$\F_{16}$-linear, and $1{,}536$ of the normalized $[[9, 1, 5]]_4$ solutions are strictly non-$\F_{16}$-linear (a count of normal forms summed over the four tuples, not of equivalence classes; an explicit non-commuting witness is verified in the test suite); at $m = 6$, all $305{,}856$ surviving pairs across all four canonical $d$-tuples ($77{,}760 + 75{,}168 + 77{,}760 + 75{,}168$) are $\F_{16}$-linear, and all $199{,}920$ antilinear-containing Row-1 candidates in $\GammaL(2, \F_4)$ have zero compatible partners, giving zero $[[10, 2, 5]]_4$ solutions across all $6{,}530{,}064$ rows. Notice in Table~\ref{tab:f4_rigidity} that pairs of $d$-tuples sharing the same $(m + 1)$-weight multiset $(1;\, d_0, \dots, d_{m-1})$ up to $\F_4^*$-scaling and $\sigma$---namely $(1^3, 2^2)$ with $(1, 2^4)$ at $m = 5$, and $(1^4, 2, 3)$ with $(2^5, 3)$ and $(1^2, 2^3, 3)$ with $(2^3, 3^3)$ at $m = 6$---necessarily agree in every $\F_4$-linear column, yet differ in the $\GammaL_2$ column because exchanging the systematic information coordinate with a parity coordinate preserves $\F_4$-linearity but is not a symmetry of the $\GammaL(2, \F_4)$-block systematic class. Note that each compatible pair $(I_2, U, V)$ at $m = 6$ is itself a length-$9$, $k = 3$ symplectic MDS subcode; thus, for $k = 3$, symplectic self-orthogonality lowers the onset of $\F_{16}$-linearity from the classical threshold $n \ge 12$ of~\cite[Table~5]{ball2023} down to $n = 9$ (non-monotonically, with $20$ non-$\F_{16}$-linear classes reappearing at $n = 10$ before all codes are $\F_{16}$-linear for $n \ge 11$; Proposition~\ref{prop:pg5}). For $k = 4$, every symplectic code of length $n \ge 10$ is $\F_{16}$-linear, a statement that is vacuous at $n = 10$ and $12 \le n \le 16$ because no symplectic code exists there.
+
+\section{Existence of \texorpdfstring{$\F_{16}$}{F\_16}- and \texorpdfstring{$\F_4$}{F\_4}-Linear Codes for \texorpdfstring{$d \ge 5$}{d >= 5} and \texorpdfstring{$9 \le n \le 17$}{9 <= n <= 17}}\label{sec:classification}
+
+Combining the sporadic construction of Section~\ref{sec:11_3_5}, the $m = 6$ refutation of Section~\ref{sec:10_2_5}, exhaustive tower closures at $m = 7$ and $m = 8$, an independent projective-arc verification in $\PG(3, 16)$ for $n \ge 13$, an independent $\PG(5, 4)$ line-arc classification and symplectic lifting theorem for $n \in \{8, 9, 10, 11\}$, the exact GRS Hermitian nullspace spectrum on the $17$-point normal rational curve, the classification and linearity theorem for additive MDS codes of Ball, Gamboa, and Lavrauw~\cite{ball2023}, and Lemma~\ref{lem:bridge} settles existence for all $\F_{16}$-linear and all $\F_4$-linear ququart QMDS codes with $d \ge 5$ and $9 \le n \le 17$.
+
+\begin{theorem}[Existence of $\F_{16}$-linear and $\F_4$-linear ququart QMDS codes for $d \ge 5$, $9 \le n \le 17$]\label{thm:classification}
+Among all $29$ Singleton-admissible ququart QMDS parameters $[[n, n - 2d + 2, d]]_4$ with $5 \le d \le 9$ and $9 \le n \le 17$:
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item Over $\F_{16}$ (GRS and non-GRS combined) and over $\F_4$ (trace-symplectic self-orthogonal), a ququart QMDS stabilizer code exists if and only if $(n, k, d) \in \{(9, 1, 5), (10, 0, 6), (11, 3, 5), (17, 9, 5)\}$.
+\item In particular, no $\F_{16}$-linear or $\F_4$-linear code exists for any of the nineteen remaining shadow-feasible parameters: $[[10, 2, 5]]_4$, the $m = 7, d \ge 6$ tower ($[[12, 2, 6]]_4$, $[[13, 1, 7]]_4$, $\AME(14, 4) = [[14, 0, 8]]_4$), or the fifteen cells with $m = n - d + 1 \in \{8, 9, 10, 11, 12\}$:
+  \begin{align*}
+    &[[12, 4, 5]]_4,\ [[13, 3, 6]]_4,\ [[13, 5, 5]]_4,\ [[14, 4, 6]]_4,\ [[15, 3, 7]]_4,\ [[16, 2, 8]]_4,\ [[17, 1, 9]]_4,\\
+    &[[14, 6, 5]]_4,\ [[15, 5, 6]]_4,\ [[16, 4, 7]]_4,\ [[15, 7, 5]]_4,\ [[16, 6, 6]]_4,\ [[17, 5, 7]]_4,\ [[16, 8, 5]]_4,\ [[17, 7, 6]]_4.
+  \end{align*}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{fig2_q4_qmds_map.pdf}
+  \caption{Complete $(n, d)$ landscape of all $29$ Singleton-admissible ququart QMDS cells ($5 \le d \le 9$, $9 \le n \le 17$) for $\F_{16}$-linear and $\F_4$-linear codes. Dashed diagonals indicate constant $m = n - d + 1$ puncturing towers. Six cells are ruled out by Rains / Huber--Grassl shadow bounds~\cite{rains1999shadow,huber_grassl2020}, three were previously known~\cite{grassl2015,ball2021}, $[[11, 3, 5]]_4$ is constructed in Theorem~\ref{thm:11_3_5} (unique among $\F_{16}$- and $\F_4$-linear codes; it raises the $[[11, 3]]_4$ entry of~\cite{grassl_codetables} to $5$, and the entries $[[11, 2]]_4$ and $[[12, 3]]_4$ follow by standard propagation rules), and all nineteen remaining shadow-feasible cells (including $\AME(14, 4)$) are ruled out for both $\F_{16}$-linear and $\F_4$-linear codes.}
+  \label{fig:qmds_map}
+\end{figure}
+
+\subsection{Non-GRS Nonexistence at \texorpdfstring{$m = 7$}{m = 7} (\texorpdfstring{$\AME(14, 4)$}{AME(14, 4)} Tower) and \texorpdfstring{$m = 8$}{m = 8}}\label{sec:m7_m8}
+
+For $m = 7$ and $k = 5$ ($[[12, 2, 6]]_4$, which by puncturing governs $[[13, 1, 7]]_4$ and $\AME(14, 4) = [[14, 0, 8]]_4$), I establish nonexistence by two independent routes. First, by Theorem~\ref{thm:11_3_5}(3) (Hermitian-isometric uniqueness of $G_{11}$ via the rank-$10$ Hermitian-weight system~\eqref{eq:herm_wt}) and the MDS information-set property, shortening any Hermitian self-orthogonal $[12, 5, 8]_{16}$ MDS code at one coordinate yields a Hermitian-isometric copy of $G_{11}$ extended by a fifth systematic row $[0, 0, 0, 0, 1 \mid a_1, \dots, a_7]$. Encoding the existence of such a fifth row $a \in (\F_{16}^*)^7$ directly as a pure algebraic CNF (enforcing only Hermitian norm~$1$, orthogonality to all four rows of $G_{11}$, and order-$2$ and order-$3$ MDS minors via exact $2 \times 2$ cofactors, without invoking $4 \times 4$ or $5 \times 5$ minors) yields $391$ variables and $48{,}388$ clauses that \texttt{CaDiCaL} refutes and both \texttt{lrat-check} and the formally verified checker \texttt{cake\_lpr}~\cite{tan2021} verify in $0.13\text{ s}$ ($618.7\text{ KB}$ LRAT proof; validated SAT on the positive control extending $[[9, 1, 5]]_4$ to $\AME(10, 4)$ in $0.05\text{ s}$). Independently, the standalone pure-Python script \nolinkurl{scripts/verify_f16_direct.py} verifies this directly by enumerating the entire $3$-dimensional Hermitian nullspace of $A_{11}$ ($16^3 = 4{,}096$ vectors): $2{,}625$ have full weight~$7$, $695$ also satisfy norm sum~$1$, and every one of them already fails an order-$2$ MDS minor against the four rows of $A_{11}$. Second, as an independent end-to-end check not relying on the uniqueness classification, the C compatibility-graph solver encodes all six canonical $r_0$ cases of $(m, k) = (7, 5)$ into DIMACS CNF and verifies all six UNSAT via \texttt{CaDiCaL} and \texttt{lrat-check} (validated $4/4$ SAT on the satisfiable control $\AME(10, 4)$ at $m = 5, k = 5$).
+
+For $m = 8$ and $k = 4$ ($[[12, 4, 5]]_4$, governing $[[13, 3, 6]]_4$ by puncturing), modulo $U_5^8$, $\Sym_8$, and $\sigma$, Row~0 lies in one of six canonical orbits, permuted to smallest-equal-block-first form as $(4, 2^7)$, $(2, 4, 1^6)$, $(4^3, 2^5)$, $(4, 1^2, 2^5)$, $(4, 2^3, 1^4)$, and $(1^2, 2^3, 4^3)$. All six cases are refuted end-to-end without trusting any C pre-filter via a two-level direct algebraic Cube-and-Conquer \texttt{lrat-check} framework (corroborating both the exhaustive C compatibility-graph search, in which no canonical Row-1 candidate has two mutually compatible neighbors in any of the six cases, and a simultaneous $2$-row direct Cube-and-Conquer proof under the order-$3$-with-$r_0$ relaxation on $r_0 = (4, 2^7)$ across $160/160$ cubes, $6{,}875.6\text{ MB}$ transient LRAT). At Level~1, for each canonical $r_0$, a completeness formula $F_{\mathrm{cover},1}(r_0)$ verified by both \texttt{lrat-check} and \texttt{cake\_lpr}~\cite{tan2021} confirms the exact Row-1 cube list $\{C_1, \dots, C_T\}$ modulo the symmetry breaks of Section~\ref{sec:10_2_5_cnc}. On the two cases where column~$1$ is a singleton after fixing column~$0$ ($r_0 = (2, 4, 1^6)$ and $r_0 = (1^2, 2^3, 4^3)$), applying entrywise $\F_4$-conjugation $x \mapsto x^4$, parity column scaling $\gamma_j := r_{0,j}^{-3} \in U_5$ (restoring $r_{0,j}^4 \gamma_j = r_{0,j}$), row scaling of Rows~$1\text{--}3$ by $\lambda \in U_5$ with $e_5(\lambda) \equiv -2 e_5(r_{0,0}) \pmod 5$ (compensated by $\lambda^{-1}$ on systematic columns~$1\text{--}3$), and within-block re-sorting acts on every row $r \in \{1, 2, 3\}$ via
+\begin{equation}\label{eq:conj_inv}
+  u'_{r,j} = \lambda u_{r,j}^4 \;\Longrightarrow\;
+  e_3(u'_{r,j}) = e_3(u_{r,j}), \quad
+  e_5(A'_{r,0}) = 0, \quad
+  e_5(u'_{1,1}) \equiv -e_5(u_{1,1}) - 2 e_5(r_{0,0}) \pmod 5,
+\end{equation}
+preserving $r_0$, $u_{1,0}$, and all $e_3(u_{1,j})$ while acting on $e_5(u_{1,1})$ as an exact involution $\tau$, soundly restricting $e_5(u_{1,1})$ to $\{0, 1, 4\}$ on $(2, 4, 1^6)$ and $\{0, 1, 2\}$ on $(1^2, 2^3, 4^3)$ ($T = 160 + 640 + 1{,}654 + 3{,}384 + 5{,}640 + 8{,}052 = 19{,}530$ cubes total). At Level~2, for each cube $C_i$, the exact $1$-unknown-row algebraic CNF $F_{\mathrm{cover},2}(r_0, C_i)$ ($244$ variables, $10{,}684\text{--}10{,}690$ clauses) encodes $\sum_j N(A_{2,j}) = 1$, $e_5(A_{2,0}) = 0$, the bijective $2 \times 2$ $\F_{16}$ reduced row-echelon form of $\langle r_0, A_2 \rangle_H = \langle A_1, A_2 \rangle_H = 0$, and all $\binom{8}{2}$ order-$2$ and $\binom{8}{3}$ order-$3$ MDS minors, conjoined with blocking clauses for all candidate solutions $\{D_1, \dots, D_s\}$ proposed by an untrusted helper ($\sum s = 11{,}638$, $\max s = 6$). Every one of the $19{,}530$ formulas $F_{\mathrm{cover},2}(r_0, C_i)$ is refuted by \texttt{CaDiCaL} and proof-checked by \texttt{lrat-check} ($152.22\text{ GB}$ decimal transient LRAT verified on the fly in $24.0\text{ min}$ across $6$ cores), removing the helper from the TCB. Because Rows~$2$ and~$3$ can be independently $U_5$-normalized to $e_5(A_{r,0}) = 0$ and must be distinct elements of $\{D_1, \dots, D_s\}$, exact pure-Python checking of all $5{,}187$ unordered pairs $(D_a, D_b)$ ($1 \le a < b \le s$) confirms zero $4$-row extensions. As satisfiable controls on the identical two-level solver, all $4/4$ canonical cases of $m = 5, k = 4$ (including conjugation-broken $(2, 2, 1^3)$ with $69$ cubes and $633$ verified witnesses) and $m = 7, k = 4$, $r_0 = (1^7)$ ($56$ cubes, $48$ verified $G_{11}$ witnesses) pass every \texttt{lrat-check} proof and decode verified $4$-row codes.
+
+\subsection{Independent \texorpdfstring{$\PG(2, 16) \to \PG(3, 16)$}{PG(2, 16) to PG(3, 16)} Arc Classification for \texorpdfstring{$n \ge 13$}{n >= 13}}\label{sec:pg3}
+
+For $m \in \{9, 10, 11, 12\}$ ($13 \le n \le 16$ at $k = 4$), large arcs in $\PG(3, 16)$ have been studied extensively in finite geometry: Casse~\cite{casse1969} established that the maximum size of an arc in $\PG(3, q)$ is $m(3, q) = q + 1$ for even $q > 4$ (ruling out $18$-arcs in $\PG(3, 16)$), Casse and Glynn~\cite{casse1982} characterized $17$-arcs, Storme and Thas~\cite{storme1993} and Hirschfeld and Storme~\cite{hirschfeld1998} established extendability bounds to twisted cubics, and K\'eri~\cite{keri2006} classified $n$-arcs and complete $n$-arcs across $\PG(r, q)$ including $\PG(2, 16)$ and $\PG(3, 16)$. To keep the $\F_{16}$-linear proof chain self-contained and directly machine-reproducible without importing external arc tables, I give an independent computational verification of the $n \ge 13$ classification in $\PG(3, 16)$.
+
+\begin{proposition}[Complete $n$-arc classification in $\PG(3, 16)$ for $n \ge 13$, corroborating~\cite{casse1969,casse1982,keri2006}]\label{prop:pg3}
+Every $n$-arc in $\PG(3, 16)$ with $n \ge 13$ is projectively equivalent to a subset of the $17$-point twisted cubic (hence defines a GRS $[n, 4, n-3]_{16}$ code), and no $18$-arc exists in $\PG(3, 16)$.
+\end{proposition}
+\begin{proof}
+Projecting any $n$-arc $\mathcal{K} \subset \PG(3, 16)$ from one of its points $P \in \mathcal{K}$ onto a complementary plane $\PG(2, 16)$ yields an $(n - 1)$-arc $\pi_P(\mathcal{K} \setminus \{P\}) \subset \PG(2, 16)$. Conversely, any $(n - 1)$-arc $\mathcal{A} = \{Q_1, \dots, Q_{n-1}\} \subset \PG(2, 16)$ lifts to an $n$-arc in $\PG(3, 16)$ containing $P = (0, 0, 0, 1)$ by assigning heights $z_i \in \F_{16}$ ($Q_i \mapsto (Q_i, z_i)$) such that no four lifted points are coplanar; normalizing three fixed frame points to height $0$ and a fourth point to height $1$ reduces lifting to a fast exact backtracking search over $z_5, \dots, z_{n-1} \in \F_{16}$.
+
+Every $(n - 1)$-arc in $\PG(2, 16)$ ($n - 1 \ge 12$) extends to a complete $k$-arc in $\PG(2, 16)$ with $k \in \{12, 13, 14, 15, 16, 17, 18\}$. Fixing the standard projective frame $\{(1,0,0), (0,1,0), (0,0,1), (1,1,1)\}$ and breaking the $\Sym_4 \times \mathrm{Gal}(\F_{16}/\F_2)$ stabilizer ($|G_{96}| = 96$) on the fifth and sixth points, an exact C bitset search enumerates every complete $k$-arc in $\PG(2, 16)$ for $12 \le k \le 18$ (Table~\ref{tab:pg2_pg3}). Consistent with Lunelli--Sce~\cite{lunelli1958}, Hall~\cite{hall1975}, O'Keefe--Penttila~\cite{okeefe1991}, and K\'eri~\cite{keri2006}, the $92$ complete $18$-arcs (hyperovals) split into $4$ representatives of the regular hyperoval (conic plus nucleus, expanding to $18$ hyperovals on the frame) and $88$ representatives of the unique irregular Lunelli--Sce hyperoval (expanding to $2{,}040$), while there are zero complete $k$-arcs for $k \in \{14, 15, 16, 17\}$, $32$ complete $13$-arcs, and $2{,}784$ complete $12$-arcs. (Note that $2{,}784$ counts framed \emph{complete} $12$-arcs modulo $G_{96}$, a distinct object from the $159$ $\PGammaL(3, 16)$-inequivalent, not necessarily complete, $12$-arcs in $\PG(2, 16)$ tabulated in~\cite[Table~5]{ball2023}.)
+
+\begin{table}[t]
+\centering
+\caption{Independent complete $k$-arc enumeration in $\PG(2, 16)$ (on the fixed $4$-frame modulo $G_{96}$) and exhaustive lifting to $n$-arcs in $\PG(3, 16)$ for $n \in \{13, 14, 18\}$.}
+\label{tab:pg2_pg3}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Planar source in $\PG(2, 16)$ & Complete arcs & Sub-arcs tested & $\PG(3, 16)$ lifts & Non-GRS lifts \\
+\midrule
+Complete $k$-arcs, $k \in \{14,15,16,17\}$ & $0$ & $0$ & $0$ & $0$ \\
+Complete $12$-arcs ($n = 13$ lift) & $2{,}784$ & $2{,}784$ & $0$ & $0$ \\
+Complete $13$-arcs ($n = 14$ direct) & $32$ & $32$ & $0$ & $0$ \\
+Complete $13$-arcs ($12$-subsets, $n = 13$) & $32$ & $416$ & $0$ & $0$ \\
+Non-regular hyperovals ($12$-subsets, $n = 13$) & $88$ & $88 \times 18{,}564$ & $0$ & $0$ \\
+Regular hyperoval ($13$-subsets, $n = 14$) & $4$ (1 class) & $\binom{18}{13} = 8{,}568$ & $9{,}520$ & $0$ \\
+Regular hyperoval ($12$-subsets, $n = 13$) & $4$ (1 class) & $\binom{18}{12} = 18{,}564$ & $30{,}940$ & $0$ \\
+Regular hyperoval ($17$-subsets, $n = 18$) & $4$ (1 class) & $18$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Exhaustive lifting of every $12$-subset of every complete $12$-arc, complete $13$-arc, and all $88$ non-regular hyperoval representatives yields identically zero lifts to $13$-arcs in $\PG(3, 16)$. On the regular hyperoval $\mathcal{H}_{\mathrm{reg}} = \mathcal{C} \cup \{N\}$ (the $17$-point conic $\mathcal{C}$ plus its nucleus $N$), consider any $(n - 1)$-subset $\mathcal{A} \subset \mathcal{C}$ with $n \in \{13, 14\}$ ($\binom{17}{n-1}$ subsets) and any choice of missing tangent point $T \in \mathcal{C} \setminus \mathcal{A}$ ($17 - (n - 1) = 18 - n$ choices). Mapping $T \mapsto (0, 0, 1)$ by a projectivity preserving $\mathcal{C}$ places $\mathcal{A} \subset \{(1, t, t^2) : t \in \F_{16}\}$, on which the unique cubic polynomial $z(t) := \prod_{i=1}^3 (t - t_i) / \prod_{i=1}^3 (t_4 - t_i)$ (nonzero cubic term because $t_1, \dots, t_4$ are distinct) lifts $\mathcal{A}$ to a subset of a $17$-point twisted cubic through $P = (0, 0, 0, 1)$ with heights $(0, 0, 0, 1)$ on $Q_1, \dots, Q_4$. Distinct choices $T \ne T'$ yield distinct normalized lifts on $\mathcal{A}$, because two twisted cubics sharing $P$ and $n - 1 \ge 12 > 6$ points coincide identically and thus share the same tangent point at $P$. Hence the $\binom{17}{n-1}$ subsets of $\mathcal{C}$ generate at least $(18 - n)\binom{17}{n-1}$ distinct GRS (twisted-cubic) lifts: $5\binom{17}{12} = 30{,}940$ for $n = 13$ and $4\binom{17}{13} = 9{,}520$ for $n = 14$. Because exhaustive lifting across all $\binom{18}{12}$ and $\binom{18}{13}$ subsets of $\mathcal{H}_{\mathrm{reg}}$ finds \emph{exact equality} ($30{,}940$ and $9{,}520$ lifts total; independently cross-checked to have Schur-square dimension $7$ and zero Hermitian self-orthogonal codes), every lift lies on a twisted cubic. Finally, all $18$ seventeen-subsets of $\mathcal{H}_{\mathrm{reg}}$ admit zero lifts, ruling out $18$-arcs. Because any $n$-arc with $n \ge 14$ restricts to a $13$-arc, every $n$-arc in $\PG(3, 16)$ with $n \ge 13$ is GRS.
+\end{proof}
+
+\subsection{\texorpdfstring{$\PG(5, 4)$}{PG(5, 4)} Line-Arc Classification and \texorpdfstring{$\F_4$}{F\_4}-Linear Closure of the \texorpdfstring{$m = 7$}{m = 7} Tower}\label{sec:pg5}
+
+Because the classification of Ball, Gamboa, and Lavrauw~\cite{ball2023} yields $\F_{16}$-linearity for $k = 4$ only at lengths $n \ge 12$ (they report that they were unable to test whether any of the $203$ additive non-linear $(10, 16^3, 8)_{16}$ codes lift to $(11, 16^4, 8)_{16}$), closing the $m = 7$ tower ($[[11, 3, 5]]_4$, $[[12, 2, 6]]_4$, $[[13, 1, 7]]_4$, $\AME(14, 4)$) over all $\F_4$-linear codes requires classifying all trace-symplectic self-orthogonal $\F_4$-linear $(10, 16^3, 8)_{16}$ codes and testing their symplectic lifts.
+
+\begin{proposition}[$\PG(5, 4)$ line-arc symplectic classification and $m = 7$ $\F_4$-linear rigidity]\label{prop:pg5}
+Among all $\F_4$-linear trace-symplectic self-orthogonal $(n, 16^3, n - 2)_{16}$ MDS codes ($n$-arcs of lines in $\PG(5, 4)$):
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item Strictly non-$\F_{16}$-linear codes exist at $n = 8$ and $n = 10$ (exactly $20$ of the $203$ classical non-linear $\PGammaL(6, 4)$-classes of $(10, 16^3, 8)_{16}$ codes, giving strictly non-$\F_{16}$-linear $\F_4$-linear $[[10, 4, 4]]_4$ codes), whereas zero strictly non-$\F_{16}$-linear symplectic codes exist at $n = 9$ and at $n = 11$ (out of the unique classical non-linear $(11, 16^3, 9)_{16}$ class).
+\item Zero strictly non-$\F_{16}$-linear symplectic $(10, 16^3, 8)_{16}$ codes lift to a trace-symplectic self-orthogonal $\F_4$-linear $[[11, 3, 5]]_4$ code (not a single projective coset in $\PG(S_3^\perp / S_3)$ attains ququart distance $\ge 7$ from $S_3$).
+\item Consequently, every trace-symplectic $\F_4$-linear $[[11, 3, 5]]_4$ code is local-Clifford equivalent to $G_{11}$, and no $\F_4$-linear $[[12, 2, 6]]_4$, $[[13, 1, 7]]_4$, or $\AME(14, 4)$ code exists.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Any $\F_4$-linear $(n, 16^3, n - 2)_{16}$ MDS generator $G \in \F_4^{6 \times 2n}$ defines $n$ lines $L_1, \dots, L_n \subset \PG(5, 4)$ with every three spanning $\PG(5, 4)$. Applying $\GL(6, 4)$ on the left and $\GL(2, 4)^n$ on the right normalizes the first four lines uniquely to $L_1 = (I_2, 0, 0)^\top$, $L_2 = (0, I_2, 0)^\top$, $L_3 = (0, 0, I_2)^\top$, $L_4 = (I_2, I_2, I_2)^\top$, and every remaining line to $L_j = (I_2, A_j, B_j)^\top$ with $A_j, B_j \in \GL(2, \F_4)$ satisfying $\det(A_j + I_2), \det(B_j + I_2), \det(A_j + B_j) \ne 0$ ($10{,}372$ candidate lines). The $4$-frame stabilizer $G_{2880} = \Sym_4 \times (\PGL(2, \F_4) \rtimes \langle \sigma \rangle)$ (order $2{,}880$) partitions these $10{,}372$ lines into exactly $18$ orbits for $L_5$. Within $H := \mathrm{Stab}_{G_{2880}}(L_5)$, mapping the $H$-minimal element of $\{L_6, \dots, L_n\}$ to $L_6$ restricts $L_6$ to $7{,}781$ canonical $H$-orbit minima across all $18$ orbits and restricts $L_7, \dots, L_n$ to lines $x > L_6$ with $\min_{h \in H} h(x) \ge L_6$.
+
+An $n$-arc $[L_1 \mid \dots \mid L_n]$ is $\GL(2, \F_4)^n$-equivalent to an $\F_{16}$-linear $[n, 3, n-2]_{16}$ code if and only if all $A_j, B_j$ ($j \ge 5$) lie in a common $\F_{16}$-field subalgebra of $\mathrm{M}_2(\F_4)$ (there are exactly $6$ such subalgebras). Moreover, by $\F_4$-linearity and $M J_2 M^\top = (\det M) J_2$, the code $[L_1 \mid \dots \mid L_n]$ is $\GL(2, \F_4)^n$-equivalent to a trace-symplectic self-orthogonal code if and only if there exists a full-support weight vector $\mathbf{w} = (w_1, \dots, w_n) \in (\F_4^*)^n$ satisfying $\sum_{j=1}^n w_j L_j J_2 L_j^\top = 0$, which reduces identically to the $12 \times (n - 3)$ $\F_4$-linear system
+\begin{equation}\label{eq:pg5_symp}
+  \sum_{j=4}^n w_j A_j = 0, \qquad \sum_{j=4}^n w_j B_j = 0, \qquad \sum_{j=4}^n w_j A_j J_2 B_j^\top = 0,
+\end{equation}
+with $A_4 = B_4 = I_2$ and $w_1 = \sum_{j=4}^n w_j$, $w_2 = \sum_{j=4}^n w_j \det(A_j)$, $w_3 = \sum_{j=4}^n w_j \det(B_j)$ all nonzero. Exhaustive C bitset search across all $18$ orbits ($2.7\text{ s}$ total, Table~\ref{tab:pg5}) establishes part~(1). Canonicalizing all $88{,}527$ raw non-$\F_{16}$-linear $10$-arcs and all $32$ raw non-$\F_{16}$-linear $11$-arcs via \texttt{nauty}~\cite{mckay2014} independently reproduces the classical counts of~\cite[Table~5]{ball2023}: $203$ $\PGammaL(6, 4)$-classes at $n = 10$ (of which $20$ admit a solution to~\eqref{eq:pg5_symp}) and $1$ class at $n = 11$ (admitting zero solutions to~\eqref{eq:pg5_symp}).
+
+\begin{table}[t]
+\centering
+\caption{Self-contained exhaustive $\PG(5, 4)$ line-arc enumeration ($k = 3$, modulo $G_{2880}$ and $H$-orbit minima on $L_6$) with exact symplectic-weight filtering~\eqref{eq:pg5_symp} and symplectic lifting to $k = 4$.}
+\label{tab:pg5}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & Total $n$-arcs & Non-$\F_{16}$ raw & BGL classes & $\F_{16}$ symp & Non-$\F_{16}$ symp (classes) & Symplectic lifts to $k = 4$ \\
+\midrule
+$8$ & $4{,}138{,}827$ & $3{,}961{,}009$ & --- & $2{,}657$ & $1{,}213$ (---) & Exists ($[[9, 1, 5]]_4$) \\
+$9$ & $1{,}708{,}692$ & $753{,}680$ & --- & $12{,}414$ & $0$ ($0$) & $0$ (confirms Thm.~\ref{thm:10_2_5}) \\
+$10$ & $1{,}558{,}084$ & $88{,}527$ & $203$ & $174{,}549$ & $4{,}253$ ($20$) & $0$ ($4{,}657$ weights, $\max |P| = 0$) \\
+$11$ & $658{,}837$ & $32$ & $1$ & --- & $0$ ($0$) & $0$ (rigid at $k = 3$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For~(2), given any trace-symplectic self-orthogonal $\F_4$-linear $(10, 16^3, 8)_{16}$ code $S_3 = [I_6 \mid M_3]$ (realized uniquely up to local-Clifford $\SL(2, \F_4)^{10}$ isometry by scaling column $j$ by $\diag(w_j, 1)$), any trace-symplectic $\F_4$-linear $[[11, 3, 5]]_4$ code $S_4$ whose shortening at coordinate $11$ is $S_3$ has the systematic form $G_{S_4} = \bigl(\begin{smallmatrix} I_6 & M_3 & 0 \\ 0 & V & I_2 \end{smallmatrix}\bigr)$, where $V = (v_1, v_2)^\top$ spans a $2$-dimensional $\F_4$-subspace of the $8$-dimensional quotient $Q := \{v \in \F_4^{14} : M_3 J_{14} v^\top = 0\} \cong S_3^\perp / S_3$ with $\langle v_1, v_2 \rangle = 1$ and $\operatorname{dist}_{\mathrm{ququart}}(v, S_3) \ge 7$ for every nonzero $v \in \langle v_1, v_2 \rangle$. Let $P \subset \PG(Q)$ be the set of all projective points $[v] \in \PG(Q)$ ($|\PG(Q)| = (4^8 - 1)/3 = 21{,}845$) satisfying $\operatorname{dist}(v, S_3) \ge 7$. Validating the C coset enumerator on shortened $G_{11}$ yields $|P| = 5$ and $10$ verified $[[11, 3, 5]]_4$ lifts (all $330$ four-ququart ranks equal $8$), and on a shortened strictly non-$\F_{16}$-linear $[[9, 1, 5]]_4$ witness ($n = 8, \dim_{\F_4} Q = 4$) yields $|P| = 10$ and $20$ verified lifts. Running the exact same enumerator across all $4{,}253$ raw non-$\F_{16}$-linear symplectic $10$-arcs and all $4{,}657$ of their projective weight vectors $\mathbf{w}$ ($w_4 = 1$, which is lossless since scaling $\mathbf{w} \mapsto c\mathbf{w}$ with $c = \mu^2 \in \F_4^*$ preserves $\Sp(2, \F_4)^{10}$-equivalence via global scaling by $\mu^{-1}$ and $\diag(\mu, \mu^{-1}) \in \SL(2, \F_4)$; $4{,}657 \times 21{,}845 = 101{,}732{,}165$ projective cosets tested in $2.72\text{ s}$) yields $\max |P| = 0$ and zero lifts.
+
+For~(3), shortening any trace-symplectic $\F_4$-linear $[[11, 3, 5]]_4$ code $S_4$ at any coordinate $i \in \{1, \dots, 11\}$ yields a trace-symplectic $\F_4$-linear $(10, 16^3, 8)_{16}$ code $S_4^{(i)}$ that lifts to $S_4$. By part~(2), every one of these $11$ shortenings must be $\F_{16}$-linear. Recall Ball, Gamboa, and Lavrauw~\cite[Theorem~14 (preprint-version numbering)]{ball2023}: if $n \ge q + k \ge q + 3$ and $k + 1$ of the projections (single-coordinate shortenings) of an $\F_q$-linear $(n, q^{2k}, n - k + 1)_{q^2}$ additive MDS code are linear over $\F_{q^2}$, then the code is linear over $\F_{q^2}$. Here linearity is meant in the geometric sense of their Theorem~13: the corresponding arc of lines of $\PG(2k - 1, q)$ is contained in a Desarguesian spread, which holds if and only if the code is $\GL(2, \F_q)^n$-equivalent to an $\F_{q^2}$-linear code. Applying this with $q = 4$, $k = 4$, and $n = 11 \ge 4 + 4 = 8$ (all $11 \ge 5$ shortenings being $\F_{16}$-linear in this sense) implies that $S_4$ is $\GL(2, \F_4)^{11}$-equivalent to an $\F_{16}$-linear $[11, 4, 8]_{16}$ code $C$. By Lemma~\ref{lem:bridge} and Theorem~\ref{thm:11_3_5}(3), up to coordinate permutation and $\mathrm{Gal}(\F_{16}/\F_2)$ (which embeds into $\GammaSp(2, \F_4) = \Sp(2, \F_4) \rtimes \langle \sigma_{\F_4} \rangle$ because $\alpha^2 = \omega + \alpha$ gives $\sigma_{\F_{16}}(X, Z) = (X^2, Z^2)\bigl(\begin{smallmatrix}1&0\\\omega&1\end{smallmatrix}\bigr)$ of determinant~$1$), $S_4$ maps via $(A_1, \dots, A_{11}) \in \GL(2, \F_4)^{11}$ to $G_{11} \diag(d_1, \dots, d_{11})$ with weights $w'_j := (\det A_j)^{-1} N(d_j)$ solving the rank-$10$ system~\eqref{eq:herm_wt}; hence $w'_j = c \in \F_4^*$ is constant. Picking $\lambda \in \F_{16}^*$ with $N(\lambda) = c^{-1}$, multiplication by $\lambda d_j$ on $\F_{16} \cong \F_4^2$ has $\F_4$-determinant $N(\lambda d_j) = \det(A_j)$, so each coordinate transition matrix lies in $\SL(2, \F_4) = \Sp(2, \F_4)$, establishing local-Clifford uniqueness of $G_{11}$ among $\F_4$-linear codes. Finally, for any trace-symplectic $\F_4$-linear $[[12, 2, 6]]_4$ code $S_5$, shortening at coordinate~$12$ yields an $\F_4$-linear $[[11, 3, 5]]_4$ code that is local-Clifford equivalent to $S_8$ (the $\F_4$-expansion of $G_{11}$), so deleting coordinate~$12$ from any row of $S_5 \setminus (S_8 \times \{0\})$ induces a projective coset $[v] \in \PG(S_8^\perp / S_8)$ with $\operatorname{dist}_{\mathrm{ququart}}(v, S_8) \ge 7$. Direct exhaustive enumeration over all $(4^6 - 1)/3 = 1{,}365$ projective cosets of the $6$-dimensional $\F_4$-quotient $S_8^\perp / S_8$ ($0.05\text{ s}$; validated on $[[9, 1, 5]]_4 \to \AME(10, 4)$ with $\dim_{\F_4} Q = 2$, $|P| = 5$, and $10$ verified lifts) shows that all $875$ full-weight-$7$ cosets are already eliminated by the $60$ single-row-block codewords of $S_8$ ($|P| = 0$, zero lifts; independently corroborated via~\cite[Theorem~14]{ball2023} at $(12, 5)$, Lemma~\ref{lem:bridge}, and Section~\ref{sec:m7_m8}). Because this coset check depends only on the additive ququart distance from $S_8$ in $S_8^\perp / S_8$ and never assumes $\F_4$-linearity of the extension, it establishes the stronger fact that no stabilizer $[[12, 2, 6]]_4$ code at all---even strictly $\F_2$-additive---can shorten to $S_8$. Puncturing invariance of $m = 7$ then rules out $\F_4$-linear $[[13, 1, 7]]_4$ and $\AME(14, 4)$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:classification}}\label{sec:proof_thm3}
+
+On the $17$-point normal rational curve $\mathcal{C}_{17} \subset \PG(k - 1, 16)$ (parameterized by $(1, t, \dots, t^{k-1})$ for $t \in \F_{16}$ together with $(0, \dots, 0, 1)$), a truncated GRS code of length $n \le 17$ is Hermitian self-orthogonal if and only if there exists a weight vector $\mathbf{w} \in \F_4^{17}$ of Hamming weight $n$ in the kernel of the Hermitian Gram system $H_{17}^{(k)} \mathbf{w} = 0$ over $\F_4$~\cite{ball2021,ball2022}. Direct exact $\F_4$-RREF computation confirms:
+\begin{itemize}[leftmargin=*,topsep=2pt,itemsep=1pt]
+\item For $k = 4$ ($d = 5$): $\rank_{\F_4}(H_{17}^{(4)}) = 16$ (nullity $1$), with a unique null vector $\mathbf{w}$ of full support $n = 17$ (yielding the known GRS $[[17, 9, 5]]_4$ code and ruling out all Hermitian GRS codes of length $n \le 16$).
+\item For $k \in \{5, 6, 7\}$ ($d \in \{6, 7, 8\}$): $\rank_{\F_4}(H_{17}^{(k)}) = 17$ (nullity $0$), ruling out Hermitian GRS codes at all lengths $n \le 17$.
+\end{itemize}
+Combining Proposition~\ref{prop:pg3} with the $k = 4$ nullspace spectrum rules out all $\F_{16}$-linear $[n, 4, n-3]_{16}$ Hermitian MDS codes for $n \in \{13, 14, 15, 16\}$, and puncturing (Section~\ref{sec:towers}) rules out their entire $d \ge 6$ towers ($m \in \{9, 10, 11, 12\}$). Together with Theorem~\ref{thm:11_3_5}, Theorem~\ref{thm:10_2_5}, Section~\ref{sec:m7_m8}, and the shadow bounds of~\cite{rains1999shadow,huber_grassl2020}, this establishes the $\F_{16}$-linear classification in Theorem~\ref{thm:classification}.
+
+Over $\F_4$, Theorem~\ref{thm:10_2_5} rules out $m = 6$ ($[[10, 2, 5]]_4$) and Proposition~\ref{prop:pg5}(3) rules out the entire $m = 7, d \ge 6$ tower ($[[12, 2, 6]]_4$, $[[13, 1, 7]]_4$, $\AME(14, 4)$). For $m \in \{8, 9, 10, 11, 12\}$, every trace-symplectic $\F_4$-linear $(n, 16^4, n - 3)_{16}$ MDS code with $n \ge 12$ is $\GL(2, \F_4)^n$-equivalent to an $\F_{16}$-linear $[n, 4, n-3]_{16}$ MDS code. This is not stated in~\cite{ball2023}, but it follows from results there: each single-coordinate shortening of such a code is a trace-symplectic $\F_4$-linear $(n - 1, 16^3, n - 3)_{16}$ MDS code; for $n \ge 13$ these have length at least $12$ and are $\F_{16}$-linear by~\cite[Table~5]{ball2023}; for $n = 12$ they have length $11$ and are $\F_{16}$-linear by Proposition~\ref{prop:pg5}(1) (alternatively, by the computation reported in~\cite{ball2023} that the unique non-linear $(11, 16^3, 9)_{16}$ code does not lift to length $12$); and Theorem~14 of~\cite{ball2023}, quoted in Section~\ref{sec:pg5}, then applies since $n \ge 8$. By Lemma~\ref{lem:bridge}, if any $\F_4$-linear $[[n, n - 8, 5]]_4$ code existed for $n \in \{12, 13, 14, 15, 16\}$, its stabilizer would rescale over $\F_{16}^*$ to a Hermitian self-orthogonal $\F_{16}$-linear $[n, 4, n-3]_{16}$ MDS code, contradicting the $\F_{16}$-linear classification. By puncturing invariance of $m = n - d + 1$, no $\F_4$-linear QMDS code exists anywhere in the $m \in \{8, 9, 10, 11, 12\}$ towers, completing the proof of Theorem~\ref{thm:classification}. Table~\ref{tab:classification} collects the complete tower-by-tower status.
+
+\begin{table}[!htbp]
+\centering
+\caption{Existence of $\F_{16}$-linear and $\F_4$-linear $q = 4$ quantum MDS codes by puncturing tower $m = n - d + 1$ ($d \ge 5$, $9 \le n \le 17$). CnC denotes direct Cube-and-Conquer SAT proof checking. All six shadow-infeasible cells ($S_0 < 0$) are noted in parentheses ($m = 6$: $[[11,1,6]]_4, [[12,0,7]]_4$; $m = 8$: $[[14,2,7]]_4, [[15,1,8]]_4, [[16,0,9]]_4$; $m = 10$: $[[17,3,8]]_4$).}
+\label{tab:classification}
+\footnotesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{@{}rlllll@{}}
+\toprule
+$m$ & $d = 5$ root & $d \ge 6$ tower ($n \le 17$) & $\F_{16}$-linear & $\F_4$-linear & $\F_2$-additive \\
+\midrule
+$5$ & $[[9,1,5]]_4$ & $\AME(10,4)$ & Exists (non-GRS) & Exists (incl.\ non-$\F_{16}$) & Exists \\
+$6$ & $[[10,2,5]]_4$ & ($[[11,1,6]]_4, [[12,0,7]]_4$ sh.) & None (direct CnC) & None (rigid) & No $\GammaL_2$; open \\
+$7$ & $[[11,3,5]]_4$ & $[[12,2,6]]_4, [[13,1,7]]_4, \AME(14,4)$ & $d{=}5$: Unique & $d{=}5$: Unique (Prop.~\ref{prop:pg5}) & $d{=}5$: Exists \\
+    &                &                                          & $d{\ge}6$: None (LRAT) & $d{\ge}6$: None (Prop.~\ref{prop:pg5}) & $d{\ge}6$: Open \\
+$8$ & $[[12,4,5]]_4$ & $[[13,3,6]]_4$ (3 sh.) & None (6/6 direct CnC) & None (Lem.~\ref{lem:bridge}) & Open \\
+$9$ & $[[13,5,5]]_4$ & $[[14,4,6]]_4,\dots,[[17,1,9]]_4$ & None (Prop.~\ref{prop:pg3}) & None (Lem.~\ref{lem:bridge}) & Open \\
+$10$ & $[[14,6,5]]_4$ & $[[15,5,6]]_4, [[16,4,7]]_4$ (1 sh.) & None (Prop.~\ref{prop:pg3}) & None (Lem.~\ref{lem:bridge}) & Open \\
+$11$ & $[[15,7,5]]_4$ & $[[16,6,6]]_4, [[17,5,7]]_4$ & None (Prop.~\ref{prop:pg3}) & None (Lem.~\ref{lem:bridge}) & Open \\
+$12$ & $[[16,8,5]]_4$ & $[[17,7,6]]_4$ & None (Prop.~\ref{prop:pg3}) & None (Lem.~\ref{lem:bridge}) & Open \\
+$13$ & $[[17,9,5]]_4$ & --- & Exists (GRS) & Exists & Exists \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Diagnostic Remarks on Open Frontiers}\label{sec:frontier}
+
+Beyond the $\F_{16}$- and $\F_4$-linear classification, two prominent ququart stabilizer problems remain open: unrestricted strictly $\F_2$-additive $[[10, 2, 5]]_4$ (outside $\GammaL(2, \F_4)$-block systematic codes) and odd-length stabilizer $\AME(13, 4) = [[13, 0, 7]]_4$~\cite{huber_ame_table}. For strictly $\F_2$-additive $[[10, 2, 5]]_4$, $\GL(4, \F_2)$ congruence partitions all zero-sum $7$-multisets $S_U$ of nondegenerate alternating forms on $\F_2^4$ into $32$ canonical orbits ($2$ $\F_4$-compatible, ruled out by Theorem~\ref{thm:10_2_5}, and $30$ strictly $\F_2$-additive); scanning the $15$-element spread set of the non-associative Knuth semifield of order $16$~\cite{knuth1965} across all $32$ orbits times $32$ random $\GL(4, \F_2)$ conjugates ($1{,}024$ runs; validated on the Desarguesian $\F_{16}$ spread at $[[9, 1, 5]]_4$) yields $21{,}526$ valid Row-$1$ vectors but zero compatible pairs, while $\Z_5$-equivariant graph-subcode annealing and transvection polish stall at $15/210$ ($3/42$ orbits) failing $4$-ququart submatrices. For stabilizer $\AME(13, 4)$ in binary graph-state form ($26 \times 26$ adjacency matrix requiring full $\F_2$-rank $12$ on all $\binom{13}{6} = 1{,}716$ $12 \times 14$ off-diagonal submatrices~\cite{schlingemann2002,danielsen2009}), exhaustive scans find zero solutions across all $17{,}039{,}360$ $\Z_{13}$-circulants (near-miss $26/1{,}716 = 2/132$ orbits), all $4{,}259{,}840$ canonical bordered-$\Z_{12}$ states with border $I_2$ ($6/146$ orbits), all $4{,}096$ $\F_4$-linear $\Z_{13}$-circulants ($52/1{,}716$) and $61{,}440$ alternating-border $\Z_{12}$ states ($23/292$), and all $4{,}096$ bordered-$\Z_{13}$ and $16{,}384$ $\Z_{14}$-circulant $\F_4$-linear $\AME(14, 4)$ graphs; heuristic spatial-window Large Neighborhood Search (validated on $\AME(7, 4)$ and $\AME(9, 4)$, though stalling on $\AME(11, 4)$) confirms $26/1{,}716$ as a $1$-block binary local minimum and reaches $43/1{,}716$ over $\F_4$. Finally, mass-verified \texttt{nauty}~\cite{mckay2014} classification at shortened length $t = 6$ confirms $44$ self-dual $\Sp(2, \F_4)$ classes ($30$ with $d_{G_0} \ge 2$; total mass $\prod_{j=1}^6 (4^j + 1) = 5{,}962{,}868{,}543{,}125$), and an archived pilot over the odd-length dual-basis decomposition closes $3$ of the $21$ $d_{G_0} = 2$ classes while leaving the remaining classes out of reach of uncoupled enumeration.
+
+\section{Computational Verification and Trusted Computing Base}\label{sec:verification}
+
+To keep the trust boundary transparent, Table~\ref{tab:tcb} classifies each computational step by its verification standard and trusted computing base (TCB). All SAT refutations were generated with \texttt{CaDiCaL} release 3.1.0~\cite{pollitt2026,biere2024} and checked on the fly with standalone \texttt{lrat-check}~\cite{cruzfilipe2017}, an unverified C checker; transient proof traces are discarded after verification and are reproducible from the archived scripts. In addition, the formally verified CakeML checker \texttt{cake\_lpr}~\cite{tan2021} independently verified the entire $m = 6$ Cube-and-Conquer refutation (all $4/4$ completeness proofs and all $1{,}972/1{,}972$ cube proofs, $18.55\text{ GB}$ total LRAT, logged with per-proof CNF/LRAT SHA-256 digests), the compact $G_{11}$ $1$-row non-extendability proof, and all $6/6$ $m = 8$ Level-1 completeness proofs; the $11$ compact proofs ($G_{11}$ plus all ten Level-1 completeness proofs) are permanently archived in \nolinkurl{compact_lrat_proofs.tar.xz} alongside SHA-256 checksums. All local-Clifford censuses and $\PG(5, 4)$ isomorphism counts used \texttt{nauty}~\cite{mckay2014}, and $\F_4$-linear rigidity for $n \ge 11$ depends on the external additive-MDS classification of Ball, Gamboa, and Lavrauw~\cite{ball2023} as itemized in Table~\ref{tab:tcb}. Every positive-control and witness check (all three constructions of Corollary~\ref{cor:children}, the Hermitian-weight rank-$10$ lemma, the $H_{17}^{(k)}$ GRS spectrum, the non-$\F_{16}$-linear $[[9, 1, 5]]_4$ and $[[10, 4, 4]]_4$ witnesses, the $\SL(2, \F_4)$ orbit-stabilizer identity, the $17$-to-$18$-arc zero-lift check, the $\PG(5, 4)$ and BGL class artifacts, the direct $\F_4$-linear $S_8$ coset non-extendability proof, and live \texttt{lrat-check}/\texttt{cake\_lpr} re-verification of $G_{11}$ non-extendability, plus live \texttt{lrat-check} re-verification of one $m = 6$ completeness formula and one $m = 8$ Level-1/Level-2 completeness pair) runs automatically in about $10\text{ s}$ via an automated verification suite. The suite builds the C libraries it needs from their embedded sources and fails if a build fails; it re-implements $\F_{16}$ arithmetic but imports the $\F_4$ matrix arithmetic, the CNF builders, and the coset enumerators under test, so it is a regression suite rather than an independent implementation; the independent zero-dependency checks are the standalone verifier of the explicit codes and the standalone pure-Python verifier \nolinkurl{scripts/verify_f16_direct.py} (covering $m = 6$ nonexistence, the $3$-dimensional Hermitian nullspace of $A_{11}$, and the orbit-counting uniqueness identity).
+
+\begin{table}[t]
+\centering
+\caption{Verification standard and trusted computing base (TCB) for each main result. Abbreviations: CnC, direct Cube-and-Conquer SAT; CG, compatibility-graph SAT; BGL, Ball--Gamboa--Lavrauw~\cite{ball2023}.}
+\label{tab:tcb}
+\scriptsize
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Result & Method & Proof / Audit Standard & TCB \\
+\midrule
+Thm.~\ref{thm:11_3_5}(1--2), Cor.~\ref{cor:children} & Explicit matrices & $\F_{16}$/$\F_4$ brute-force check & Pure Python \\
+Shadow bounds \& $H_{17}^{(k)}$ & Exact algebra & All $29$ cells \& $k \in \{4..7\}$ & Pure Python \\
+Arc of $C_{11}$ in K\'eri's list & Explicit collineation & $3$ published arcs recomputed & Pure Python + \cite{keri2006} \\
+Thm.~\ref{thm:11_3_5}(3) uniqueness & C enum + $\PGammaL$ & $1{,}808 \to 1$ class + rank-$10$~\eqref{eq:herm_wt} & C enum + Python RREF \\
+Thm.~\ref{thm:10_2_5}(1) $\F_{16}$ $[[10,2,5]]_4$ & Direct CnC SAT & $4/4$ $F_{\mathrm{cov}} + 1{,}972$ cubes (\texttt{cake\_lpr}) & Py CNF + \texttt{cake\_lpr} \\
+Thm.~\ref{thm:10_2_5}(2--3) $\F_4, \GammaL_2$ & Exhaustive C & $4/4$ $m{=}6$ + $m{=}5$ orbit check & C enum + Python audit \\
+Thm.~\ref{thm:classification} $m = 7, k = 5$ & 1-row + CG SAT & $G_{11}$ (\texttt{cake\_lpr}) + $6/6$ CG LRAT & Thm.~\ref{thm:11_3_5}(3) or C CG + checker \\
+Thm.~\ref{thm:classification} $m = 8, k = 4$ & Direct 2-lvl CnC & $6/6$ $F_{\mathrm{cov},1}$ (\texttt{cake\_lpr}) + $19{,}530$ LRAT & Py CNF/pair + \texttt{lrat-check} \\
+Prop.~\ref{prop:pg3} ($n \ge 13$ arcs) & C bitset + lift & $\PG(2,16)$ + twisted-cubic count & C bitset + Python \\
+Prop.~\ref{prop:pg5} ($\PG(5,4)$ + $S_8$) & C bitset + cosets & BGL $203$/$1$ + $S_8$ cosets & C bitset + \texttt{nauty} + BGL~\cite{ball2023} \\
+Thm.~\ref{thm:classification} $m \in \{8..12\}$ $\F_4$ & External + bridge & BGL Thm.~14, Table~5; Prop.~\ref{prop:pg5}(1) at $n{=}12$ & BGL~\cite{ball2023} + Lem.~\ref{lem:bridge} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Concluding Remarks}\label{sec:conclusions}
+
+The $\Sym_3$-symmetric code $[[11, 3, 5]]_4$ (with the derived codes $[[11, 2, 5]]_4$ and $[[12, 3, 5]]_4$) shows that codes outside the GRS family can attain the $q = 4$ quantum Singleton bound at a length where GRS codes cannot~\cite{ball2021,ball2022}. Conversely, the $m = 5 \to 6$ rigidity collapse of Theorem~\ref{thm:10_2_5}, the $\PG(3, 16)$ classification of Proposition~\ref{prop:pg3}, and the $\PG(5, 4)$ line-arc lifting closure of Proposition~\ref{prop:pg5} settle existence of $\F_{16}$-linear and $\F_4$-linear ququart QMDS codes for $5 \le d \le 9$ and $9 \le n \le 17$, resolving all $29$ Singleton-admissible parameter sets in both linear tiers.
+
+Three concrete open problems stand out for future work:
+\begin{enumerate}[leftmargin=*,topsep=3pt,itemsep=2pt]
+\item \emph{Unrestricted $\F_2$-additive $[[10, 2, 5]]_4$:} Does any strictly $\F_2$-additive $[[10, 2, 5]]_4$ code exist outside $\GammaL(2, \F_4)$-block systematic codes (across the $30$ strictly $\F_2$-additive $S_U$ orbits, where sampled Knuth-semifield spreads also yielded zero compatible pairs), or any strictly $\F_2$-additive $\AME(14, 4)$ state?
+\item \emph{Stabilizer $\AME(13, 4)$:} Does an odd-length stabilizer $\AME(13, 4) = [[13, 0, 7]]_4$ state exist (either $\F_4$-linear or strictly $\F_2$-additive), or can coupled $(Y, B_X)$ clausal solving close the $d_{G_0} \ge 3$ shortened classes?
+\item \emph{Sharp symplectic rigidity for higher composite $q = p^r$:} Does the sharp symplectic $\F_{q^2}$-linearity rigidity phenomenon---together with its non-monotonic $k = 3$ behavior ($n = 8$ non-$\F_{16}$, $n = 9$ rigid, $n = 10$ non-$\F_{16}$, $n \ge 11$ rigid)---generalize to higher composite prime powers $q = p^r$ (such as $q = 8, 9$), systematically lowering the onset of linearity rigidity below the classical additive MDS threshold?
+\end{enumerate}
+
+\section*{Statements and Declarations}
+
+\paragraph{Funding.}
+This research received no external funding.
+
+\paragraph{Competing Interests.}
+The author declares no competing financial or non-financial interests.
+
+\paragraph{Use of Artificial Intelligence Tools.}
+Large language models (Anthropic Claude and Google Gemini) assisted with computational exploration, implementation of companion verification scripts, proof drafting, manuscript editing, and independent adversarial review. All mathematical derivations, solver encodings, proof checks, and verification scripts were independently reviewed, verified, and executed by the author, who assumes full responsibility for all content.
+
+\paragraph{Data and Code Availability.}
+All verification scripts, explicit generator matrices, standalone zero-dependency Python~3 verifiers for the explicit codes and for the direct $\F_{16}$-linear nonexistence, nullspace, and orbit-counting checks (\nolinkurl{scripts/verify_f16_direct.py} and \nolinkurl{scripts/verify_keri_11arcs.py}; a Magma transcription of the explicit-code checks is provided for convenience and is not part of the trusted base), figure-generation scripts, automated tests, machine-readable JSON result summaries (including the per-proof CNF/LRAT SHA-256 manifest \nolinkurl{cake_lpr_m6.json}), SHA-256 checksums (\texttt{SHA256SUMS}), and the compact $11$-proof CNF+LRAT bundle (\nolinkurl{compact_lrat_proofs.tar.xz}, covering $G_{11}$ $1$-row non-extendability and all ten Level-1 completeness proofs checked by both \texttt{lrat-check} and \texttt{cake\_lpr}) are permanently archived on Zenodo at \url{https://doi.org/10.5281/zenodo.24615741} (concept DOI \nolinkurl{10.5281/zenodo.24613225}) and mirrored in the companion GitHub repository \url{https://github.com/Brsanch/ququad-qmds-classification}, release \texttt{v1.0.3} (commit \nolinkurl{74579c8e50a754a4e2958d89b0ac56f94cbc7f89}). The multi-gigabyte raw cube LRAT traces verified on the fly ($18.55\text{ GB}$ at $m = 6$ by both \texttt{lrat-check} and \texttt{cake\_lpr}, and $152.22\text{ GB}$ at $m = 8$ by \texttt{lrat-check}) are not stored due to size and are deterministically reproducible on demand from the archived scripts.
+
+\begin{thebibliography}{99}
+
+\bibitem{ashikhmin2001}
+A.~Ashikhmin and E.~Knill,
+``Nonbinary quantum stabilizer codes,''
+\emph{IEEE Transactions on Information Theory}, vol.~47, no.~7, pp.~3065--3072, 2001.
+\url{https://doi.org/10.1109/18.959288}
+
+\bibitem{ball2021}
+S.~Ball,
+``Some constructions of quantum MDS codes,''
+\emph{Designs, Codes and Cryptography}, vol.~89, no.~5, pp.~811--821, 2021.
+\url{https://doi.org/10.1007/s10623-021-00846-y}
+
+\bibitem{ball2022}
+S.~Ball and R.~Vilar,
+``Determining when a truncated generalised Reed--Solomon code is Hermitian self-orthogonal,''
+\emph{IEEE Transactions on Information Theory}, vol.~68, no.~6, pp.~3796--3805, 2022.
+\url{https://doi.org/10.1109/TIT.2022.3150277}
+
+\bibitem{ball2023}
+S.~Ball, G.~Gamboa, and M.~Lavrauw,
+``On additive MDS codes over small fields,''
+\emph{Advances in Mathematics of Communications}, vol.~17, no.~4, pp.~828--844, 2023.
+\url{https://doi.org/10.3934/amc.2021024}
+
+\bibitem{ball2025}
+S.~Ball, E.~Moreno, and R.~Simoens,
+``Stabilizer codes over fields of even order,''
+\emph{IEEE Transactions on Information Theory}, vol.~71, no.~5, pp.~3707--3718, 2025.
+\url{https://doi.org/10.1109/TIT.2024.3454480}
+
+\bibitem{beelen2022}
+P.~Beelen, S.~Puchinger, and J.~Rosenkilde,
+``Twisted Reed--Solomon codes,''
+\emph{IEEE Transactions on Information Theory}, vol.~68, no.~5, pp.~3047--3061, 2022.
+\url{https://doi.org/10.1109/TIT.2022.3146254}
+
+\bibitem{biere2024}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt,
+``CaDiCaL 2.0,''
+in \emph{Computer Aided Verification (CAV 2024)}, Lecture Notes in Computer Science, vol.~14681, pp.~133--152, Springer, 2024.
+\url{https://doi.org/10.1007/978-3-031-65627-9_7}
+
+\bibitem{casse1969}
+L.~R.~A. Casse,
+``A solution to Beniamino Segre's `Problem $I_{r,q}$' for $q$ even,''
+\emph{Atti Accademia Nazionale dei Lincei. Rendiconti. Classe di Scienze Fisiche, Matematiche e Naturali}, ser.~8, vol.~46, pp.~13--20, 1969.
+
+\bibitem{casse1982}
+L.~R.~A. Casse and D.~G. Glynn,
+``The solution to Beniamino Segre's problem $I_{r,q}$, $r = 3$, $q = 2^h$,''
+\emph{Geometriae Dedicata}, vol.~13, pp.~157--163, 1982.
+\url{https://doi.org/10.1007/BF00147659}
+
+\bibitem{couvreur2014}
+A.~Couvreur, P.~Gaborit, V.~Gauthier-Uma\~na, A.~Otmani, and J.-P. Tillich,
+``Distinguisher-based attacks on public-key cryptosystems using Reed--Solomon codes,''
+\emph{Designs, Codes and Cryptography}, vol.~73, no.~2, pp.~641--666, 2014.
+\url{https://doi.org/10.1007/s10623-014-9967-z}
+
+\bibitem{cruzfilipe2017}
+L.~Cruz-Filipe, M.~J.~H. Heule, W.~A. Hunt~Jr., M.~Kaufmann, and P.~Schneider-Kamp,
+``Efficient certified RAT verification,''
+in \emph{Automated Deduction -- CADE 26}, Lecture Notes in Computer Science, vol.~10395, pp.~220--236, Springer, 2017.
+\url{https://doi.org/10.1007/978-3-319-63046-5_14}
+
+\bibitem{danielsen2009}
+L.~E. Danielsen,
+``Graph-based classification of self-dual additive codes over finite fields,''
+\emph{Advances in Mathematics of Communications}, vol.~3, no.~4, pp.~329--348, 2009.
+\url{https://doi.org/10.3934/amc.2009.3.329}
+
+\bibitem{grassl_codetables}
+M.~Grassl,
+``Bounds on the minimum distance of linear codes and quantum codes,''
+Online database, \url{https://www.codetables.de}, accessed November 2026.
+
+\bibitem{grassl2004}
+M.~Grassl, T.~Beth, and M.~R\"otteler,
+``On optimal quantum codes,''
+\emph{International Journal of Quantum Information}, vol.~2, no.~1, pp.~55--64, 2004.
+\url{https://doi.org/10.1142/S0219749904000079}
+
+\bibitem{grassl2008}
+M.~Grassl and T.~A. Gulliver,
+``On self-dual MDS codes,''
+in \emph{Proceedings of the 2008 IEEE International Symposium on Information Theory (ISIT)}, pp.~1954--1957, 2008.
+\url{https://doi.org/10.1109/ISIT.2008.4595330}
+
+\bibitem{grassl2015}
+M.~Grassl and M.~R\"otteler,
+``Quantum MDS codes over small fields,''
+in \emph{Proceedings of the 2015 IEEE International Symposium on Information Theory (ISIT)}, pp.~1104--1108, 2015.
+\url{https://doi.org/10.1109/ISIT.2015.7282626}
+
+\bibitem{hall1975}
+M.~Hall~Jr.,
+``Ovals in the Desarguesian plane of order $16$,''
+\emph{Annali di Matematica Pura ed Applicata}, ser.~4, vol.~102, pp.~159--176, 1975.
+\url{https://doi.org/10.1007/BF02410604}
+
+\bibitem{helwig2012}
+W.~Helwig, W.~Cui, J.~I. Latorre, A.~Riera, and H.-K. Lo,
+``Absolute maximal entanglement and quantum secret sharing,''
+\emph{Physical Review A}, vol.~86, no.~5, 052335, 2012.
+\url{https://doi.org/10.1103/PhysRevA.86.052335}
+
+\bibitem{heule2012}
+M.~J.~H. Heule, O.~Kullmann, S.~Wieringa, and A.~Biere,
+``Cube and conquer: Guiding CDCL SAT solvers by lookaheads,''
+in \emph{Hardware and Software: Verification and Testing (HVC 2011)}, Lecture Notes in Computer Science, vol.~7261, pp.~50--65, Springer, 2012.
+\url{https://doi.org/10.1007/978-3-642-34188-5_8}
+
+\bibitem{hirschfeld1998}
+J.~W.~P. Hirschfeld and L.~Storme,
+``The packing problem in statistics, coding theory and finite projective spaces,''
+\emph{Journal of Statistical Planning and Inference}, vol.~72, no.~1--2, pp.~355--380, 1998.
+\url{https://doi.org/10.1016/S0378-3758(98)00043-3}
+
+\bibitem{huber_grassl2020}
+F.~Huber and M.~Grassl,
+``Quantum codes of maximal distance and highly entangled subspaces,''
+\emph{Quantum}, vol.~4, 284, 2020.
+\url{https://doi.org/10.22331/q-2020-06-18-284}
+
+\bibitem{huber_ame_table}
+F.~Huber and N.~Wyderka,
+``Table of AME states,''
+Online database, \url{https://huberfe.github.io/ame}, accessed November 2026.
+
+\bibitem{keri2006}
+G.~K\'eri,
+``Types of superregular matrices and the number of $n$-arcs and complete $n$-arcs in $\PG(r, q)$,''
+\emph{Journal of Combinatorial Designs}, vol.~14, no.~5, pp.~363--390, 2006.
+\url{https://doi.org/10.1002/jcd.20091}. Companion online tables of representatives: ``Number of $n$-arcs and complete $n$-arcs in $\PG(3, 16)$'' and the associated matrix lists (archived copy consulted November 2026).
+
+\bibitem{ketkar2006}
+A.~Ketkar, A.~Klappenecker, S.~Kumar, and P.~K. Sarvepalli,
+``Nonbinary stabilizer codes over finite fields,''
+\emph{IEEE Transactions on Information Theory}, vol.~52, no.~11, pp.~4892--4914, 2006.
+\url{https://doi.org/10.1109/TIT.2006.883612}
+
+\bibitem{knuth1965}
+D.~E. Knuth,
+``Finite semifields and projective planes,''
+\emph{Journal of Algebra}, vol.~2, pp.~182--217, 1965.
+\url{https://doi.org/10.1016/0021-8693(65)90018-9}
+
+\bibitem{lunelli1958}
+L.~Lunelli and M.~Sce,
+\emph{$k$-archi completi nei piani proiettivi desarguesiani di rango $8$ e $16$},
+Centro di Calcoli Numerici, Politecnico di Milano, Milan, 1958.
+
+\bibitem{mckay2014}
+B.~D. McKay and A.~Piperno,
+``Practical graph isomorphism, II,''
+\emph{Journal of Symbolic Computation}, vol.~60, pp.~94--112, 2014.
+\url{https://doi.org/10.1016/j.jsc.2013.09.003}
+
+\bibitem{okeefe1991}
+C.~M. O'Keefe and T.~Penttila,
+``Hyperovals in $\PG(2, 16)$,''
+\emph{European Journal of Combinatorics}, vol.~12, no.~1, pp.~51--59, 1991.
+\url{https://doi.org/10.1016/S0195-6698(13)80007-8}
+
+\bibitem{pollitt2026}
+F.~Pollitt, M.~Fleury, K.~Fazekas, N.~Froleyks, A.~Schidler, D.~Schreiber, and A.~Biere,
+``CaDiCaL 3.0 (tool paper),''
+in \emph{29th International Conference on Theory and Applications of Satisfiability Testing (SAT 2026)}, LIPIcs, vol.~377, pp.~40:1--40:14, Schloss Dagstuhl -- Leibniz-Zentrum f\"ur Informatik, 2026.
+\url{https://doi.org/10.4230/LIPIcs.SAT.2026.40}
+
+\bibitem{rains1998}
+E.~M. Rains,
+``Quantum weight enumerators,''
+\emph{IEEE Transactions on Information Theory}, vol.~44, no.~4, pp.~1388--1394, 1998.
+\url{https://doi.org/10.1109/18.681316}
+
+\bibitem{rains1999nonbinary}
+E.~M. Rains,
+``Nonbinary quantum codes,''
+\emph{IEEE Transactions on Information Theory}, vol.~45, no.~6, pp.~1827--1832, 1999.
+\url{https://doi.org/10.1109/18.782103}
+
+\bibitem{rains1999shadow}
+E.~M. Rains,
+``Quantum shadow enumerators,''
+\emph{IEEE Transactions on Information Theory}, vol.~45, no.~7, pp.~2361--2366, 1999.
+\url{https://doi.org/10.1109/18.796376}
+
+\bibitem{roth1989}
+R.~M. Roth and A.~Lempel,
+``A construction of non-Reed--Solomon type MDS codes,''
+\emph{IEEE Transactions on Information Theory}, vol.~35, no.~3, pp.~655--657, 1989.
+\url{https://doi.org/10.1109/18.30988}
+
+\bibitem{schlingemann2002}
+D.~Schlingemann,
+``Stabilizer codes can be realized as graph codes,''
+\emph{Quantum Information \& Computation}, vol.~2, no.~4, pp.~307--323, 2002.
+\url{https://doi.org/10.26421/QIC2.4-4}
+
+\bibitem{scott2004}
+A.~J. Scott,
+``Multipartite entanglement, quantum-error-correcting codes, and entangling power of quantum evolutions,''
+\emph{Physical Review A}, vol.~69, no.~5, 052330, 2004.
+\url{https://doi.org/10.1103/PhysRevA.69.052330}
+
+\bibitem{storme1993}
+L.~Storme and J.~A. Thas,
+``M.D.S. codes and arcs in $\PG(n, q)$ with $q$ even: An improvement of the bounds of Bruen, Thas, and Blokhuis,''
+\emph{Journal of Combinatorial Theory, Series A}, vol.~62, no.~1, pp.~139--154, 1993.
+\url{https://doi.org/10.1016/0097-3165(93)90076-K}
+
+\bibitem{tan2021}
+Y.~K. Tan, M.~J.~H. Heule, and M.~O. Myreen,
+``\texttt{cake\_lpr}: Verified propagation redundancy checking in CakeML,''
+in \emph{Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2021)}, Lecture Notes in Computer Science, vol.~12652, pp.~223--241, Springer, 2021.
+\url{https://doi.org/10.1007/978-3-030-72013-1_12}
+
+\end{thebibliography}
+
+\end{document}

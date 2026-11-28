@@ -1,0 +1,13 @@
+{
+  "title": "Existence and Sporadic Non-GRS Construction of F16- and F4-Linear Ququart Quantum MDS Codes",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Preprint. Not peer reviewed. Manuscript, verification code, standalone verifiers, machine-readable results and compact SAT/LRAT proof certificates for the classification of F16-linear and F4-linear ququart quantum MDS codes with distance at least 5 and length 9 to 17, including an explicit sporadic non-GRS [[11, 3, 5]]_4 code.",
+  "creators": [{"name": "Sanchez, Bryan", "affiliation": "Independent Researcher", "orcid": "0009-0000-6080-5407"}],
+  "license": "mit",
+  "access_right": "open",
+  "keywords": ["quantum MDS codes", "ququart", "stabilizer codes", "projective arcs", "SAT proof certificates", "LRAT"],
+  "related_identifiers": [
+    {"relation": "isSupplementTo", "identifier": "https://github.com/Brsanch/ququad-qmds-classification", "scheme": "url"}
+  ]
+}

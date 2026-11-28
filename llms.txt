@@ -1,0 +1,29 @@
+# ququad-qmds-classification
+
+> Preprint. Not peer reviewed.
+>
+> Existence and Sporadic Non-GRS Construction of F16- and F4-Linear Ququart Quantum MDS Codes (Bryan Sanchez, Independent Researcher). Release v1.0.4. Zenodo concept DOI: 10.5281/zenodo.24613225.
+
+## What it is
+- A classification of which F16-linear and F4-linear ququart (q = 4) quantum MDS stabilizer codes exist for distance d >= 5 and length 9 <= n <= 17, with an explicit sporadic non-GRS [[11, 3, 5]]_4 code.
+- Computer-checked evidence: SAT proofs with LRAT certificates (checked by lrat-check and the CakeML checker cake_lpr), exhaustive searches, and standalone pure-Python verifiers.
+
+## Paper
+- [PDF](paper/ququad_qmds_classification.pdf)
+- [LaTeX source](paper/ququad_qmds_classification.tex)
+
+## Code and data
+- [README](README.md): results summary, verification and reproduction commands
+- [verifiers/](verifiers/): standalone zero-dependency checks of the explicit codes
+- [scripts/](scripts/): proof generators, classification and verification drivers
+- [src/ququad_qmds/](src/ququad_qmds/): enumerators, exact Farkas verification, ququart symplectic utilities
+- [tests/](tests/): regression and witness suite (PYTHONPATH=src pytest)
+- [results/](results/): JSON results and compact LRAT proof bundle (results/certificates/)
+
+## Quick verification
+- python3 verifiers/verify_q4_constructions.py
+- python3 scripts/verify_f16_direct.py
+- shasum -a 256 -c SHA256SUMS
+
+## Citation
+- [CITATION.cff](CITATION.cff)

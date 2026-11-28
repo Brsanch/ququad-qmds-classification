@@ -1,1 +1,1 @@
-"""Paper 2: Next-frontier exact bounds and constructions for QECCs and AME states."""
+"""Verification code for ququart (q = 4) quantum MDS codes and stabilizer AME states."""

@@ -1,6 +1,6 @@
 [project]
 name = "ququad-qmds-classification"
-version = "1.0.3"
+version = "1.0.4"
 description = "Verification code, SAT/LRAT proof generators, and data for the existence and sporadic non-GRS construction of F_16- and F_4-linear ququart quantum MDS codes (d >= 5, 9 <= n <= 17)"
 readme = "README.md"
 license = { text = "MIT" }

@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Standalone Zero-Dependency Pure-Python Verification Script for codetables.de Submission:
+"""Standalone Zero-Dependency Pure-Python Verification Script for the codetables.de entries:
   1. [[11, 3, 5]]_4 — pure F_16-linear non-GRS quantum MDS code (4-5 -> 5)
   2. [[11, 2, 5]]_4 — pure F_4-linear stabilizer code (4-5 -> 5)
   3. [[12, 3, 5]]_4 — degenerate (impure) F_4-linear stabilizer code (4-5 -> 5)
 
 Requires ONLY Python 3 standard library (no numpy, no external packages).
-Run: python3 verify_codetables_q4.py
+Run: python3 verifiers/verify_q4_constructions.py
 """
 
 from __future__ import annotations
