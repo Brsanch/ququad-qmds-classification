@@ -1,4 +1,4 @@
-"""Generate publication-grade vector PDF figures for the ququad QMDS manuscript:
+"""Generate publication-grade vector PDF figures for the ququart QMDS manuscript:
   1. figures/fig1_rigidity_transition.pdf — Sharp symplectic rigidity transition (m = 5 vs. m = 6,
      all 4/4 canonical tuples directly verified) and comparison with classical additive MDS rigidity.
   2. figures/fig2_q4_qmds_map.pdf — Complete (n, d) classification map of F_16- and F_4-linear

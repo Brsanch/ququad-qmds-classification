@@ -1,11 +1,11 @@
-# Exact Classification and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququad Quantum MDS Codes
+# Existence and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququart Quantum MDS Codes
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24615638.svg)](https://doi.org/10.5281/zenodo.24615638)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24613225.svg)](https://doi.org/10.5281/zenodo.24613225)
 
 Companion code, archived SAT/LRAT proof certificates, standalone code verifiers, and machine-readable data for:
 
-> Bryan Sanchez, *Exact Classification and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququad Quantum MDS Codes* (2026).  
-> Permanent archival snapshot (`v1.0.2`): [https://doi.org/10.5281/zenodo.24615638](https://doi.org/10.5281/zenodo.24615638) (concept DOI `10.5281/zenodo.24613225`).
+> Bryan Sanchez, *Existence and Sporadic Non-GRS Construction of $\mathbb{F}_{16}$- and $\mathbb{F}_4$-Linear Ququart Quantum MDS Codes* (2026).  
+> Permanent archival snapshot (`v1.0.3`, concept DOI): [https://doi.org/10.5281/zenodo.24613225](https://doi.org/10.5281/zenodo.24613225) (concept DOI `10.5281/zenodo.24613225`).
 
 ## Main Results
 
@@ -18,13 +18,13 @@ Companion code, archived SAT/LRAT proof certificates, standalone code verifiers,
 3. **Existence of $\mathbb{F}_{16}$-Linear and $\mathbb{F}_4$-Linear $q = 4$ QMDS Codes for $d \ge 5$ and $9 \le n \le 17$ (Theorem 3, Propositions 1 & 2):**
    - Independent $\mathrm{PG}(2, 16) \to \mathrm{PG}(3, 16)$ complete-arc lifting ($n \ge 13$ implies GRS via exact $(18 - n)\binom{17}{n-1}$ twisted-cubic counting; no $18$-arc, corroborating Casse 1969, Casse–Glynn 1982, and Kéri 2006), exact $H_{17}^{(k)}$ Hermitian nullspace spectrum, direct $1$-row `lrat-check`/`cake_lpr` non-extendability of $G_{11}$ (corroborated directly by enumerating the $3$-dimensional Hermitian nullspace of $A_{11}$: $695$ norm-$1$ vectors, $0$ surviving order-$2$ MDS minors), complete `6/6` two-level direct algebraic Cube-and-Conquer SAT refutation at $(m, k) = (8, 4)$ (`6/6` Level-1 proofs checked by `lrat-check` and `cake_lpr`, `19,530` Level-2 cubes checked by `lrat-check`, `152.22 GB` transient LRAT verified on the fly; corroborating the compatibility-graph `lrat-check` refutation at $(m, k) = (7, 5)$ and the exhaustive C search at $(8, 4)$), Theorem 14 (arXiv numbering) and Table 5 of Ball–Gamboa–Lavrauw (2023), and a norm-surjectivity symplectic-to-Hermitian bridge.
    - Independent $\mathrm{PG}(5, 4)$ line-arc classification for $n \in \{8, 9, 10, 11\}$ reproducing Ball–Gamboa–Lavrauw (2023) (`203` non-linear $\mathrm{P}\Gamma\mathrm{L}(6, 4)$-classes at $n = 10$, of which `20` admit symplectic weights; `1` unique class at $n = 11$ with `0` symplectic weights), revealing non-monotonic symplectic rigidity at $k = 3$. Exhaustive symplectic lifting across all `4,253` raw non-$\mathbb{F}_{16}$-linear symplectic $(10, 16^3, 8)_{16}$ arcs (`4,657` weight vectors; `4,657 x 21,845 = 101,732,165` projective cosets) finds `max |P| = 0` and `0` lifts to `[[11, 3, 5]]_4`, and direct coset enumeration on $S_8$ (`1,365` projective cosets in $\mathrm{PG}(S_8^\perp / S_8)$, `875` full-weight-7 cosets all eliminated at `w_sys = 1`, `|P| = 0`) proves no stabilizer $[[12, 2, 6]]_4$ code (even strictly $\mathbb{F}_2$-additive) shortens to $S_8$, closing `[[12, 2, 6]]_4`, `[[13, 1, 7]]_4`, and $\mathrm{AME}(14, 4) = [[14, 0, 8]]_4$ among all $\mathbb{F}_4$-linear codes.
-   - Together, all $29$ Singleton-admissible ququad QMDS parameters with $5 \le d \le 9$ and $9 \le n \le 17$ are resolved among $\mathbb{F}_{16}$-linear and $\mathbb{F}_4$-linear codes: codes exist iff $(n, k, d) \in \{(9, 1, 5), (10, 0, 6), (11, 3, 5), (17, 9, 5)\}$.
+   - Together, all $29$ Singleton-admissible ququart QMDS parameters with $5 \le d \le 9$ and $9 \le n \le 17$ are resolved among $\mathbb{F}_{16}$-linear and $\mathbb{F}_4$-linear codes: codes exist iff $(n, k, d) \in \{(9, 1, 5), (10, 0, 6), (11, 3, 5), (17, 9, 5)\}$.
 
 ## Quick Verification
 
 ### 1. Standalone Zero-Dependency Pure-Python Verifiers (< 10 s, stock Python 3)
 
-Verify the explicit constructions (`[[11, 3, 5]]_4` and derived `[[11, 2, 5]]_4`, `[[12, 3, 5]]_4`), Schur-square dimension $10$, completeness of the $11$-arc in $\mathrm{PG}(3, 16)$, and all $\binom{11}{4} = 330$ four-ququad submatrix ranks; plus direct brute-force verification of $\mathbb{F}_{16}$-linear `[[10, 2, 5]]_4` nonexistence, the $3$-dimensional Hermitian nullspace of $A_{11}$, and the orbit-counting uniqueness identity:
+Verify the explicit constructions (`[[11, 3, 5]]_4` and derived `[[11, 2, 5]]_4`, `[[12, 3, 5]]_4`), Schur-square dimension $10$, completeness of the $11$-arc in $\mathrm{PG}(3, 16)$, and all $\binom{11}{4} = 330$ four-ququart submatrix ranks; plus direct brute-force verification of $\mathbb{F}_{16}$-linear `[[10, 2, 5]]_4` nonexistence, the $3$-dimensional Hermitian nullspace of $A_{11}$, and the orbit-counting uniqueness identity:
 
 ```bash
 python3 verifiers/verify_q4_constructions.py
@@ -92,7 +92,7 @@ Every command below builds any C library it requires from its embedded source (r
 
 ## Repository Structure
 
-- `src/ququad_qmds/` — Core library modules for exact weight enumerators, rational Farkas verification, ququad symplectic local-Clifford gadgets (`pynauty`), and odd-length $\mathbb{F}_4$ AME utilities.
+- `src/ququad_qmds/` — Core library modules for exact weight enumerators, rational Farkas verification, ququart symplectic local-Clifford gadgets (`pynauty`), and odd-length $\mathbb{F}_4$ AME utilities.
 - `scripts/` — Reproducible proof, classification, figure-generation, proof-bundle checking, Kéri $11$-arc verification, direct pure-Python $\mathbb{F}_{16}$ verification, and frontier diagnostic drivers.
 - `tests/` — Automated regression and witness test suite (`test_ququad_qmds.py`, `test_core_sanity.py`).
 - `results/` — Machine-readable JSON summary artifacts for every computational result (including `results/cake_lpr_m6.json` and `results/verify_keri_11arcs.json`), plus `results/certificates/compact_lrat_proofs.tar.xz` (all 11 compact `cake_lpr`-verified CNF+LRAT proofs) and `results/certificates/SHA256SUMS`. Multi-gigabyte cube LRAT traces (`18.55 GB` at $m = 6$, verified by both `lrat-check` and `cake_lpr`; `152.22 GB` at $m = 8$, verified by `lrat-check`) are verified on the fly and deterministically reproducible from the archived scripts.
