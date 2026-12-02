@@ -11,6 +11,8 @@ Companion code, archived SAT/LRAT proof certificates, standalone code verifiers,
 
 Manuscript: [paper/ququad_qmds_classification.pdf](paper/ququad_qmds_classification.pdf) (LaTeX source alongside). Release notes: [RELEASE_NOTES.md](RELEASE_NOTES.md). Machine-readable overview: [llms.txt](llms.txt).
 
+**Data in CertBounds:** the bounds in this repository are also tracked, with their certificate status, as cells and per-paper claims in [CertBounds](https://brsanch.github.io/certbounds/) ([scorecard for this paper](https://brsanch.github.io/certbounds/papers/doi/10.5281/zenodo.24613225/), [source](https://github.com/Brsanch/certbounds)).
+
 ## Main Results
 
 1. **Sporadic Non-GRS `[[11, 3, 5]]_4` Code and Two Derived Table Entries (Theorem 1 & Corollary 1):**
